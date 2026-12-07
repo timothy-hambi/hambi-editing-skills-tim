@@ -104,7 +104,7 @@ Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fonts
 
 **Video** (FFmpeg `filter_complex`):
 
-- **Segments.** `[i:v]split=N` before multiple trims of the same input. Each piece gets `trim=start:end`, then `setpts=<1/speed>*(PTS-STARTPTS)`, then `fps=30`. Join with `concat=n=K:v=1:a=0`, then `tpad=stop_mode=clone:stop_duration=0.2` so the picture is never shorter than the audio.
+- **Segments.** Make each input constant 30 fps **once, before** splitting it: `[i:v]fps=30,split=N` (iPhone raws are often variable frame rate). Each piece gets **`trim=start_frame=A:end_frame=B`** with `A=round(in×30)`, `B=round(out×30)`, then `setpts=<1/speed>*(PTS-STARTPTS)`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Join with `concat=n=K:v=1:a=0`, then `tpad=stop_mode=clone:stop_duration=0.2` so the picture is never shorter than the audio.
 - **HLG to SDR:**
   `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
 - **Cards.** Chain `overlay=0:0:enable='between(t,a,b)'` for each card.
@@ -115,6 +115,7 @@ Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fonts
 **QC each hook:**
 
 - Duration within 0.1 s of the source.
+- **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`). Spot-check one mid-video join: the output frame at a segment's timeline start should match that segment's first source frame (grayscale MSE on small thumbnails).
 - Integrated loudness −14 ±0.5 LUFS, true peak below −1 dBTP.
 - A frame strip at every card change and every edit point. Look at it before delivering.
 - The `ugc-standards.md` checklist, then the `editing-standards.md` checklist.

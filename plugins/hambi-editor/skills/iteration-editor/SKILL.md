@@ -247,8 +247,8 @@ Rules:
 
 One variation at a time (parallel renders run out of memory).
 
-- **Picture:** `trim` → `setpts` → `fps` per segment, `concat`, as in `ugc-revision` step 5. Tone-map only new HLG sources; the original export is already SDR.
-- **Audio:** build from the `audio` list with `adelay`/`amix` (`normalize=0`) or `concat`; original audio passes through at unity gain.
+- **Picture:** `R` is the original export's frame rate (`spec.json` `fps`). Make each input constant `R` **once, before** splitting it (`[i:v]fps=R,split=N`; new clips at other rates are evened out here). Per segment **`trim=start_frame=A:end_frame=B`** with `A=round(in×R)`, `B=round(out×R)`, then `setpts=PTS-STARTPTS`, then `concat`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Locked ranges cut this way stay frame-identical to the original, which is what the lock check expects. Tone-map only new HLG sources; the original export is already SDR.
+- **Audio:** build from the `audio` list with `adelay`/`amix` (`normalize=0`) or `concat`; original audio passes through at unity gain. Where audio is cut, use the same frame boundaries in seconds (`atrim=start=A/R:end=B/R`, `asetpts=PTS-STARTPTS`), not `start_sample`/`end_sample`.
 - **Encode once:** x264 `-crf 16 -preset medium`, the original's fps and size, bt709 tags, AAC 256k, `+faststart`.
 
 **QC each variation:**
@@ -256,7 +256,7 @@ One variation at a time (parallel renders run out of memory).
 1. **Lock check.** `python scripts/lock_check.py --original src/original.mp4 --new <file> --spec spec.json --variation V1`. It compares every locked range, picture and sound, and prints PASS or FAIL. Put the table in the change sheet. On a FAIL, fix the cause (an offset, a stray filter, a level change) and re-render; don't deliver around it.
 2. **Change check.** For each change in the sheet, look at a frame strip (and listen, for VO) and confirm it's done as written. Check the new VO against the ticket word for word by transcribing it.
 3. **The join.** A frame strip two frames either side of every boundary, and a listen across it: no flash frame, no clipped word (P2), no music jump.
-4. **Duration** matches the spec within 0.1 s. Overall loudness is within 0.5 LU of the original.
+4. **Duration** matches the spec within 0.1 s. Overall loudness is within 0.5 LU of the original. **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`).
 5. **Standards.** Run the `editing-standards.md` pre-export checklist on the changed sections only.
 
 ### 7. Deliver each round

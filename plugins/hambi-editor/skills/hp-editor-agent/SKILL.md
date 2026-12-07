@@ -250,8 +250,8 @@ Render the **Body first**, then each hook (hook segments + Body via concat).
 
 **Picture**
 
-- Split before trimming the same input more than once.
-- Per segment: `trim` → `setpts` → `fps`. Join with `concat`, then add 0.2 s of `tpad`.
+- Output frame rate `R` is `spec.json` `fps` (30 unless the ticket says otherwise). Make each input constant `R` **once, before** splitting it: `[i:v]fps=R,split=N`. This also evens out mixed-rate sources (25, 23.976, iPhone variable frame rate).
+- Per segment: **`trim=start_frame=A:end_frame=B`** with `A=round(in×R)`, `B=round(out×R)`, then `setpts=<1/speed>*(PTS-STARTPTS)`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Join with `concat`, then add 0.2 s of `tpad`.
 - HLG footage is tone-mapped to SDR:
   `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
 - Cards are Pillow PNGs, overlaid with `enable='between(t,a,b)'`.
@@ -260,6 +260,7 @@ Render the **Body first**, then each hook (hook segments + Body via concat).
 
 **Audio**
 
+- **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/R:end=B/R`, `asetpts=PTS-STARTPTS`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing).
 - Dialogue: `loudnorm=I=-14:TP=-1:LRA=11` then `volume=-1.5dB`.
 - Music: duck under speech (`sidechaincompress`, or about −20 dB).
 - Verify with `ebur128`.
@@ -269,6 +270,7 @@ Render the **Body first**, then each hook (hook segments + Body via concat).
 **QC**
 
 - Duration matches the spec within 0.1 s.
+- **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`). Spot-check one mid-video join: the output frame at a segment's timeline start should match that segment's first source frame (grayscale MSE on small thumbnails).
 - Loudness is −14 ±0.5 LUFS.
 - Check a frame strip at every cut, card and hook→body join.
 - No kept word is lost.

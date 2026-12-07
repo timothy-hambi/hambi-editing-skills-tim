@@ -1,6 +1,6 @@
 # hambi-editor
 
-**Status:** v0.1.3, in testing
+**Status:** v0.1.4, in testing
 **Owner:** Tim Tamon (Post Production Lead, Systems)
 
 One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket and ask for the edit) and it:
