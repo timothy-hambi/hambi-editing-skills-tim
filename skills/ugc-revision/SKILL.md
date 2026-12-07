@@ -13,7 +13,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 
 1. **Approval gate.** Never render before the user approves a cut sheet. Never export the XML before the user says the edit is final ("approved, no more notes").
 2. **One source of truth.** All edit decisions live in `spec.json`. The renderer and the XML builder both read it, so the MP4 and the XML can't drift apart.
-3. **House standards.** Read `editing-standards.md` before planning. It lives in the repo as `standards/editing-standards.md` (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\editing-standards.md`). Also read the client's `brand-hubs/<client>.md` if it exists. Run its pre-export checklist on every render.
+3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. Both live in the repo's `standards/` folder (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
 4. **Brand rules.** Pull fonts, colours, offer wording and banned visuals from the client's Brand Hub and the Client overrides in `editing-standards.md`. If a brand font file isn't available, ask once. If none is supplied, use the agreed stand-in and flag it.
 5. **Ticket overrides.** Ticket instructions beat client comments. For example, "ignore the hat/table comment" means you keep those.
 6. **Version every round.** Use `vN` in every filename, put each round's exports in their own `Exports vN` folder, and never overwrite a delivered version.
@@ -93,7 +93,7 @@ Rules for segments:
 
 ### 5. Render
 
-Fonts: DM Sans comes from jsDelivr (`@fontsource/dm-sans@5.0.18/files/dm-sans-latin-{500,700}-normal.woff2`). Convert to TTF with fontTools plus brotli. GitHub raw URLs are blocked in this environment.
+Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fontsource/tiktok-sans`, weight 600, on jsDelivr), per `ugc-standards.md` UC1/UO1. Use the brand font only where the ticket or Brand Hub asks for it. DM Sans comes from jsDelivr (`@fontsource/dm-sans@5.0.18/files/dm-sans-latin-{500,700}-normal.woff2`). Convert to TTF with fontTools plus brotli. GitHub raw URLs are blocked in this environment.
 
 **Cards** (Pillow): render each as a transparent 1080×1920 PNG.
 
@@ -117,7 +117,7 @@ Fonts: DM Sans comes from jsDelivr (`@fontsource/dm-sans@5.0.18/files/dm-sans-la
 - Duration within 0.1 s of the source.
 - Integrated loudness −14 ±0.5 LUFS, true peak below −1 dBTP.
 - A frame strip at every card change and every edit point. Look at it before delivering.
-- The `editing-standards.md` checklist.
+- The `ugc-standards.md` checklist, then the `editing-standards.md` checklist.
 
 ### 6. Deliver each round
 
@@ -136,7 +136,8 @@ For each round:
 
 After each round, sort the feedback:
 
-- **Applies to all clients:** offer to add it to `editing-standards.md`.
+- **Applies to all UGC:** offer to add it to `ugc-standards.md`.
+- **Applies to every edit type (UGC and HP):** offer to add it to `editing-standards.md`.
 - **Applies to one client:** goes into Client overrides / Brand Hub.
 - **Applies to this ad only:** stays on the ticket.
 
