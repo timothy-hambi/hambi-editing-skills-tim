@@ -1,6 +1,6 @@
 ---
 name: ugc-edit
-description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render, and upload the approved export to Frame.io. Each part can also run on its own ('just caption this', 'add the hook titles', 'upload v2 to Frame'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
+description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render, upload the approved MP4s to Frame.io, and save the Premiere project files (XML, SRTs, cards, music) locally. Each part can also run on its own ('just caption this', 'add the hook titles', 'upload v2 to Frame'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
 ---
 
 # UGC Edit (from scratch)
@@ -17,7 +17,8 @@ The skill is split into **categories**. A full edit runs them in order, but each
 | 4 | Music | `references/04-music.md` | Optional: only if the raws have no music and the user wants a track |
 | 5 | Brand Guide | `references/05-brand-guide.md` | Optional: only when the user says the brand needs it |
 | 6 | Revision from Frame comments | hands over to `ugc-revision` | Only when the job is actioning Frame comments |
-| 7 | Upload to Frame.io | `references/06-frame-upload.md` | On every approved export |
+| 7 | Upload to Frame.io (MP4s only) | `references/06-frame-upload.md` | On every approved export |
+| 8 | Premiere handoff (project files, local only) | `references/07-premiere-handoff.md` | On every approved export, after the upload |
 
 Read only the reference files for the categories this run needs. Scripts are in `scripts/`.
 
@@ -62,7 +63,7 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 3. **Never invent copy.** Headline and overlay text comes from the ticket or prompt, word for word. Prices, offers and claims are never made up. Missing copy becomes a visible placeholder (`[HOOK TEXT] H2`) plus a suggestion in the cut sheet.
 4. **Version everything.** `vN` in every filename, each round in its own `Exports vN` folder, never overwrite a delivered version, locally or on Frame.
 5. **Render one sequence at a time.** The workspace has 2 CPUs and 7 GB RAM; parallel renders get killed.
-6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. The only Frame write is uploading the approved export (category 7).
+6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. The only Frame write is uploading the approved MP4s (category 7). Project files (XML, SRT, cards, music) stay local.
 
 ## Tools this skill needs
 
@@ -78,7 +79,7 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 6. **Build `spec.json`** and **render** (categories 1–4 together, one sequence at a time).
 7. **QC** (below), then **deliver** the round.
 8. **Feedback rounds** in chat until the user approves. Each note becomes a `spec.json` change; re-render only what changed.
-9. **Approval:** upload to Frame.io (category 7). Offer the Premiere XML (built the same way as `ugc-revision` step 8, with captions as an SRT and headline PNGs on V2).
+9. **Approval:** upload the MP4s to Frame.io (category 7), then build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to `<device_root>\Premiere\v<N>\` on the user's computer. Project files are never uploaded to Frame; only the MP4s are.
 10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (local `usage-log.csv`, then the HP Editor Usage Log in Notion via the Notion connector), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
 
 ## spec.json

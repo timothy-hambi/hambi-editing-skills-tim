@@ -1,0 +1,62 @@
+# Premiere handoff (final project files)
+
+Runs automatically once the user approves a version, straight after the MP4s are uploaded to Frame (category 7). The project files **stay local**: they're saved on the user's computer only and are never uploaded to Frame.io.
+
+Check first that the approved version is the latest in `spec.json`. If any notes from the last round are still open, list them and ask whether to ignore them.
+
+## 1. Handoff folder
+
+Everything goes into one folder on the user's computer:
+
+```
+<device_root>\Premiere\v<N>\
+  <CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml
+  <CLIENT>_<CONCEPT>_H<n>_Subtitles_v<N>.srt     (one per hook, full captions incl. removed repeats)
+  <CLIENT>_<CONCEPT>_H<n>_Captions_v<N>.ass      (one per hook, the exact burned-in captions)
+  cards\<card>.png                               (every headline PNG and build step used)
+  music\<track file>                             (only if a supplied track was used)
+  fonts\TikTokSans-600.ttf                       (or the brand font used)
+  README.txt
+```
+
+Each approved version gets its own `v<N>` folder; never overwrite an earlier handoff.
+
+## 2. The XML
+
+One FCP7 xmeml v4 file, `<CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml`, with a bin holding one `<sequence>` per hook (1080×1920, 30 fps), built only from `spec.json`:
+
+- **V1:** a clipitem per segment (`start`, `end`, `in`, `out` in frames), speed changes as a `timeremap` filter with `speed` as a percentage. `pathurl` points at the **original** raw files on the user's computer, not the proxies. Rotated or cropped sources get Basic Motion rotation, scale and position matching `spec.json`; 4K portrait sources get scale 50%.
+- **V2:** B-roll and placeholder clips, if any.
+- **V3:** headline card PNGs from `Premiere\v<N>\cards\` as `<stillframe>TRUE</stillframe>`, timed as in `spec.json`.
+- **A1:** the creator's audio, following the V1 segments.
+- **A2:** the music file from `Premiere\v<N>\music\`, at the level in `spec.json`, if there is one.
+- Each file is declared in full once, then reused as `<file id="…"/>`.
+- `pathurl` format: `file://localhost/D%3a/<url-quoted path>`.
+- **Markers at frame 0:** grade (HLG source: set SDR or apply the conversion LUT), loudness (the render was −14 LUFS; clips are at 0 dB), captions (import the SRT and style it, or use the ASS reference), cards (flattened PNGs; rebuild as Essential Graphics if the text needs editing), plus any speed or framing approximations.
+
+**Validate:** the file parses (`xml.dom.minidom`), the sequence count equals the hook count, clipitem ids are unique, each file id is defined in full only once, and every `pathurl` points at a file that exists on the user's computer (`device_list_dir`). If a raw file's local path isn't known (raws only came from Frame.io or Drive), ask where they're saved locally before writing the XML.
+
+## 3. Captions
+
+- **SRT:** the full caption track per hook, one-line cues. This is what Premiere imports (File → Import, then drag onto the sequence as a caption track).
+- **ASS:** the exact styled captions that were burned into the MP4 (TikTok Sans 600, white, 4 px black stroke, 62% height, repeats of headlines removed). Premiere can't import it; it's the style reference, and it can be burned onto a re-export with FFmpeg.
+- Say in the README that the SRT includes cues hidden in the MP4 because they repeated a headline, and list their times, so the editor deletes them after import.
+
+## 4. README.txt
+
+Plain text, short:
+
+- Ticket, approved version, date, Frame links to the uploaded MP4s.
+- How to import: File → Import the XML (one bin, one sequence per hook), then the SRTs.
+- Caption style to rebuild: font, size, colour, stroke, position.
+- Headline cards: flattened PNGs on V3; the copy for each card, so it can be retyped as Essential Graphics.
+- What doesn't carry over: grade, loudness, caption styling, card editability, any approximations.
+- Captions to delete after SRT import (repeats of headlines).
+
+## 5. Save it
+
+`SendUserFile` each file (`display: attach`) to get its fileUuid, then `device_commit_files` into `<device_root>\Premiere\v<N>\` (script-made files can't be committed via `stagedPath`). Copy the music and font files from the workspace the same way. Don't send the raw files again; the XML points at them where they already are.
+
+In chat: one line saying the handoff is in `<device_root>\Premiere\v<N>\`, what's in it, and an offer to test-import it through the Premiere MCP if Premiere is open.
+
+**If the computer isn't linked:** send the files in chat as attachments and say they couldn't be saved locally.

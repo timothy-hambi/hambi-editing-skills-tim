@@ -34,6 +34,6 @@ For each MP4 (one per hook):
 
 ## 4. Report
 
-Record each upload in `spec.json` `frame.uploaded` (`{"H1": {"v": 2, "file_id": "…", "stack_id": "…"}}`) and commit `spec.json`. In chat, one line per hook: name, version, and the Frame link. Offer the Premiere XML if it hasn't been made.
+Record each upload in `spec.json` `frame.uploaded` (`{"H1": {"v": 2, "file_id": "…", "stack_id": "…"}}`) and commit `spec.json`. In chat, one line per hook: name, version, and the Frame link. Then build the Premiere handoff (`references/07-premiere-handoff.md`).
 
-Uploading is the only write this skill makes in Frame.io. It never comments, resolves comments, changes statuses or shares.
+Only the MP4s go to Frame. Never upload the XML, SRTs, cards, music or any other project file. Uploading MP4s is the only write this skill makes in Frame.io: it never comments, resolves comments, changes statuses or shares.
