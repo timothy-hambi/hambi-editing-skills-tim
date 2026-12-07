@@ -1,6 +1,30 @@
-# Frame.io delivery (shared by every editing skill)
+---
+name: frame-delivery
+description: "The hambi-editor plugin's shared Frame.io upload step. Uploads each rendered edit round (MP4s only) to the right Frame.io folder for the job type and stacks it on the previous version: UGC from scratch → Edit folder next to the raws; UGC revision → stacked on the commented video; HP → CM# › INT › HP › C#; iterations → editor uploads v1, later rounds stacked on it. Also holds the sign-off words (Render vN, Approved vN). Runs after every Render vN round from ugc-edit, ugc-revision, hp-editor-agent or iteration-editor, and on its own when Tim or an editor says 'upload v3 to Frame', 'stack this on v2', 'push this round to Frame' or 'frame-delivery'."
+---
 
-Every rendered round goes to Frame.io, stacked on the version before it, so reviewers can compare v<N> against the comments left on v<N-1>. Used by `ugc-edit`, `ugc-revision`, `iteration-editor` and `hp-editor-agent`. When the editing plugin is built, this file moves into it unchanged.
+# Frame.io delivery
+
+Every rendered round goes to Frame.io, stacked on the version before it, so reviewers can compare v<N> against the comments left on v<N-1>. This is the only place in the hambi-editor plugin that writes to Frame. The sub-skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`) render, QC and deliver locally, then hand the round here.
+
+## 0. The round handoff
+
+A sub-skill hands over a round after `Render vN`, once QC has passed and the files are delivered locally. Collect these from it (most are already in `spec.json`):
+
+| Field | What it is |
+|---|---|
+| `job_type` | `ugc-edit`, `ugc-revision`, `hp` or `iteration` |
+| `client` | Client name, as on the ticket |
+| `version` | `N` for this round |
+| `files` | One entry per hook or variation: `{key: "H1" / "V1" / "Body", export_name, local_path}`. `local_path` is the workspace render (e.g. `out/<name>.mp4`), never the copy in `/mnt/user-data/outputs/` |
+| `spec_path` | Path to `spec.json`, and the device folder it's committed to (`work\`) |
+| `destination hints` | `ugc-edit`: the Frame link to the raws folder. `ugc-revision`: the Frame link of the commented video per hook. `hp`: the ticket's Campaign (CM#) and Concept # (C#). `iteration`: the editor's Frame link per variation, if already given |
+
+Only files that changed this round are listed. If a field is missing and isn't in `spec.json`, ask for it in one line; don't guess a folder.
+
+When the user asks for the upload on its own ("upload v3 to Frame", "stack this on v2"), build the handoff from their message and the job's `spec.json`, then carry on from step 1.
+
+When the step finishes, give the sub-skill back one line per file (name, version, Frame link, "stacked on v<N-1>" when it was) so it can put them in its round summary.
 
 ## Sign-off words
 

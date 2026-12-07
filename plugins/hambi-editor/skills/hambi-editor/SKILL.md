@@ -1,0 +1,67 @@
+---
+name: hambi-editor
+description: "Entry point for every Hambi edit. Reads the brief (Notion ticket, Frame links, raws, prompt), picks the right sub-skill (ugc-edit, ugc-revision, iteration-editor, or hp-editor-agent as the fallback), runs it, and after every Render vN round uploads the MP4s to Frame.io stacked on the previous version through the plugin's frame-delivery step. Use whenever Tim or an editor says hambi-editor, shares an editor ticket or iteration ticket with footage, raws or a Frame link and asks to edit, cut, stitch, caption, revise, action comments, iterate or rough-cut an ad, or says Render vN / Approved vN on a job in progress."
+---
+
+# hambi-editor
+
+The router for Hambi's editing sub-skills. It decides which sub-skill does the edit, lets that sub-skill run its own workflow, and owns the one shared step none of them do themselves: uploading each round to Frame.io.
+
+```
+brief ──► route ──► sub-skill (intake → sheet → Render vN → render → QC → deliver locally)
+                                                             │
+                                                             ▼
+                                              frame-delivery (upload + stack)
+                                                             │
+                                          notes ◄────────────┘  … until Approved vN → handoff
+```
+
+## 1. Route the job
+
+Read the brief before asking anything: the ticket's name, Ad Type and properties, the links given, and the user's words. Pick the first row that matches.
+
+| # | Signal | Sub-skill |
+|---|---|---|
+| 1 | The user names a sub-skill ("ugc-edit", "iteration-editor", …) | That one |
+| 2 | Ticket named `Iteration_…`, Ad Type **Iterations**, a "Link to original", or a few changes to a finished or live ad (re-hook, re-VO, re-CTA, offer/BFCM angle, reorder) | `iteration-editor` |
+| 3 | Frame.io comments to action on an existing **UGC / creator** edit ("action the comments", "do the amends", a Frame link to a commented version, no raw-footage brief) | `ugc-revision` |
+| 4 | A **UGC / creator** ad cut from the creator's raw files plus a script or prompt, or one UGC part on its own ("just caption this", "add hook titles") | `ugc-edit` |
+| 5 | Anything else: an HP ticket with a script table and footage, or an edit that fits none of the rows above | `hp-editor-agent` (fallback) |
+
+- Comments to action on an **HP** edit go to `hp-editor-agent` (its feedback rounds), not `ugc-revision`.
+- If two rows fit equally (e.g. creator footage but an HP-style script table), ask one question with the two options and say which you'd pick.
+- Say the choice in one line ("Using ugc-edit: creator raws + script."), then load the sub-skill with the Skill tool (`hambi-editor:<name>`; otherwise read `../<name>/SKILL.md`) and follow it from its own first step.
+- If a sub-skill hands over to another (e.g. `ugc-edit` → `ugc-revision`), carry across what's been collected and keep the same Frame step.
+
+## 2. Let the sub-skill run
+
+The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, local delivery (`Exports vN`, `work\spec.json`, Edit Review) and the Premiere handoff. Don't duplicate or shortcut any of it. Sub-skills make no Frame.io writes; they read from Frame (footage, comments, originals) only.
+
+## 3. After every rendered round: upload to Frame
+
+When the sub-skill has rendered a round on `Render vN`, passed QC and delivered it locally, load `hambi-editor:frame-delivery` (otherwise read `../frame-delivery/SKILL.md`) and run it with the round handoff it lists. Then return the per-file Frame lines to the sub-skill's round summary.
+
+- Upload only after QC passes (and, for iterations, after the lock check passes). A failed QC never reaches Frame.
+- Only the files that changed this round go up.
+- `Approved vN` never triggers an upload: the approved version is already on Frame from its round. It triggers the sub-skill's final handoff only.
+- If the upload fails (proxy refuses the PUTs, connection reset), don't loop. The round is still delivered locally; say which files go into which Frame folder by hand and carry on.
+
+## 4. Sign-off words
+
+The same everywhere in the plugin (details in `frame-delivery`):
+
+- `Render vN`: the sheet is signed off. Render, QC, deliver, upload.
+- `Approved vN`: the concept is signed off. Final handoff, no new render, no upload.
+- A bare "approved" or "render" with no version: ask which version.
+
+## 5. Resuming a job
+
+If the user comes back with notes, `Render vN` or `Approved vN` and the workspace has no `spec.json`, route the same way as section 1 (the ticket and links tell you the sub-skill), then follow that sub-skill's resume check. The Frame destination and earlier file/stack IDs are in `spec.json` `frame`, so later rounds stack onto the same place.
+
+## Shared sources
+
+All sub-skills read the house rules from the `hambi-editing-skills-tim` repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\`): `standards/editing-standards.md`, `standards/ugc-standards.md` (UGC only) and `brand-hubs/<client>.md`. Order of authority: ticket → client rules → house standards.
+
+Plugin-level rules shared by more than one sub-skill live in this skill's `references/`:
+
+- `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Sub-skills read it when they reach those steps; routing doesn't need it.

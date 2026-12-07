@@ -12,11 +12,7 @@ One folder per Claude skill. Each folder contains:
 | `editor-pipeline-check/` | Live | Daily 12AM PH run, morning brief, deadline and capacity checks, Notes check |
 | `ticket-status-checker/` | Live | Checks which Client Review tickets are actually approved (read-only) |
 | `slack-checkmark-check/` | Live | Who has and hasn't ✅'d a Slack message |
-| `premiere-script-prompt/` | Live | Ticket to timecoded cut sheet, then build in Premiere after approval |
-| `hp-editor-agent/` | Live | HP/UGC rough cut without Premiere (Cowork) |
-| `iteration-editor/` | Live | Iterations of running ads with a lock check |
-| `ugc-revision/` | Live | Actions Frame.io feedback on creator UGC ads |
-| `ugc-edit/` | In progress | UGC edit from scratch: stitch raws to script, TikTok-native captions and headlines, optional music and Brand Guide, Frame.io upload |
+| `premiere-script-prompt/` | Retired | No longer used; its cut and subtitle rules moved into the hambi-editor plugin |
 | `frame-feedback-int/` | Live | Internal Frame.io feedback sweep into editing standards updates |
 | `frame-feedback-ext/` | Live | Client Frame.io feedback sweep into Brand Hub updates |
 | `edit-performance-tracker/` | Live | Monthly report on how HP edits perform once live |
@@ -26,3 +22,5 @@ One folder per Claude skill. Each folder contains:
 | `brand-hub-builder/` | Planned | Builds Brand Hubs and the Frame.io tagging structure |
 
 Update the status column when a skill moves from Planned to In progress to Live.
+
+The editing skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`) and the Frame.io upload step now live in the **hambi-editor** plugin: `plugins/hambi-editor/`. See its README.

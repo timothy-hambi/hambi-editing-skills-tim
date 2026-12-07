@@ -19,6 +19,8 @@ Prints the TTF path, its family name and any missing glyphs. TikTok Sans has no 
 ## 2. Words and line breaks
 
 - **Wording:** captions follow what's actually said (C1). Where the line was said word for word from the script, use the script's punctuation and capitals; where it changed on the shoot, follow the audio with standard grammar (C8) and list it under *What the creator says vs the ticket*.
+- **Punctuation stays on the cue (C7, C8).** Keep full stops, commas, question marks, ellipses and capitals exactly as the script has them, including on the last word of a cue ("The cap.", "Hair loss."). Never strip end punctuation. Build it by writing each clip's caption text in full (audio wording + script punctuation), then aligning those tokens to the transcript's word timings (difflib on normalised words); replaced or extra words share the time span of the audio words they replace.
+- A punctuated word ends its cue. A lone short word that ends a sentence joins the cue before it ("nobody tells you,"), not the next one.
 - **Accuracy:** brand and product names exact (C4), numerals (C5), UK spelling and £ for UK clients (C6), caption spelling matches overlay spelling (C3).
 - **Breaks:** if the user marked the script with "/", each chunk is one cue, worded exactly as marked; never re-break them, flag cues over ~32 characters instead. If they replied "default": up to 4 words per cue when every word is short, up to 2 when any word has 6+ letters. A script row end always ends a cue.
 
@@ -26,7 +28,9 @@ Prints the TTF path, its family name and any missing glyphs. TikTok Sans has no 
 
 Align each chunk to the kept words in the cut (fuzzy match against the final timeline, not the raw clip):
 
-- Start on the first word, snapped down to a frame.
+- Start on the **voice onset** of the first word, not the transcript's word start (whisper starts are often early after a pause, so cues change before the line is said). Take the first 10 ms frame above −40 dBFS from 0.15 s before the word's start; if that lands after the word's end (a very quiet word), keep the transcript start. Snap to a frame.
+- Keep word start times at least 0.08 s apart before chunking, so a quiet word can't collapse into a zero-length cue and vanish.
+- Merge any cue shorter than 0.3 s into a neighbour (back if the previous cue has no end punctuation, otherwise forward, up to ~28 characters).
 - Hold until the next cue if the gap is under 0.5 s; otherwise end 0.1 s after the last word.
 - Minimum 6 frames, no overlaps, cue order matches the script.
 - A chunk with unspoken words goes under *Subtitle mismatches* in the cut sheet; never drop it silently.

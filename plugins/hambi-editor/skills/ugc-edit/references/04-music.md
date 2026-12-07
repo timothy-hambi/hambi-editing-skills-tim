@@ -40,8 +40,8 @@ Never name a specific Artlist track or link: Claude can't search or play the lib
 ## 4. Mixing a supplied track
 
 - Probe it and trim it to the sequence length. If it's too short, loop it with FFmpeg `aloop` at a musical phrase end and say so in the cut sheet.
-- Duck under speech (A2): `sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400` keyed from the dialogue, with the bed sitting about −20 dB under the VO. With no dialogue (mode C), set the bed to land the mix at −14 LUFS.
-- 0.3 s fade-in, 0.5–1 s fade-out on the end card.
+- Duck under speech (A2): `volume=-14dB` on the track (for a track around −12 LUFS; adjust for louder or quieter tracks), then `sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500` keyed from the dialogue, so the bed lands about 15 dB under the VO. Don't go lower: the old default (bed −20 dB, `threshold=0.02:ratio=8`) stacked to about 30 dB under the voice and the reviewer couldn't hear the music (Voy C10). With no dialogue (mode C), set the bed to land the mix at −14 LUFS.
+- 0.3 s fade-in, 1 s fade-out on the end card.
 - Mix, then `loudnorm=I=-14:TP=-1:LRA=11`. Verify with `ebur128`.
 - Check the Brand Guide for music rules (some brands want soft music or none at all).
 
@@ -49,6 +49,6 @@ Record the file, its source path and the level in `spec.json` `music`, and in th
 
 ## QC
 
-- VO always clearly above the music.
+- VO always clearly above the music, and the music still audible under it (about 15 dB below the VO, not 30).
 - No music added when the raws already have a bed.
 - −14 ±0.5 LUFS, true peak below −1 dBTP.

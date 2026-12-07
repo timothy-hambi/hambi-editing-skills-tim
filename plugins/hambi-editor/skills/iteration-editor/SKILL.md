@@ -1,13 +1,13 @@
 ---
 name: "iteration-editor"
-description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → Render vN → FFmpeg render with a lock check that proves nothing else moved → editor uploads v1 to Frame and shares the link; later rounds stacked on it → review rounds (Edit Review if installed, otherwise chat) → Approved vN → Premiere XML. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent or premiere-script-prompt when there is no script table and the job is a few changes to an existing edit."
+description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → Render vN → FFmpeg render with a lock check that proves nothing else moved → editor uploads v1 to Frame and shares the link; the hambi-editor plugin stacks later rounds on it → review rounds (Edit Review if installed, otherwise chat) → Approved vN → Premiere XML. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent when there is no script table and the job is a few changes to an existing edit."
 ---
 
 # Iteration Editor (native edit)
 
 An iteration takes an ad that is already finished and running, changes a few named things, and ships the result as a new ad. The strategist is testing one idea (a new hook line, a different opening clip, a new CTA), so the test only means something if **nothing else changes**.
 
-That is what makes this different from `hp-editor-agent` and `premiere-script-prompt`. There is no script table to cut from. The brief is a short free-text list of changes, and the job is:
+That is what makes this different from `hp-editor-agent`. There is no script table to cut from. The brief is a short free-text list of changes, and the job is:
 
 1. Do exactly those changes.
 2. Leave everything else frame-for-frame and sample-for-sample as it was.
@@ -18,7 +18,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 ## Non-negotiables
 
 1. **Only the listed changes.** If something isn't in the row's Description, it stays. Don't tidy, re-grade, re-caption, re-level or "improve" locked sections, even where they break a house standard. Flag those in the change sheet instead and let Tim decide.
-2. **Sign-off words** (`standards/frame-delivery.md`). `Render vN` signs off the change sheet: render, lock check, deliver, and from v2 on stack the round on the editor's Frame upload. `Approved vN` signs off the iteration: Premiere XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
+2. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the change sheet: render, lock check, deliver, then hand the round to the plugin's Frame step (which, from v2 on, stacks it on the editor's Frame upload). `Approved vN` signs off the iteration: Premiere XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 3. **Locked sections come from the original export.** Rebuild only the section that changes. Everything else is taken straight from the original's final MP4, so it can't drift.
 4. **Lock check on every render.** Run `scripts/lock_check.py` and report the result. A failed range blocks delivery.
 5. **One source of truth.** All edit decisions live in `spec.json`. The renderer, the lock check and the XML builder all read it.
@@ -263,10 +263,7 @@ One variation at a time (parallel renders run out of memory).
 
 Files go in `/mnt/user-data/outputs/<Seq base>/`: one MP4 per variation, the change sheet with the lock-check table, and SRTs only if captions were added or reworded.
 
-**Frame.io, in both modes** (`standards/frame-delivery.md`):
-
-- **v1:** don't upload. Iterations live in a separate folder, so the editor uploads v1 by hand. In the chat summary, ask them to upload each variation's MP4 and paste its Frame link. When the links arrive, `get_file` each one, match it to its variation, and record the `file_id` (and `stack_id`, if any) in `spec.json` `frame.uploaded`.
-- **v2 onwards:** once the round passes the lock check, stack each changed variation's MP4 on its file from the link. Give one line per variation with its Frame link in the chat summary. If no link was ever given, ask for it before uploading; never upload anywhere else.
+**Frame.io, in both modes:** once the round passes the lock check, hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (job type `iteration`). The Frame step handles both cases: on v1 it asks the editor to upload each variation by hand and paste the links, and records them; from v2 on it stacks each changed variation on its file from the link. Don't upload anything to Frame from this skill.
 
 #### Edit Review mode
 
@@ -356,9 +353,11 @@ In the chat summary, list the approved MP4s by name and duration before the XML.
 - Otherwise: `[Brand]_HM_CM[#]_Iteration_C[#]_V[n]`, e.g. `CS_HM_CM5_Iteration_C2_V1`. Multi-word brands use their initials. `<Seq base>` is the same without `_V[n]`.
 - MP4: `<Seq>_v<N>.mp4` · Change sheet: `<Seq base>_ChangeSheet_v<N>.md` · XML: `<Seq base>_ALL_v<N>.xml` · VO: `<Seq>_VO.wav`.
 
-## Project route (only when the user offers it)
+## Hand-off is always the XML and project files
 
-If the original Premiere project is open and the Premiere connector is live, the cleanest iteration is made there: duplicate the original sequence once per variation, name the copies with the convention above, and make only the listed changes in each copy. Steps 1–4 are the same and the approval gate still applies. Use the connector preflight and build rules in `premiere-script-prompt/SKILL.md`. Export a review MP4 per variation and still run the lock check against the original export.
+The default and only built-in hand-off is step 9: the Premiere XML plus the project files (approved MP4s, original export, SRTs, new VO, card PNGs). Don't drive Premiere through the Premiere connector, even if Premiere is open and the connector is live. The editor imports the XML and finishes in their own project; offering the "changed section only into a duplicate of the original sequence" route in step 9 is advice for the editor, not something Claude builds.
+
+If the user explicitly asks for the iteration to be built inside their open Premiere project, say that this skill delivers XML and project files, and do that unless they confirm they still want a connector build.
 
 ## Known limits (say these up front when they apply)
 

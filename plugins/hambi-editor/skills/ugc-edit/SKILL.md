@@ -1,6 +1,6 @@
 ---
 name: ugc-edit
-description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render, upload every round's MP4s to Frame.io stacked on the previous version, and on final sign-off save the Premiere project files (XML, SRTs, cards, music) locally. Each part can also run on its own ('just caption this', 'add the hook titles', 'upload v2 to Frame'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
+description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render (the hambi-editor plugin uploads every round to Frame.io), and on final sign-off save the Premiere project files (XML, SRTs, cards, music) locally. Each part can also run on its own ('just caption this', 'add the hook titles'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
 ---
 
 # UGC Edit (from scratch)
@@ -17,15 +17,15 @@ The skill is split into **categories**. A full edit runs them in order, but each
 | 4 | Music | `references/04-music.md` | Optional: only if the raws have no music and the user wants a track |
 | 5 | Brand Guide | `references/05-brand-guide.md` | Optional: only when the user says the brand needs it |
 | 6 | Revision from Frame comments | hands over to `ugc-revision` | Only when the job is actioning Frame comments |
-| 7 | Upload to Frame.io (MP4s only, stacked per version) | `standards/frame-delivery.md` (shared) | On every rendered round, after QC |
+| 7 | Upload to Frame.io (MP4s only, stacked per version) | done by the plugin: `../frame-delivery/SKILL.md` | On every rendered round, after QC: hand the round over, don't upload here |
 | 8 | Premiere handoff (project files, local only) | `references/07-premiere-handoff.md` | Only on `Approved vN` (concept signed off) |
 
 Read only the reference files for the categories this run needs. Scripts are in `scripts/`.
 
 ## Step 0: Route the request
 
-1. **Revision check (category 6).** If the user wants comments on an existing UGC edit actioned ("action the Frame comments", "do the amends", "revise H2 from the client notes", a Frame link to a version with comments and no raw-footage brief), this isn't a new edit. Say in one line that you're using ugc-revision, then load it with the Skill tool (`anthropic-skills:ugc-revision`; otherwise read `**/ugc-revision/SKILL.md`) and follow it. Carry across anything already collected here: the Brand Guide answer, the Frame folder link and any fonts. ugc-revision uploads and stacks its own rounds (`standards/frame-delivery.md`), so don't upload them again here.
-2. **Single category.** If the user asks for one part only (e.g. "just add captions to this export", "add hook titles to these three hooks", "upload v3 to Frame"), run that category's reference on the file given and skip the rest. Still ask the Brand Guide question if text styling is involved.
+1. **Revision check (category 6).** If the user wants comments on an existing UGC edit actioned ("action the Frame comments", "do the amends", "revise H2 from the client notes", a Frame link to a version with comments and no raw-footage brief), this isn't a new edit. Say in one line that you're using ugc-revision, then load it with the Skill tool (`hambi-editor:ugc-revision`; otherwise read `../ugc-revision/SKILL.md`) and follow it. Carry across anything already collected here: the Brand Guide answer, the Frame folder link and any fonts. Its rounds go to Frame through the plugin's Frame step like every other round.
+2. **Single category.** If the user asks for one part only (e.g. "just add captions to this export", "add hook titles to these three hooks"), run that category's reference on the file given and skip the rest. Still ask the Brand Guide question if text styling is involved.
 3. **Full edit.** Otherwise run the full workflow below.
 
 ## Step 1: Intake (one message, ask only for what's missing)
@@ -35,7 +35,7 @@ Pull what you can from the prompt and the Notion ticket first (`notion-fetch`, `
 1. **Script.** The Notion ticket, or a pasted script with the hooks and body.
 2. **Raw files.** A Frame.io folder, Google Drive folder or local folder under `D:\Hambi\`.
 3. **Brand Guide (category 5).** "Does this brand need its Brand Guide applied? Name the brand, or say no." Not every brand needs it, so never assume either way. If the ticket links a Brand Hub, treat that as a yes.
-4. **Frame.io upload folder (category 7).** Rounds go into an `Edit` folder next to the raws folder on Frame (`standards/frame-delivery.md`), so a Frame link to the raws is enough and you don't ask. If the raws aren't on Frame at all, ask which Frame folder to use now so the upload doesn't stall.
+4. **Frame.io upload folder (category 7).** Rounds go into an `Edit` folder next to the raws folder on Frame (plugin Frame step), so a Frame link to the raws is enough and you don't ask. If the raws aren't on Frame at all, ask which Frame folder to use now so the upload doesn't stall.
 5. **Caption line breaks (category 2).** Offer: mark subtitle breaks with "/" in the script, or reply "default" for the house rule.
 
 Don't ask about music here. That's decided after the raws are analysed (category 4).
@@ -58,12 +58,12 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 
 ## Non-negotiables
 
-1. **Sign-off words** (`standards/frame-delivery.md`). `Render vN` signs off the cut sheet: render, QC, deliver and upload the round to Frame. `Approved vN` signs off the concept: Premiere handoff and usage log only. Never render without `Render vN`; never build the handoff without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
-2. **One source of truth.** Every decision (segments, captions, headlines, music, brand settings) lives in `spec.json`. The renderer, the SRT writer, the XML builder and the upload step read only `spec.json`.
+1. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the cut sheet: render, QC, deliver, then hand the round to the plugin's Frame step. `Approved vN` signs off the concept: Premiere handoff and usage log only. Never render without `Render vN`; never build the handoff without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
+2. **One source of truth.** Every decision (segments, captions, headlines, music, brand settings) lives in `spec.json`. The renderer, the SRT writer, the XML builder and the plugin's Frame step read only `spec.json`.
 3. **Never invent copy.** Headline and overlay text comes from the ticket or prompt, word for word. Prices, offers and claims are never made up. Missing copy becomes a visible placeholder (`[HOOK TEXT] H2`) plus a suggestion in the cut sheet.
 4. **Version everything.** `vN` in every filename, each round in its own `Exports vN` folder, never overwrite a delivered version, locally or on Frame.
 5. **Render one sequence at a time.** The workspace has 2 CPUs and 7 GB RAM; parallel renders get killed.
-6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. The only Frame writes are creating the `Edit` folder and uploading and stacking each round's MP4s (category 7). Project files (XML, SRT, cards, music) stay local.
+6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. This skill makes no Frame writes; the plugin's Frame step creates the `Edit` folder and uploads and stacks each round (category 7). Project files (XML, SRT, cards, music) stay local.
 
 ## Tools this skill needs
 
@@ -77,8 +77,10 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 4. **Music check** (category 4): run `scripts/music_check.py` on the raws. If they have no music, ask the one music question. Don't wait for the answer to send the cut sheet.
 5. **Cut sheet + style frames (approval gate):** one cut sheet covering stitch, captions, headlines, music status and brand settings, plus 4–5 style frames showing captions and headlines on real frames. Ask for `Render vN` or tweaks.
 6. **Build `spec.json`** and **render** (categories 1–4 together, one sequence at a time).
-7. **QC** (below), then **deliver** the round and **upload it to Frame** (category 7), stacked on the previous version.
-8. **Feedback rounds** until the user sends `Approved vN`. Notes come in chat or as Frame comments on the uploaded round; each becomes a `spec.json` change in a new cut sheet (`Render vN+1`). Re-render only what changed; the new round stacks on top of the last on Frame. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).
+7. **QC** (below), then **deliver** the round locally, then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (category 7).
+8. **Feedback rounds** until the user sends `Approved vN`. Notes come in chat or as Frame comments on the uploaded round; each becomes a `spec.json` change in a new cut sheet (`Render vN+1`). Re-render only what changed; the new round goes to the plugin's Frame step and stacks on top of the last. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).
+   - **Frame comment timecodes** are `HH:MM:SS:FF` at 30 fps (`00:00:29:06` = 29.2 s), and a comment's `duration` is in frames (a "remove" note with `duration: 20` covers a 20-frame range). Map each note onto the version it was left on, using that version's `spec_v<N>.json`, not the current one.
+   - **Versioning:** a round delivered only in chat still counts as delivered, so the next round is a new `vN` even if that round never went to Frame. Gaps in the Frame stack (e.g. v1 → v3 → v4) are fine; say so in the round summary.
 9. **`Approved vN`:** build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to `<device_root>\Premiere\v<N>\` on the user's computer. The approved MP4s are already on Frame from that round; don't upload again. Project files are never uploaded to Frame.
 10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (local `usage-log.csv`, then the HP Editor Usage Log in Notion via the Notion connector), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
 
@@ -112,7 +114,8 @@ Same base format as `ugc-revision` (sources, hooks, segments with `speed` or `fi
 
 Per sequence, one FFmpeg `filter_complex`:
 
-- **Picture:** `split` before trimming one input more than once → per segment `trim`, `setpts=<1/speed>*(PTS-STARTPTS)`, `fps=30` → `concat` → `tpad=stop_mode=clone:stop_duration=0.2`.
+- **Picture:** `split` before trimming one input more than once → per segment **`trim=start_frame=A:end_frame=B`** with `A=round(in×30)`, `B=round(out×30)` on the 30 fps CFR proxies, then `setpts=<1/speed>*(PTS-STARTPTS)` → optional punch-in `crop=…,scale=1080:1920` → `concat` → `tpad=stop_mode=clone:stop_duration=0.2`. Never trim picture by seconds (`trim=in:out`) and never add `fps=30` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (C10 v1 drifted ~0.4 s by 41 s).
+- **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/30:end=B/30`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing).
 - **HLG sources** (`color_transfer=arib-std-b67`): `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`.
 - **Headlines:** `overlay=0:0:enable='between(t,a,b)'` per card PNG (category 3).
 - **Captions:** `ass=<seq>.ass:fontsdir=<fonts dir>` last, on top of everything (category 2). Captions stay on under headlines, except where they'd repeat the headline on screen; then only the headline shows.
@@ -122,6 +125,7 @@ Per sequence, one FFmpeg `filter_complex`:
 ## QC (every render)
 
 - Duration matches `spec.json` within 0.1 s; −14 ±0.5 LUFS integrated, true peak below −1 dBTP.
+- **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`). Spot-check one mid-video join: the output frame at a segment's timeline start should match that segment's first source frame (grayscale MSE on small thumbnails).
 - A frame strip at every cut, every headline change and every caption change. Look at it before delivering.
 - No kept word lost; captions match the audio (C1–C8).
 - Run the `ugc-standards.md` pre-export checklist, then the `editing-standards.md` one.
@@ -129,7 +133,7 @@ Per sequence, one FFmpeg `filter_complex`:
 ## Deliver each round
 
 - Outputs in `/mnt/user-data/outputs/<CLIENT>_<CONCEPT>/`: one MP4 per hook, one SRT per hook, the cut sheet.
-- `SendUserFile` the MP4s (`display: render`), then `device_commit_files` with each **fileUuid** into `<device_root>\Exports vN\` (committing script-made files by `stagedPath` returns HTTP 400). Also commit `spec.json` and `asr.json` into `<device_root>\work\` so a later session can resume.
+- `SendUserFile` the MP4s (`display: render`), then `device_commit_files` with each **fileUuid** into `<device_root>\Exports vN\` (committing script-made files by `stagedPath` returns HTTP 400). Also commit `spec.json`, a copy named `spec_v<N>.json` and `asr.json` into `<device_root>\work\` so a later session can resume and Frame notes can be mapped onto the version they were left on.
 - In chat: 3–5 lines covering runtime per hook, music status, Brand Guide on/off, ⚠️ items and open questions. One line per hook with its Frame link. Ask for timestamped notes (chat or Frame comments) or `Approved vN`.
 
 ## Naming
@@ -160,3 +164,6 @@ Whenever a repo file changes, give the GitHub step: the updated file ready in th
 - TikTok Sans from jsDelivr has no ★ glyph. Draw stars as polygons in Pillow.
 - The TikTok Sans TTF reports its family as "TikTok Sans Light SemiBold"; `captions_ass.py` reads the real name from the file, so never hard-code it.
 - Frame.io folder listings can be huge; let the tool save them to disk and parse with `jq`.
+- The script table is often not on the ticket. On Hambi UGC briefs it lives on the brief's **Script** page → *Deliverables Breakdown* database → the concept's row page (script table plus an inline Hooks database). If the brief looks like an empty template, open that row before cutting to the audio alone.
+- Frame comment attachments (reference images) can't be downloaded through the Frame connector. Ask the user to paste the image in chat.
+- Notion `query-data-sources` (rows/SQL) has a shared workspace allowance. If it's used up, read the database with the Notion token tools (`notionApi__API-query-data-source`) instead.
