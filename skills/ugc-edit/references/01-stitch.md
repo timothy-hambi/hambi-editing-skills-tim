@@ -68,4 +68,4 @@ Lines that were never recorded go in the cut sheet under **Missing lines** with 
 - **Placeholders, missing lines, alternates, corrections.**
 - **⚠️ items** (rotated or cropped clips, partial fixes) and **open questions** (conflicts between sources, per the order of authority).
 
-Render 4–5 **style frames** (tone-mapped stills with the planned headline and caption burned in, `hstack`ed into one JPG). Send the cut sheet and the style frames, keep the chat summary short, and ask for `APPROVED vN` or tweaks.
+Render 4–5 **style frames** (tone-mapped stills with the planned headline and caption burned in, `hstack`ed into one JPG). Send the cut sheet and the style frames, keep the chat summary short, and ask for `Render vN` or tweaks.

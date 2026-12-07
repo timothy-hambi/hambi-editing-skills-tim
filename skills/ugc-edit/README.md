@@ -10,8 +10,10 @@ Edits a UGC (creator) ad from scratch to `standards/ugc-standards.md`, without P
 4. **Music (optional):** only asked for when the raws have no music.
 5. **Brand Guide (optional):** asked at the start; pulled from the Brand Guide Checklist in Notion when needed.
 6. **Revision:** if the job is just actioning Frame.io comments, it hands over to `ugc-revision`.
-7. **Frame.io upload:** the approved MP4s go into the Frame folder given for the job (it asks if none was given), stacked on any earlier version.
-8. **Premiere handoff:** on approval, the project files (XML, SRTs, caption style file, headline PNGs, music, font and a README) are saved to the job's `Premiere\v<N>\` folder on your computer. They stay local and are never uploaded to Frame.
+7. **Frame.io upload:** every rendered round goes into an `Edit` folder next to the raws on Frame, stacked on the previous version so comments can be compared (shared step: `standards/frame-delivery.md`).
+8. **Premiere handoff:** on `Approved vN`, the project files (XML, SRTs, caption style file, headline PNGs, music, font and a README) are saved to the job's `Premiere\v<N>\` folder on your computer. They stay local and are never uploaded to Frame.
+
+Sign-off words: `Render vN` approves the cut sheet and renders the round; `Approved vN` signs off the concept and builds the handoff.
 
 Use it by saying "ugc-edit" with a ticket or script and the raw files, or ask for one part only, e.g. "ugc-edit: just caption this export".
 

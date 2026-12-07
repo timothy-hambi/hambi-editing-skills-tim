@@ -1,6 +1,6 @@
 # Premiere handoff (final project files)
 
-Runs automatically once the user approves a version, straight after the MP4s are uploaded to Frame (category 7). The project files **stay local**: they're saved on the user's computer only and are never uploaded to Frame.io.
+Runs only when the user sends `Approved vN` (the concept is signed off). The MP4s for that version are already on Frame from its round (category 7), so nothing is uploaded here. The project files **stay local**: they're saved on the user's computer only and are never uploaded to Frame.io.
 
 Check first that the approved version is the latest in `spec.json`. If any notes from the last round are still open, list them and ask whether to ignore them.
 

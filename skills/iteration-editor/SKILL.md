@@ -1,6 +1,6 @@
 ---
 name: "iteration-editor"
-description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → approval → FFmpeg render with a lock check that proves nothing else moved → review rounds (Edit Review if installed, otherwise chat) → Premiere XML. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent or premiere-script-prompt when there is no script table and the job is a few changes to an existing edit."
+description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → Render vN → FFmpeg render with a lock check that proves nothing else moved → editor uploads v1 to Frame and shares the link; later rounds stacked on it → review rounds (Edit Review if installed, otherwise chat) → Approved vN → Premiere XML. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent or premiere-script-prompt when there is no script table and the job is a few changes to an existing edit."
 ---
 
 # Iteration Editor (native edit)
@@ -18,7 +18,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 ## Non-negotiables
 
 1. **Only the listed changes.** If something isn't in the row's Description, it stays. Don't tidy, re-grade, re-caption, re-level or "improve" locked sections, even where they break a house standard. Flag those in the change sheet instead and let Tim decide.
-2. **Approval gate.** Never render before the user approves a change sheet ("APPROVED vN"). Never export the XML before the edit is signed off.
+2. **Sign-off words** (`standards/frame-delivery.md`). `Render vN` signs off the change sheet: render, lock check, deliver, and from v2 on stack the round on the editor's Frame upload. `Approved vN` signs off the iteration: Premiere XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 3. **Locked sections come from the original export.** Rebuild only the section that changes. Everything else is taken straight from the original's final MP4, so it can't drift.
 4. **Lock check on every render.** Run `scripts/lock_check.py` and report the result. A failed range blocks delivery.
 5. **One source of truth.** All edit decisions live in `spec.json`. The renderer, the lock check and the XML builder all read it.
@@ -198,7 +198,7 @@ Write `<Seq base>_ChangeSheet_v<N>.md` to `/mnt/user-data/outputs/<Seq base>/`:
 - Otherwise put a **VO request** in the change sheet: the exact text per variation, the voice name, the file names to use (`<Seq>_VO.wav`) and where to drop them.
 - Never swap in a different voice to keep things moving.
 
-Where the change is visual, render **style frames**: the new opening frame per variation, and one frame per changed text element, `hstack`ed into one JPG. Then ask for "APPROVED vN" or tweaks. Keep the chat summary to a few lines.
+Where the change is visual, render **style frames**: the new opening frame per variation, and one frame per changed text element, `hstack`ed into one JPG. Then ask for `Render vN` or tweaks. Keep the chat summary to a few lines.
 
 **Sheet-only mode.** If the user asks for "just the change sheet" (e.g. to brief an editor who has the original project), stop here and deliver the sheet as the hand-off. It should be complete enough for an editor to action without opening the ticket.
 
@@ -263,6 +263,11 @@ One variation at a time (parallel renders run out of memory).
 
 Files go in `/mnt/user-data/outputs/<Seq base>/`: one MP4 per variation, the change sheet with the lock-check table, and SRTs only if captions were added or reworded.
 
+**Frame.io, in both modes** (`standards/frame-delivery.md`):
+
+- **v1:** don't upload. Iterations live in a separate folder, so the editor uploads v1 by hand. In the chat summary, ask them to upload each variation's MP4 and paste its Frame link. When the links arrive, `get_file` each one, match it to its variation, and record the `file_id` (and `stack_id`, if any) in `spec.json` `frame.uploaded`.
+- **v2 onwards:** once the round passes the lock check, stack each changed variation's MP4 on its file from the link. Give one line per variation with its Frame link in the chat summary. If no link was ever given, ask for it before uploading; never upload anywhere else.
+
 #### Edit Review mode
 
 Don't post the MP4s in chat. `<ER>` is the Edit Review folder found in the review-mode check; its layout is in `<ER>\README.md`.
@@ -288,7 +293,7 @@ Don't post the MP4s in chat. `<ER>` is the Edit Review folder found in the revie
 #### Chat mode (default)
 
 - `SendUserFile` each MP4 with `display: render`, plus the change sheet. If a folder is connected, also commit the MP4s and change sheet into it with `device_commit_files`, beside the original if it lives there, and say where.
-- Use the same 3–5 line summary, and ask for notes as replies in chat, with a timecode and the variation (e.g. "V1 0:09.4: start the bag shot later"). "Approved" or "APPROVED v<N>" in chat signs it off.
+- Use the same 3–5 line summary, and ask for notes as replies in chat, with a timecode and the variation (e.g. "V1 0:09.4: start the bag shot later"). `Approved v<N>` in chat signs it off (a bare "approved" gets a one-line question about the version).
 
 ### 8. Feedback rounds
 
@@ -316,7 +321,7 @@ After each round, sort the notes as the other skills do: all clients → offer `
 
 ### 9. Approval → Premiere XML
 
-**Sign-off** is any of: the app's copied `iteration-editor: APPROVED <CODE> v<N>` (or the older `HP-editor-agent: APPROVED …` for an iteration job code); `status.json` showing `{state: "approved", version: N}`; or "approved" in chat. In Edit Review mode, stage `status.json` first and check that the approved version is the latest. If notes are still open, list them and ask whether to ignore them.
+**Sign-off** is any of: the app's copied `iteration-editor: APPROVED <CODE> v<N>` (or the older `HP-editor-agent: APPROVED …` for an iteration job code); `status.json` showing `{state: "approved", version: N}`; or `Approved v<N>` in chat. In Edit Review mode, stage `status.json` first and check that the approved version is the latest. If notes are still open, list them and ask whether to ignore them.
 
 On sign-off, build **one** FCP7 xmeml v4 file, `<Seq base>_ALL_v<N>.xml`, with one sequence per variation, following `ugc-revision` step 8 for structure, `pathurl`s and validation.
 

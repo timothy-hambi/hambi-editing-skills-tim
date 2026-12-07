@@ -1,6 +1,6 @@
 ---
 name: "ugc-revision"
-description: "Action client/internal Frame.io feedback on a creator's UGC ad (all hooks) without Premiere: Notion ticket → cut sheet → approval → FFmpeg render → feedback loops → single Premiere XML."
+description: "Action client/internal Frame.io feedback on a creator's UGC ad (all hooks) without Premiere: Notion ticket → cut sheet → Render vN → FFmpeg render → upload stacked on the commented Frame video → feedback loops → Approved vN → single Premiere XML."
 ---
 
 # UGC Revision (native edit)
@@ -11,7 +11,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 
 ## Non-negotiables
 
-1. **Approval gate.** Never render before the user approves a cut sheet. Never export the XML before the user says the edit is final ("approved, no more notes").
+1. **Sign-off words** (`standards/frame-delivery.md`). `Render vN` signs off the cut sheet: render, QC, deliver and upload the round to Frame, stacked on the video that carries the comments. `Approved vN` signs off the concept: final XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 2. **One source of truth.** All edit decisions live in `spec.json`. The renderer and the XML builder both read it, so the MP4 and the XML can't drift apart.
 3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. Both live in the repo's `standards/` folder (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
 4. **Brand rules.** Pull fonts, colours, offer wording and banned visuals from the client's Brand Hub and the Client overrides in `editing-standards.md`. If a brand font file isn't available, ask once. If none is supplied, use the agreed stand-in and flag it.
@@ -55,7 +55,7 @@ Write `<CLIENT>_<CONCEPT>_CutSheet_vN.md` to `/mnt/user-data/outputs/<CLIENT>_<C
 - **Timings per hook:** in/out seconds, picture, and which card is on screen.
 - **Open points:** partial fixes, missing T&Cs, font stand-ins, and anything the footage can't deliver.
 
-Render **style frames**: 4–5 tone-mapped stills with the new cards overlaid, `hstack`ed into one JPG. Check the cards stay clear of the product and inside the safe zone. Then ask for "APPROVED vN" or tweaks, and keep the chat summary short.
+Render **style frames**: 4–5 tone-mapped stills with the new cards overlaid, `hstack`ed into one JPG. Check the cards stay clear of the product and inside the safe zone. Then ask for `Render vN` or tweaks, and keep the chat summary short.
 
 ### 4. Build `spec.json`
 
@@ -123,7 +123,9 @@ Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fonts
 
 Use `SendUserFile` with `display: render` for the MP4s, then `device_commit_files` with each **fileUuid** into `<device_root>\Exports vN\`. Committing script-made MP4s via `stagedPath` returns HTTP 400.
 
-In the chat, say in 2–3 lines what changed and flag anything you'd change next. Then ask for notes with timestamps.
+Then upload each changed hook's MP4 to Frame, stacked on the video whose comments were actioned (one stack per hook), following `standards/frame-delivery.md`. Unchanged hooks aren't re-uploaded. Record the file and stack IDs in `spec.json` `frame.uploaded`.
+
+In the chat, say in 2–3 lines what changed, give one line per hook with its Frame link ("stacked on v<N-1>"), and flag anything you'd change next. Then ask for timestamped notes (chat or Frame comments) or `Approved vN`.
 
 ### 7. Feedback loops
 
@@ -132,7 +134,7 @@ For each round:
 1. Map every note to a `spec.json` change.
 2. Bump `version`.
 3. Re-render only the hooks that changed (copy unchanged hooks forward under the new `vN` name).
-4. QC, then deliver to `Exports vN`.
+4. QC, deliver to `Exports vN`, and upload the changed hooks to Frame, stacked on their previous version.
 
 After each round, sort the feedback:
 
@@ -141,7 +143,7 @@ After each round, sort the feedback:
 - **Applies to one client:** goes into Client overrides / Brand Hub.
 - **Applies to this ad only:** stays on the ticket.
 
-### 8. Final XML (only after sign-off)
+### 8. Final XML (only on `Approved vN`)
 
 Build **one** FCP7 xmeml v4 file: `<xmeml><project><children><bin><name>…Sequences</name><children>` followed by one `<sequence>` per hook.
 

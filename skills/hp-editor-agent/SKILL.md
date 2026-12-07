@@ -1,6 +1,6 @@
 ---
 name: "hp-editor-agent"
-description: "Rough-cut an HP/UGC ad from a Notion editor ticket + footage without Premiere: whisper transcripts, take picks, tightening, hooks + body, B-roll search across the client's Frame.io and Google Drive (Exact/Close/Placeholder), '/'-marked one-line SRT subtitles, FFmpeg render, review in the local Edit Review app, Premiere XML on approval."
+description: "Rough-cut an HP/UGC ad from a Notion editor ticket + footage without Premiere: whisper transcripts, take picks, tightening, hooks + body, B-roll search across the client's Frame.io and Google Drive (Exact/Close/Placeholder), '/'-marked one-line SRT subtitles, FFmpeg render, review in the local Edit Review app, every round uploaded to Frame (CM# › INT › HP › C#, stacked per version), Premiere XML on Approved vN."
 ---
 
 # HP Editor Agent (native rough cut)
@@ -12,8 +12,8 @@ It does the same job as `/premiere-script-prompt` script mode, plus the build, b
 - There is no Notion sub-page and no separate execute chat.
 - Before cutting, it collects the subtitle line breaks (step 1b).
 - It searches the client's Frame.io and Google Drive for B-roll before falling back to stock or placeholders, so editors don't have to supply every shot by hand (step 3b).
-- It renders v1, then works through feedback rounds (v2, v3…).
-- When the edit is approved, it delivers a **Premiere Pro XML** and the **subtitle SRTs**.
+- It renders v1, then works through feedback rounds (v2, v3…). Every round is also uploaded to Frame.io under `CM#` › `INT` › `HP` › `C#`, stacked on the previous version (`standards/frame-delivery.md`).
+- When the edit is signed off with `Approved vN`, it delivers a **Premiere Pro XML** and the **subtitle SRTs**.
 - It logs each stage's workload and usage to the HP Editor Usage Log in Notion, with a local CSV copy, so the cost of a run can be measured on the Team plan (step 10).
 
 ## Reference files
@@ -285,6 +285,8 @@ Put these in `/mnt/user-data/outputs/<Seq base>/`:
 
 Then upload them to **Edit Review**, the local Frame.io-style review app. Don't post the MP4s in chat.
 
+**Frame.io:** also upload each hook's MP4 (and the Body, if it was rendered) to the client's Frame project under `CM#` › `INT` › `HP` › `C#`, creating missing folders, stacked on that hook's previous version, following `standards/frame-delivery.md`. Put the Frame link per hook in the chat summary.
+
 **Edit Review folder:** `D:\Hambi\03. Claude\Edit Review\`. The app is `review.html`, which opens in Chrome or Edge with no install. Its layout is described in `README.md` in that folder.
 
 1. **Job folder.** Each job lives in `jobs\<Seq base>\`, e.g. `jobs\CS_HM_CM4_UGC_C18\`. On v1, create `job.json`:
@@ -348,7 +350,9 @@ When the edit is approved, deliver the Premiere hand-off. Approval is any of:
 
 - the app's copied message, `HP-editor-agent: APPROVED <CODE> v<N> …`;
 - `status.json` showing `{state: "approved", version: N}`;
-- a chat "approved", "signed off" or "no more notes".
+- `Approved v<N>` in chat (the shared sign-off word, `standards/frame-delivery.md`). A bare "approved", "signed off" or "no more notes" with no version gets a one-line question about which version.
+
+The approved MP4s are already on Frame from their round; don't upload them again.
 
 First stage `status.json` and check that the approved version is the latest. If notes are still open, list them and ask whether to ignore them.
 
