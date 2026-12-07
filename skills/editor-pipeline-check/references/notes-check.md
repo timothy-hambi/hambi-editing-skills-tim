@@ -1,6 +1,6 @@
 # Notes check
 
-A daily accountability check. Every editor ticket due this week should have a fresh update (an ETA or context) in its Notes comments. Tickets with an update are summarised. Tickets without one are flagged to Tim with a ready-to-send Slack nudge.
+A daily accountability check. Every editor ticket due this week should have a fresh update (an ETA or context) in its Notes comments. Tickets with an update are summarised. Tickets without one are flagged to Tim so he can follow up himself. The check never creates Slack drafts or messages editors.
 
 It works from the Query A snapshot after the shared scope filters in SKILL.md. Dates use the report day.
 
@@ -9,7 +9,6 @@ It works from the Query A snapshot after the shared scope filters in SKILL.md. D
 - How "new" updates work
 - Extra scope filters
 - Classify each this-week ticket
-- Draft nudges
 - Older overdue footnote
 - On-demand use
 
@@ -43,30 +42,11 @@ On top of the shared filters:
 - **Updated, new ETA**: a new comment states or changes a delivery, send or SQ date. Capture the new date and compare it with the Due date. If it's later than the Due date, mark it **ETA slip**.
 - **Updated, context only**: a new comment gives progress, a blocker or a dependency (footage, VO, AI production, client feedback) but no date. Summarise it in one line.
 - **No update**: no new comment in the window. Quote the latest older comment with its date so Tim has context, or say "no notes ever".
-- **Unassigned**: no Assigned to. Flag it separately, because there's no one to nudge.
-
-## Draft nudges
-
-For every editor with one or more **No update** this-week tickets, create one draft in their DM with `slack_send_message_draft`. Find their Slack user ID with `slack_search_users` by name or email.
-
-- Drafts only. Never use `slack_send_message` to an editor unless Tim says to send in that moment.
-- Older overdue tickets don't get nudges.
-- No nudge for Jelix Organista.
-
-Tone: Kind Candour, blame-neutral, conversational and short.
-
-```
-Hey <first name>! Quick check-in on <this one / these>:
-• <Client> <Concept/ticket link> (due <Day DD>)
-Could you drop a quick update in the Notes comments with where it's at and your ETA? Shout if anything's blocking you and I'll help clear it. Thanks!
-```
-
-- If `attached_draft_exists` comes back, don't overwrite the draft. Paste the nudge text under that editor in Tim's checklist instead.
-- If an editor can't be found in Slack, say so in the checklist.
+- **Unassigned**: no Assigned to. Flag it separately, because there's no one to follow up with.
 
 ## Older overdue footnote
 
-For visibility only. Don't fetch comments, classify or draft nudges for these. Group by month due, oldest first, one compact line per ticket:
+For visibility only. Don't fetch comments or classify these. Group by month due, oldest first, one compact line per ticket:
 
 ```
 *Older overdue (<N>)*: still in Editor Ticket / Active / Needs INT / Needs EXT Amends with a due date before this week
@@ -84,6 +64,5 @@ In the daily run this is the last threaded reply. If there are none, skip it.
 When Tim asks for the Notes check on its own in chat:
 
 - Show the checklist and the older overdue footnote in chat, in this order: No update, ETA slips, Updated, Unassigned / data issues, Older overdue.
-- Ask before creating drafts.
-- If Tim then says "send them", send the nudges with `slack_send_message` to each editor and delete the matching drafts (`draft_id`).
+- Don't create Slack drafts or message editors. If Tim asks you to message an editor, send only what he asks for, in that moment.
 - If he asks for it in Slack too, use the daily-run DM format from SKILL.md with only the Notes check sections.

@@ -1,6 +1,6 @@
 ---
 name: "editor-pipeline-check"
-description: "One skill for every status check on Hambi's Editor Tickets board: the scheduled 12AM PH daily run, the morning brief / pre-work update, the deadline or EXT Delivery on-track check, the editor capacity report, and the Notes check with Slack nudge drafts. Use whenever Tim asks for a morning brief, a pre-work update, how we're doing on deadlines, whether an EXT delivery is on track or at risk, who has room for a ticket, an end-of-day capacity report, a full status check, the daily pipeline check, the Notes check or Notes column checklist, or which editors haven't updated their tickets, and whenever the scheduled 12AM PH run fires. It reads Notion through Tim's Notion token (notionApi tools) when available and falls back to the Notion connector with its hourly query allowance, taking one shared snapshot per run either way. Replaces editor-pipeline-status and editor-notes-check."
+description: "One skill for every status check on Hambi's Editor Tickets board: the scheduled 12AM PH daily run, the morning brief / pre-work update, the deadline or EXT Delivery on-track check, the editor capacity report, and the Notes check. Use whenever Tim asks for a morning brief, a pre-work update, how we're doing on deadlines, whether an EXT delivery is on track or at risk, who has room for a ticket, an end-of-day capacity report, a full status check, the daily pipeline check, the Notes check or Notes column checklist, or which editors haven't updated their tickets, and whenever the scheduled 12AM PH run fires. It reads Notion through Tim's Notion token (notionApi tools) when available and falls back to the Notion connector with its hourly query allowance, taking one shared snapshot per run either way. Replaces editor-pipeline-status and editor-notes-check."
 ---
 
 # Editor Pipeline Check
@@ -158,7 +158,7 @@ Apply all of these in memory to both query results, before any mode runs. Exclud
 1. **Type** is exactly "Net new - Editor" or "Iteration - Editor". Query A already enforces this. Blank or any other Type is out.
 2. **Video only.** Drop a ticket if Status is "Designer Ticket", Ad Type includes "Design", or Format is "Image" or "Carousel". A blank Format is fine and isn't a reason to drop.
 3. **No Butter & Crust.** Drop tickets and EXT Delivery rows whose Client is Butter & Crust (client page `3a311884e3c980e89ff9f2ffb625f3c0`), whose POD is "LWU", or whose title starts with "LWU". If an "LWU" ticket has no Client relation, still drop it and mention the mismatch once under data issues.
-4. **Jelix Organista is off every team list.** He gets no editor line in any report and no nudge. If open tickets are still assigned to him, list them once under data issues as needing a new owner, so they don't go unseen.
+4. **Jelix Organista is off every team list.** He gets no editor line in any report. If open tickets are still assigned to him, list them once under data issues as needing a new owner, so they don't go unseen.
 
 If a ticket passes filter 1 but is unclear on filter 2 (no Format and no clear Ad Type), keep it and mark it "ambiguous" so Tim can confirm.
 
@@ -179,7 +179,7 @@ Follow the reference file for each requested mode. Each ticket is judged from th
 
 ### On demand (any mode Tim asks for in chat)
 
-Reply in chat. Lead with what needs action and keep fine things to a summary line. Don't post to Slack or create a Notion page unless Tim asks. For the Notes check, show the checklist in chat and ask before creating nudge drafts.
+Reply in chat. Lead with what needs action and keep fine things to a summary line. Don't post to Slack or create a Notion page unless Tim asks. For the Notes check, show the checklist in chat.
 
 ### Daily run (scheduled, or when Tim asks for the daily run)
 
@@ -208,7 +208,6 @@ On track: <N> deliveries
 • ...
 
 In the thread: overdue and stuck by editor · capacity · updated tickets · older overdue (<N>).
-Draft nudges are waiting in each editor's DM. Open Slack Drafts & Sent to review and send.
 ```
 
 **Threaded replies, in this order**
@@ -222,6 +221,6 @@ Rules for the daily run:
 
 - Leave out any section that's empty, and drop its mention from the pointer line.
 - Keep each Slack message under about 4,500 characters. Split a long section across more replies in the same thread.
-- Create nudge drafts as described in `references/notes-check.md`. Drafts only.
+- Don't create Slack drafts or message editors. The "No update" list is for Tim to follow up on himself.
 - If the limit guard fired, say which sections are missing at the top of the main DM.
 - If the run fell back to the connector route, say so in one line at the end of the main DM, so Tim knows the token wasn't available (for example, the computer was off).
