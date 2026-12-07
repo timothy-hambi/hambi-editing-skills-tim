@@ -16,6 +16,7 @@ One folder per Claude skill. Each folder contains:
 | `hp-editor-agent/` | Live | HP/UGC rough cut without Premiere (Cowork) |
 | `iteration-editor/` | Live | Iterations of running ads with a lock check |
 | `ugc-revision/` | Live | Actions Frame.io feedback on creator UGC ads |
+| `ugc-edit/` | In progress | UGC edit from scratch: stitch raws to script, TikTok-native captions and headlines, optional music and Brand Guide, Frame.io upload |
 | `frame-feedback-int/` | Live | Internal Frame.io feedback sweep into editing standards updates |
 | `frame-feedback-ext/` | Live | Client Frame.io feedback sweep into Brand Hub updates |
 | `edit-performance-tracker/` | Live | Monthly report on how HP edits perform once live |
