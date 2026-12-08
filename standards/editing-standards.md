@@ -1,7 +1,7 @@
 ---
 name: editing-standards
 description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every editing skill (Premiere script-prompt, native/FFmpeg edit, QA) before planning, building or reviewing a cut.
-version: 1.5
+version: 1.6
 updated: 2026-12-09
 source: Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026 (814 comments, 159 HP files, 19 clients)
 owner: Tim Tamon (Post Production Lead, Systems)
@@ -48,13 +48,14 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **S1.** Use the brand fonts from the Brand Hub for both captions and overlays. Never mix fonts that aren't in the brand set.
 - **S2.** Text must be readable on a phone over any background. Use a box, stroke or soft, diffuse shadow. Never use harsh hard-edged shadows, and avoid low-contrast text.
 - **S3.** Size text to fit. Big enough to read, small enough not to dominate the shot. Graphics and text boxes are 2 lines maximum, wrapped tightly with no wasted empty space.
-- **S4.** All text sits inside platform safe zones (9:16 Meta/TikTok UI) and is centred horizontally. On split screens, captions sit on the centre seam.
+- **S4.** All text is centred horizontally. **The top safe zone is strict:** nothing goes above it, where the platform's top UI sits. Captions stay inside the safe zone. Offer and CTA boxes may sit lower, below the bottom safe-zone line, as long as they're clear of the captions and not covered by the platform's side buttons. On split screens, captions sit on the centre seam. (Relaxed for offer/CTA boxes 2026-12-09)
 - **S5.** Text never covers the product, the pack label, people's faces, the CTA badge or key on-screen detail. Move it up or down rather than letting it collide.
 - **S6.** Show one message at a time. Hide captions while block copy, a banner or a headline is on screen. Drop overlays that just repeat the VO.
 - **S7.** Use sentence case unless the brand specifies caps. **Every emoji on screen must be an Apple emoji**, as it looks when typed on an iPhone: overlays, lists, captions, banners and end cards alike. Never use Google Noto, Windows/Segoe, Twemoji, a font's built-in emoji or clip-art. On Windows, place Apple emoji PNGs rather than typing the emoji into a text layer; Claude renders them from the `emoji-datasource-apple` image set. (Tightened 2026-12-09)
 - **S8.** Only animate text with the style the brand has approved. Don't add pop-ins, bounces or transitions the brand doesn't use.
 - **S9.** Hold text on screen long enough to read: about 2 s minimum for stats, graphs and ingredient lists.
 - **S10.** Keep persistent banners (offers, Black Friday) at the top of frame for the whole video, never over the captions. Remove them on the end card only.
+- **S11. No text gaps between cards.** When one text card or overlay replaces another, the new one appears on the exact frame the old one ends. There must be no blank frame between them, which reads as the text flickering off. Step through every text change frame by frame before export. (Added 2026-12-09)
 
 ## 2. B-roll and visuals
 
@@ -134,15 +135,16 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 Run this before every export. Any skill producing an edit must report pass or fail on each item.
 
 1. [ ] Every caption has been checked against the audio, with sentence grammar kept: the script's punctuation for verbatim lines, standard grammar for lines changed on the shoot (C1–C8).
-2. [ ] Brand fonts are used, all text is inside safe zones and centred, and every emoji is an Apple emoji (S1, S4, S7).
-3. [ ] No text covers the product, faces or the CTA (S5).
-4. [ ] Every B-roll shot is on-story; there's no old packaging, wrong variant, mirrored pack text or obvious AI (B1, B3, B6, B13).
-5. [ ] No clipped words or word tails, dead air or missing script lines (P2, P5, P10).
-6. [ ] The hook has a sound-off text overlay and opens on the strongest visual (H1, H2).
-7. [ ] There's one consistent grade and no glitches (G1, G3).
-8. [ ] VO sits above the music, levels are even, the mix is normalised, and no taps or knocks sit in the pauses (A2, A3, A8).
-9. [ ] The CTA, offer and end card match the ticket and Brand Hub (E1, E2).
-10. [ ] Compliance blurs and substantiation lines are in place (K1–K3).
+2. [ ] Brand fonts are used, all text is centred, nothing sits in the top UI zone, and every emoji is an Apple emoji (S1, S4, S7).
+3. [ ] Every text change is frame-exact, with no blank frame between cards (S11).
+4. [ ] No text covers the product, faces or the CTA (S5).
+5. [ ] Every B-roll shot is on-story; there's no old packaging, wrong variant, mirrored pack text or obvious AI (B1, B3, B6, B13).
+6. [ ] No clipped words or word tails, dead air or missing script lines (P2, P5, P10).
+7. [ ] The hook has a sound-off text overlay and opens on the strongest visual (H1, H2).
+8. [ ] There's one consistent grade and no glitches (G1, G3).
+9. [ ] VO sits above the music, levels are even, the mix is normalised, and no taps or knocks sit in the pauses (A2, A3, A8).
+10. [ ] The CTA, offer and end card match the ticket and Brand Hub (E1, E2).
+11. [ ] Compliance blurs and substantiation lines are in place (K1–K3).
 
 ---
 
@@ -162,6 +164,7 @@ Run this before every export. Any skill producing an edit must report pass or fa
 - 2026-11-25: v1.3 added B13 (check selfie/front-camera footage for mirrored packaging and flip it). Source: Tim's v1 notes on RC_HM_CM2_IT_C1.
 - 2026-12-08: v1.4 added P10 (never clip word tails; let the audio run past the picture cut) and A8 (cut handling noise in pauses; leave it under speech unless a denoise cleans it). Moved Revive Collagen's client overrides into `brand-hubs/revive-collagen.md`. Source: Frame notes on RC_C4_TriedCollagenGotNothing v3–v4.
 - 2026-12-09: v1.5 tightened S7 to Apple emojis only on every on-screen element (no Noto, Segoe, Twemoji or font emoji; Apple PNGs on Windows), and added it to checklist item 2. Matches `ugc-standards.md` UO7. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3.
+- 2026-12-09: v1.6 relaxed S4 (top safe zone strict; offer/CTA boxes may sit below the bottom safe-zone line), added S11 (frame-exact text changes, no blank frame between cards) and checklist item 3. Source: Tim's Frame notes on RC_C6_LastJanVsThisJan v1–v2.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: ugc-standards
 description: Hambi Media house standards for UGC (creator) ad edits. Read by the UGC edit-from-scratch subskill and by ugc-revision before planning, building or reviewing a UGC cut.
-version: 0.3
+version: 0.4
 updated: 2026-12-09
 source: Client and internal Frame.io feedback on UGC edits: HG C2 The Whisk Is On Us (Esme), RC C4 Tried Collagen, Got Nothing (Dan), RC C6 Last January vs This January (Claire), Dec 2026
 owner: Tim Tamon (Post Production Lead, Systems)
@@ -40,6 +40,7 @@ Where this file and `editing-standards.md` conflict on a UGC edit, this file win
 - **UO5.** Overlay copy must match the VO, so a "£3 whisk" card can't sit over "cost me a tenner". Where the ticket copy contradicts the VO, flag it and follow the VO.
 - **UO6.** The last CTA overlay ("LINK BELOW 👇") holds right through the final frame, including any tail padding. It never drops off before the video ends. (Added 2026-12-08)
 - **UO7. Apple emojis only.** Every emoji on screen, in overlays, lists and captions alike (❌ ✅ 👇 ⭐ and so on), must be the Apple design, as it looks when typed on an iPhone. Never use Google Noto, Windows/Segoe, Twemoji or a font's built-in emoji: they read as non-native and reviewers spot them. In Premiere, use Apple emoji PNGs rather than typing the emoji into a text layer on Windows. Claude renders them from the `emoji-datasource-apple` image set. (Added 2026-12-09)
+- **UO8. Split-screen ❌/✅ lists.** In a before/after split screen, each ✅ item sits directly across from the ❌ it answers. Every row gets the same gap, measured from the end of one row to the start of the next. Where one side wraps to two lines and the other doesn't, centre the shorter item against its partner so the gaps look even on both sides. (Added 2026-12-09)
 
 ## 3. Picture and VO sync
 
@@ -71,10 +72,11 @@ Run this together with the `editing-standards.md` checklist.
 3. [ ] Overlays are native white boxes (or the brand's approved UGC style), timed to the VO, with no unsaid lines (UO1–UO2).
 4. [ ] Overlay copy agrees with the VO, and the last CTA overlay reaches the final frame (UO5–UO6).
 5. [ ] Every emoji on screen is an Apple emoji (UO7).
-6. [ ] In comparisons, the picture shows the right product on the right words (UV1).
-7. [ ] Every pause cut lands right before the next line, with no 1–2 frame movement jump either side (UV4).
-8. [ ] No clipped dialogue at jump cuts (UA1).
-9. [ ] Review cards are readable and inside the safe zone (UR1–UR2).
+6. [ ] Split-screen ❌/✅ rows line up across the split, with even gaps (UO8).
+7. [ ] In comparisons, the picture shows the right product on the right words (UV1).
+8. [ ] Every pause cut lands right before the next line, with no 1–2 frame movement jump either side (UV4).
+9. [ ] No clipped dialogue at jump cuts (UA1).
+10. [ ] Review cards are readable and inside the safe zone (UR1–UR2).
 
 ---
 
@@ -89,3 +91,4 @@ Run this together with the `editing-standards.md` checklist.
 - 2026-12-07: v0.1 created from HG C2 The Whisk Is On Us (Esme): client Frame.io notes on H1/H3, plus Tim's v1 notes (TikTok-native captions with a stroke, the dialogue gap, the review clean plate).
 - 2026-12-08: v0.2 added UC4 (product names on one cue, or a title card), UC5 (only hide captions that repeat the whole headline), UC6 (no lone sentence-ending word), UO6 (last CTA overlay to the final frame) and UV4 (cut pauses right before the next line; no mid-movement jump cuts). Source: Tim's and the AM's Frame notes on RC_C4_TriedCollagenGotNothing v1–v4.
 - 2026-12-09: v0.3 added UO7 (Apple emojis only, everywhere on screen) and checklist item 5. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 ("are these definitely apple emojis?") and Tim's follow-up.
+- 2026-12-09: v0.4 added UO8 (split-screen ❌/✅ rows aligned across the split with even gaps) and checklist item 6. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 (06:03).
