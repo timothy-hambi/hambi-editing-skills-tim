@@ -1,8 +1,8 @@
 ---
 name: editing-standards
 description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every editing skill (Premiere script-prompt, native/FFmpeg edit, QA) before planning, building or reviewing a cut.
-version: 1.4
-updated: 2026-12-08
+version: 1.5
+updated: 2026-12-09
 source: Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026 (814 comments, 159 HP files, 19 clients)
 owner: Tim Tamon (Post Production Lead, Systems)
 ---
@@ -51,7 +51,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **S4.** All text sits inside platform safe zones (9:16 Meta/TikTok UI) and is centred horizontally. On split screens, captions sit on the centre seam.
 - **S5.** Text never covers the product, the pack label, people's faces, the CTA badge or key on-screen detail. Move it up or down rather than letting it collide.
 - **S6.** Show one message at a time. Hide captions while block copy, a banner or a headline is on screen. Drop overlays that just repeat the VO.
-- **S7.** Use sentence case unless the brand specifies caps. Use native iPhone/Apple-style emojis only, never clip-art.
+- **S7.** Use sentence case unless the brand specifies caps. **Every emoji on screen must be an Apple emoji**, as it looks when typed on an iPhone: overlays, lists, captions, banners and end cards alike. Never use Google Noto, Windows/Segoe, Twemoji, a font's built-in emoji or clip-art. On Windows, place Apple emoji PNGs rather than typing the emoji into a text layer; Claude renders them from the `emoji-datasource-apple` image set. (Tightened 2026-12-09)
 - **S8.** Only animate text with the style the brand has approved. Don't add pop-ins, bounces or transitions the brand doesn't use.
 - **S9.** Hold text on screen long enough to read: about 2 s minimum for stats, graphs and ingredient lists.
 - **S10.** Keep persistent banners (offers, Black Friday) at the top of frame for the whole video, never over the captions. Remove them on the end card only.
@@ -134,7 +134,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 Run this before every export. Any skill producing an edit must report pass or fail on each item.
 
 1. [ ] Every caption has been checked against the audio, with sentence grammar kept: the script's punctuation for verbatim lines, standard grammar for lines changed on the shoot (C1–C8).
-2. [ ] Brand fonts are used, and all text is inside safe zones and centred (S1, S4).
+2. [ ] Brand fonts are used, all text is inside safe zones and centred, and every emoji is an Apple emoji (S1, S4, S7).
 3. [ ] No text covers the product, faces or the CTA (S5).
 4. [ ] Every B-roll shot is on-story; there's no old packaging, wrong variant, mirrored pack text or obvious AI (B1, B3, B6, B13).
 5. [ ] No clipped words or word tails, dead air or missing script lines (P2, P5, P10).
@@ -161,6 +161,7 @@ Run this before every export. Any skill producing an edit must report pass or fa
 - 2026-11-25: v1.2 added P9 (cut off-camera voices and slate countdowns) and B12 (B-cam for single-person shots, A-cam full frame for split screens). Source: Tim's v1 notes on Rheal_HM_CM8_HP_C7.
 - 2026-11-25: v1.3 added B13 (check selfie/front-camera footage for mirrored packaging and flip it). Source: Tim's v1 notes on RC_HM_CM2_IT_C1.
 - 2026-12-08: v1.4 added P10 (never clip word tails; let the audio run past the picture cut) and A8 (cut handling noise in pauses; leave it under speech unless a denoise cleans it). Moved Revive Collagen's client overrides into `brand-hubs/revive-collagen.md`. Source: Frame notes on RC_C4_TriedCollagenGotNothing v3–v4.
+- 2026-12-09: v1.5 tightened S7 to Apple emojis only on every on-screen element (no Noto, Segoe, Twemoji or font emoji; Apple PNGs on Windows), and added it to checklist item 2. Matches `ugc-standards.md` UO7. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3.
 
 ---
 
