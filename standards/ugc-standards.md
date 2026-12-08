@@ -1,9 +1,9 @@
 ---
 name: ugc-standards
 description: Hambi Media house standards for UGC (creator) ad edits. Read by the UGC edit-from-scratch subskill and by ugc-revision before planning, building or reviewing a UGC cut.
-version: 0.2
-updated: 2026-12-08
-source: Client and internal Frame.io feedback on UGC edits: HG C2 The Whisk Is On Us (Esme), RC C4 Tried Collagen, Got Nothing (Dan), Dec 2026
+version: 0.3
+updated: 2026-12-09
+source: Client and internal Frame.io feedback on UGC edits: HG C2 The Whisk Is On Us (Esme), RC C4 Tried Collagen, Got Nothing (Dan), RC C6 Last January vs This January (Claire), Dec 2026
 owner: Tim Tamon (Post Production Lead, Systems)
 ---
 
@@ -39,6 +39,7 @@ Where this file and `editing-standards.md` conflict on a UGC edit, this file win
 - **UO4.** Break long overlay copy into short, readable lines (e.g. "1 ingredient" / "13g grass-fed collagen a scoop"). Never use a single run-on line with stray punctuation.
 - **UO5.** Overlay copy must match the VO, so a "£3 whisk" card can't sit over "cost me a tenner". Where the ticket copy contradicts the VO, flag it and follow the VO.
 - **UO6.** The last CTA overlay ("LINK BELOW 👇") holds right through the final frame, including any tail padding. It never drops off before the video ends. (Added 2026-12-08)
+- **UO7. Apple emojis only.** Every emoji on screen, in overlays, lists and captions alike (❌ ✅ 👇 ⭐ and so on), must be the Apple design, as it looks when typed on an iPhone. Never use Google Noto, Windows/Segoe, Twemoji or a font's built-in emoji: they read as non-native and reviewers spot them. In Premiere, use Apple emoji PNGs rather than typing the emoji into a text layer on Windows. Claude renders them from the `emoji-datasource-apple` image set. (Added 2026-12-09)
 
 ## 3. Picture and VO sync
 
@@ -69,10 +70,11 @@ Run this together with the `editing-standards.md` checklist.
 2. [ ] Product names sit on one cue, partial headline overlaps keep their captions, and no sentence-ending word stands alone (UC4–UC6).
 3. [ ] Overlays are native white boxes (or the brand's approved UGC style), timed to the VO, with no unsaid lines (UO1–UO2).
 4. [ ] Overlay copy agrees with the VO, and the last CTA overlay reaches the final frame (UO5–UO6).
-5. [ ] In comparisons, the picture shows the right product on the right words (UV1).
-6. [ ] Every pause cut lands right before the next line, with no 1–2 frame movement jump either side (UV4).
-7. [ ] No clipped dialogue at jump cuts (UA1).
-8. [ ] Review cards are readable and inside the safe zone (UR1–UR2).
+5. [ ] Every emoji on screen is an Apple emoji (UO7).
+6. [ ] In comparisons, the picture shows the right product on the right words (UV1).
+7. [ ] Every pause cut lands right before the next line, with no 1–2 frame movement jump either side (UV4).
+8. [ ] No clipped dialogue at jump cuts (UA1).
+9. [ ] Review cards are readable and inside the safe zone (UR1–UR2).
 
 ---
 
@@ -86,3 +88,4 @@ Run this together with the `editing-standards.md` checklist.
 
 - 2026-12-07: v0.1 created from HG C2 The Whisk Is On Us (Esme): client Frame.io notes on H1/H3, plus Tim's v1 notes (TikTok-native captions with a stroke, the dialogue gap, the review clean plate).
 - 2026-12-08: v0.2 added UC4 (product names on one cue, or a title card), UC5 (only hide captions that repeat the whole headline), UC6 (no lone sentence-ending word), UO6 (last CTA overlay to the final frame) and UV4 (cut pauses right before the next line; no mid-movement jump cuts). Source: Tim's and the AM's Frame notes on RC_C4_TriedCollagenGotNothing v1–v4.
+- 2026-12-09: v0.3 added UO7 (Apple emojis only, everywhere on screen) and checklist item 5. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 ("are these definitely apple emojis?") and Tim's follow-up.
