@@ -1,6 +1,6 @@
 {
   "name": "hambi-editor",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Hambi Media's editing plugin: routes each edit to the right sub-skill (UGC edit, UGC revision, iteration, HP rough cut) and uploads every rendered round to Frame.io, stacked on the previous version.",
   "author": {
     "name": "Tim Tamon"

@@ -257,7 +257,7 @@ One variation at a time (parallel renders run out of memory).
 2. **Change check.** For each change in the sheet, look at a frame strip (and listen, for VO) and confirm it's done as written. Check the new VO against the ticket word for word by transcribing it.
 3. **The join.** A frame strip two frames either side of every boundary, and a listen across it: no flash frame, no clipped word (P2), no music jump.
 4. **Duration** matches the spec within 0.1 s. Overall loudness is within 0.5 LU of the original. **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`).
-5. **Standards.** Run the `editing-standards.md` pre-export checklist on the changed sections only.
+5. **Shared QC.** Then run the shared QC step (`../hambi-editor/references/qc-checklist.md` and `../hambi-editor/scripts/qc_check.py`, with `--lufs` set to the original's loudness and every change point in `--events`). Look at its strips and 100% close-ups (emojis, fonts, boxes, spelling) on the changed sections; house checklists run on changed sections only. Report the QC table with the lock-check table.
 
 ### 7. Deliver each round
 

@@ -269,13 +269,11 @@ Render the **Body first**, then each hook (hook segments + Body via concat).
 
 **QC**
 
-- Duration matches the spec within 0.1 s.
-- **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`). Spot-check one mid-video join: the output frame at a segment's timeline start should match that segment's first source frame (grayscale MSE on small thumbnails).
-- Loudness is −14 ±0.5 LUFS.
-- Check a frame strip at every cut, card and hook→body join.
-- No kept word is lost.
-- Subtitles are one line, inside the safe zone, and don't cover the product or faces.
-- Run the `editing-standards.md` pre-export checklist.
+Run the shared QC step first: read `../hambi-editor/references/qc-checklist.md` and run `python3 ../hambi-editor/scripts/qc_check.py` on every rendered file, then look at its strips and 100% close-ups (emojis, fonts, boxes, spelling) before anything is delivered. Report the QC table in the round summary. A FAIL is fixed and re-rendered, never delivered. Then the extras below.
+
+- Include every hook→body join as an event (`--events`), and check B-roll is on-story at each cut (B1).
+- No kept word is lost; subtitles are one line with the editor's '/' breaks honoured, inside the safe zone, and don't cover the product or faces.
+- Spot-check one mid-video join against its source frame (T3).
 
 ### 7. Deliver each version
 

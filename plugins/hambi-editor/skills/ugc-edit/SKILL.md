@@ -135,11 +135,12 @@ Per sequence, one FFmpeg `filter_complex`:
 
 ## QC (every render)
 
-- Duration matches `spec.json` within 0.1 s; −14 ±0.5 LUFS integrated, true peak below −1 dBTP.
-- **Sync:** video and audio stream durations match within one frame (`ffprobe -show_entries stream=codec_type,duration`). Spot-check one mid-video join: the output frame at a segment's timeline start should match that segment's first source frame (grayscale MSE on small thumbnails).
-- A frame strip at every cut, every headline change and every caption change. Look at it before delivering.
-- No kept word lost; captions match the audio (C1–C8).
-- Run the `ugc-standards.md` pre-export checklist, then the `editing-standards.md` one.
+Run the shared QC step first: read `../hambi-editor/references/qc-checklist.md` and run `python3 ../hambi-editor/scripts/qc_check.py` on every rendered file, then look at its strips and 100% close-ups (emojis, fonts, boxes, spelling) before anything is delivered. Report the QC table in the round summary. A FAIL is fixed and re-rendered, never delivered. Then the extras below.
+
+- No kept word lost; captions match the audio (C1–C8); one caption cue on screen at a time (UC1–UC6).
+- Captions hidden under a headline are only full repeats (UC5).
+- Spot-check one mid-video join against its source frame (T3 in the checklist).
+- Pass `--cards-dir` (headline PNGs) so every card gets a close-up; for a round with no audio by design, pass `--silent`.
 
 ## Deliver each round
 

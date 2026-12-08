@@ -42,6 +42,7 @@ The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, d
 When the sub-skill has rendered a round on `Render vN`, passed QC and delivered it locally, load `hambi-editor:frame-delivery` (otherwise read `../frame-delivery/SKILL.md`) and run it with the round handoff it lists. Then return the per-file Frame lines to the sub-skill's round summary.
 
 - Upload only after QC passes (and, for iterations, after the lock check passes). A failed QC never reaches Frame.
+- QC is the shared step in `references/qc-checklist.md` (with `scripts/qc_check.py`), run by every sub-skill after every render. Check its QC table is in the round summary before running the Frame step.
 - Only the files that changed this round go up.
 - `Approved vN` never triggers an upload: the approved version is already on Frame from its round. It triggers the sub-skill's final handoff only.
 - If the upload fails (proxy refuses the PUTs, connection reset), don't loop. The round is still delivered locally; say which files go into which Frame folder by hand and carry on.
@@ -65,3 +66,4 @@ All sub-skills read the house rules from the `hambi-editing-skills-tim` repo (sy
 Plugin-level rules shared by more than one sub-skill live in this skill's `references/`:
 
 - `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Sub-skills read it when they reach those steps; routing doesn't need it.
+- `references/qc-checklist.md` + `scripts/qc_check.py`: the shared QC step every sub-skill runs after every render (technical checks, frame strips at every cut and text change, 100% close-ups of every card and emoji, text-gap check, sheet-vs-render evidence).
