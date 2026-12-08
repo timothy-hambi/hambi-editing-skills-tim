@@ -17,11 +17,21 @@ Only run this when the user says the brand needs its Brand Guide (asked at intak
 
 Also read `brand-hubs/<client>.md` in the repo (lowercase, hyphenated) if it exists. If the repo file and the Notion hub disagree, follow the repo file and list the conflict under open questions so Tim can bring them back in line.
 
+## 2b. Approved references (asked at intake, together with the Brand Guide)
+
+If the user gives a folder of previously approved UGCs for the brand (or `brand-hubs/<client>.md` names one, e.g. Revive: Frame P13 › UGCs), match their text styling **before** the style frames:
+
+- List the folder, download one or two approved versions (the head version of each stack), and pull frames at the title, a few captions and any claim/disclaimer card.
+- Measure: box colour (sample the pixels), box shape (square or rounded), text colour and case, font family (name the nearest match), box height and text size, vertical position of captions and titles.
+- Apply it to captions (`captions_ass.py --box … --upper`) and cards (`headline_cards.py` style `box`, `text`, `radius`), and show it in the style frames.
+- If the references disagree with each other (e.g. a serif title in one, sans in another), follow the one the user pointed to and ask in one line.
+- Record what you measured in `brand-hubs/<client>.md` via the standards feedback loop, so the next edit doesn't have to measure again. (RC C4 was restyled in v4 because this wasn't checked up front.)
+
 ## 3. Pull out only what a UGC edit uses
 
 Write these into `spec.json` `brand`, and a **Brand Guide applied** block in the cut sheet:
 
-- **Captions / overlays:** a UGC-specific font, colour or box rule. If the hub only gives HP fonts, keep TikTok-native styling for UGC and note it (UGC must look native).
+- **Captions / overlays:** a UGC-specific font, colour or box rule, from the hub, `brand-hubs/<client>.md` or the approved references (2b). If none of them gives one, keep TikTok-native styling for UGC and note it (UGC must look native).
 - **Brand and product names:** exact spelling and casing, pronunciation notes.
 - **CTA and end card:** the current version for this product and offer, with the file link.
 - **Offer wording:** exact copy, T&Cs, roundels.

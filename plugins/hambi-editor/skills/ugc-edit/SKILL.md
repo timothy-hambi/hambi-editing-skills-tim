@@ -34,7 +34,7 @@ Pull what you can from the prompt and the Notion ticket first (`notion-fetch`, `
 
 1. **Script.** The Notion ticket, or a pasted script with the hooks and body.
 2. **Raw files.** A Frame.io folder, Google Drive folder or local folder under `D:\Hambi\`.
-3. **Brand Guide (category 5).** "Does this brand need its Brand Guide applied? Name the brand, or say no." Not every brand needs it, so never assume either way. If the ticket links a Brand Hub, treat that as a yes.
+3. **Brand Guide and approved references (category 5).** Ask both in one line: "Does this brand need its Brand Guide applied (name the brand, or say no)? And is there a folder of previously approved UGCs for this brand I should match the caption and title style to (Frame link, or say none)?" Not every brand needs a Brand Guide, so never assume either way. If the ticket links a Brand Hub, treat that as a yes. If `brand-hubs/<client>.md` already names an approved-UGC folder, use it and say so instead of asking. Approved references set the caption and title style; read them before the style frames (05-brand-guide step 2b).
 4. **Frame.io upload folder (category 7).** Rounds go into an `Edit` folder next to the raws folder on Frame (plugin Frame step), so a Frame link to the raws is enough and you don't ask. If the raws aren't on Frame at all, ask which Frame folder to use now so the upload doesn't stall.
 5. **Caption line breaks (category 2).** Offer: mark subtitle breaks with "/" in the script, or reply "default" for the house rule.
 
@@ -43,6 +43,17 @@ Don't ask about music here. That's decided after the raws are analysed (category
 Additional instructions in the prompt ("open on the unboxing", "drop line 4", "use take 2 for the hook", "make H3 15 s") are live direction for this job. Record each one in the cut sheet and show how it was applied.
 
 While waiting for answers, start anything that doesn't depend on them: preflight, downloads, proxies, transcription.
+
+## Scripts
+
+| Script | Use |
+|---|---|
+| `scripts/tighten.py` | Speech regions, pause gaps, word-tail extension and tap detection on the voice band (category 1, step 4) |
+| `scripts/shared_take.py` | Whether hook files share one body take, and the offset (category 1, step 2) |
+| `scripts/caption_words.py` | Words placed in the take they're spoken in, product names as one token (category 2, step 3) |
+| `scripts/captions_ass.py` | ASS caption track: TikTok-native or a brand box style (`--box`, `--upper`) |
+| `scripts/headline_cards.py` | Headline / title / overlay PNG cards (box and text colours, radius, font) |
+| `scripts/music_check.py`, `scripts/fetch_fonts.py` | Music in the raws; TikTok Sans |
 
 ## Order of authority
 
@@ -61,23 +72,23 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 1. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the cut sheet: render, QC, deliver, then hand the round to the plugin's Frame step. `Approved vN` signs off the concept: Premiere handoff and usage log only. Never render without `Render vN`; never build the handoff without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 2. **One source of truth.** Every decision (segments, captions, headlines, music, brand settings) lives in `spec.json`. The renderer, the SRT writer, the XML builder and the plugin's Frame step read only `spec.json`.
 3. **Never invent copy.** Headline and overlay text comes from the ticket or prompt, word for word. Prices, offers and claims are never made up. Missing copy becomes a visible placeholder (`[HOOK TEXT] H2`) plus a suggestion in the cut sheet.
-4. **Version everything.** `vN` in every filename, each round in its own `Exports vN` folder, never overwrite a delivered version, locally or on Frame.
+4. **Version everything.** `vN` in every filename, never overwrite a delivered version. Each round's MP4s live on Frame (stacked per hook) and in chat; they are not copied to the user's computer.
 5. **Render one sequence at a time.** The workspace has 2 CPUs and 7 GB RAM; parallel renders get killed.
 6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. This skill makes no Frame writes; the plugin's Frame step creates the `Edit` folder and uploads and stacks each round (category 7). Project files (XML, SRT, cards, music) stay local.
 
 ## Tools this skill needs
 
-`device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` (to read raws from `D:\Hambi` and save exports back), plus the Notion and Frame.io connectors. If the computer isn't linked, say so in one line: raws can still come from Frame.io or Drive, and exports are sent in chat and uploaded to Frame, but nothing is saved locally.
+`device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` (to read raws from `D:\Hambi`, keep `work\spec.json` for resuming, and save the Premiere handoff), plus the Notion and Frame.io connectors. If the computer isn't linked, say so in one line: raws can still come from Frame.io or Drive and every round still goes to chat and Frame; only the resume files and the final handoff can't be saved locally.
 
 ## Full workflow
 
-1. **Preflight** (one short table, read-only): Notion ticket, Frame.io `mandatory_init` (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`), raws reachable, `df -h`, `ffmpeg -version`, `pip install faster-whisper fonttools brotli --break-system-packages`, fonts via `scripts/fetch_fonts.py`. A ❌ that blocks the job stops the run.
+1. **Preflight** (one short table, read-only): Notion ticket, Frame.io `mandatory_init` (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`), raws reachable, `df -h`, `ffmpeg -version`, `pip install faster-whisper fonttools brotli soundfile scipy --break-system-packages`, fonts via `scripts/fetch_fonts.py`. A ❌ that blocks the job stops the run.
 2. **Brand Guide** (category 5, if yes): load it before planning, because it can change fonts, colours, CTA and banned shots.
 3. **Stitch plan** (category 1): footage, proxies, transcripts, take picks, structure.
 4. **Music check** (category 4): run `scripts/music_check.py` on the raws. If they have no music, ask the one music question. Don't wait for the answer to send the cut sheet.
 5. **Cut sheet + style frames (approval gate):** one cut sheet covering stitch, captions, headlines, music status and brand settings, plus 4–5 style frames showing captions and headlines on real frames. Ask for `Render vN` or tweaks.
 6. **Build `spec.json`** and **render** (categories 1–4 together, one sequence at a time).
-7. **QC** (below), then **deliver** the round locally, then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (category 7).
+7. **QC** (below), then **deliver** the round in chat, then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (category 7).
 8. **Feedback rounds** until the user sends `Approved vN`. Notes come in chat or as Frame comments on the uploaded round; each becomes a `spec.json` change in a new cut sheet (`Render vN+1`). Re-render only what changed; the new round goes to the plugin's Frame step and stacks on top of the last. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).
    - **Frame comment timecodes** are `HH:MM:SS:FF` at 30 fps (`00:00:29:06` = 29.2 s), and a comment's `duration` is in frames (a "remove" note with `duration: 20` covers a 20-frame range). Map each note onto the version it was left on, using that version's `spec_v<N>.json`, not the current one.
    - **Versioning:** a round delivered only in chat still counts as delivered, so the next round is a new `vN` even if that round never went to Frame. Gaps in the Frame stack (e.g. v1 → v3 → v4) are fine; say so in the round summary.
@@ -115,9 +126,9 @@ Same base format as `ugc-revision` (sources, hooks, segments with `speed` or `fi
 Per sequence, one FFmpeg `filter_complex`:
 
 - **Picture:** `split` before trimming one input more than once → per segment **`trim=start_frame=A:end_frame=B`** with `A=round(in×30)`, `B=round(out×30)` on the 30 fps CFR proxies, then `setpts=<1/speed>*(PTS-STARTPTS)` → optional punch-in `crop=…,scale=1080:1920` → `concat` → `tpad=stop_mode=clone:stop_duration=0.2`. Never trim picture by seconds (`trim=in:out`) and never add `fps=30` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (C10 v1 drifted ~0.4 s by 41 s).
-- **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/30:end=B/30`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing).
+- **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/30:end=B/30`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing). A segment with `a_tail: n` (an L-cut for a word tail, P10) trims its audio to `B+n` and the next segment's audio from `A+n`, so total length and sync don't change.
 - **HLG sources** (`color_transfer=arib-std-b67`): `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`.
-- **Headlines:** `overlay=0:0:enable='between(t,a,b)'` per card PNG (category 3).
+- **Headlines:** `overlay=0:0:enable='between(t,a,b)'` per card PNG (category 3). The `tpad` tail is applied before the overlays, and the last CTA card's `b` runs to the end of the padded video, so it holds through the final frame (UO6).
 - **Captions:** `ass=<seq>.ass:fontsdir=<fonts dir>` last, on top of everything (category 2). Captions stay on under headlines, except where they'd repeat the headline on screen; then only the headline shows.
 - **Audio:** dialogue `loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,volume=-1.5dB`; music mixed per category 4. Verify with `ebur128`.
 - **Encode:** `libx264 -crf 18 -preset medium -pix_fmt yuv420p`, bt709 tags, AAC 192k, `-movflags +faststart`, 1080×1920.
@@ -133,8 +144,10 @@ Per sequence, one FFmpeg `filter_complex`:
 ## Deliver each round
 
 - Outputs in `/mnt/user-data/outputs/<CLIENT>_<CONCEPT>/`: one MP4 per hook, one SRT per hook, the cut sheet.
-- `SendUserFile` the MP4s (`display: render`), then `device_commit_files` with each **fileUuid** into `<device_root>\Exports vN\` (committing script-made files by `stagedPath` returns HTTP 400). Also commit `spec.json`, a copy named `spec_v<N>.json` and `asr.json` into `<device_root>\work\` so a later session can resume and Frame notes can be mapped onto the version they were left on.
+- `SendUserFile` the MP4s (`display: render`) and the SRTs (`display: attach`). **Don't copy round MP4s to the user's computer:** the latest version is on Frame, stacked per hook, and in chat. (Committing ~50 MB MP4s through the bridge timed out on most rounds of RC C4.)
+- **Resume files only:** `device_commit_files` `spec.json`, a copy named `spec_v<N>.json` and `asr.json` (by fileUuid, after `SendUserFile` `display: attach`) into `<device_root>\work\`, so a later session can resume and Frame notes can be mapped onto the version they were left on. They're small; if one times out, retry it once on its own.
 - In chat: 3–5 lines covering runtime per hook, music status, Brand Guide on/off, ⚠️ items and open questions. One line per hook with its Frame link. Ask for timestamped notes (chat or Frame comments) or `Approved vN`.
+- **Notes on one hook that touch the shared body** go into every hook that uses that body; say so in the round summary. Hook-only notes stay on that hook, and only the hooks that changed get a new version (gaps in a stack are fine).
 
 ## Naming
 
@@ -166,4 +179,6 @@ Whenever a repo file changes, give the GitHub step: the updated file ready in th
 - Frame.io folder listings can be huge; let the tool save them to disk and parse with `jq`.
 - The script table is often not on the ticket. On Hambi UGC briefs it lives on the brief's **Script** page → *Deliverables Breakdown* database → the concept's row page (script table plus an inline Hooks database). If the brief looks like an empty template, open that row before cutting to the audio alone.
 - Frame comment attachments (reference images) can't be downloaded through the Frame connector. Ask the user to paste the image in chat.
+- **Hook files that share one body take.** Creators often deliver one file per hook, each a different hook glued onto the same recording of the body. Run `scripts/shared_take.py` on the hook WAVs before picking takes: if it reports SAME TAKE, every hook uses that body, each cut from its own file at its own offset (offsets are rarely whole frames). Say so in the cut sheet.
+- **Brand fonts that aren't installable here** (Gotham, Trajan Pro, Adobe Fonts): render with the closest free stand-in (Montserrat Bold for Gotham), say so in the cut sheet, and name the real font in the Premiere handoff.
 - Notion `query-data-sources` (rows/SQL) has a shared workspace allowance. If it's used up, read the database with the Notion token tools (`notionApi__API-query-data-source`) instead.

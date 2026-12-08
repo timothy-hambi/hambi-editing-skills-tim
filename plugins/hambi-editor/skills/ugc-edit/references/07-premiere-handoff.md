@@ -23,7 +23,16 @@ Each approved version gets its own `v<N>` folder; never overwrite an earlier han
 
 ## 2. The XML
 
-One FCP7 xmeml v4 file, `<CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml`, with a bin holding one `<sequence>` per hook (1080×1920, 30 fps), built only from `spec.json`:
+One FCP7 xmeml v4 file, `<CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml`, with a bin holding one `<sequence>` per hook (1080×1920, 30 fps), built only from `spec.json`.
+
+**Nest the shared body.** When the hooks share one body (the same body segments in every hook, including the same take from separate hook files found by `shared_take.py`), build the body once as its own sequence, `<CLIENT>_<CONCEPT>_BODY_v<N>`, with its own V1–V3, A1 and caption-free cards, and place it in each hook sequence as a single nested clipitem (`<clipitem>` whose `<sequence id="…"/>` references the body sequence) right after that hook's own segments. A body edit then changes every hook at once. Rules:
+
+- Declare the body sequence in full once (first in the bin), then reference it by id in each hook.
+- The hook's music (A2) and the hook-to-body captions stay in the hook sequence; body-only cards (dose card, disclaimer, CTA cards) live inside the body sequence.
+- Where the body comes from a different file per hook (same take, different offsets), nest the body built from the first hook's file and note in the README that the other hooks' original body clips are interchangeable (same take); mention the offset.
+- If the bodies differ between hooks (different takes or cuts), don't nest: build each hook flat, as below.
+
+Each sequence (hook, or nested body) is built like this:
 
 - **V1:** a clipitem per segment (`start`, `end`, `in`, `out` in frames), speed changes as a `timeremap` filter with `speed` as a percentage. `pathurl` points at the **original** raw files on the user's computer, not the proxies. Rotated or cropped sources get Basic Motion rotation, scale and position matching `spec.json`; 4K portrait sources get scale 50%.
 - **V2:** B-roll and placeholder clips, if any.
@@ -34,7 +43,7 @@ One FCP7 xmeml v4 file, `<CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml`, with a bin hold
 - `pathurl` format: `file://localhost/D%3a/<url-quoted path>`.
 - **Markers at frame 0:** grade (HLG source: set SDR or apply the conversion LUT), loudness (the render was −14 LUFS; clips are at 0 dB), captions (import the SRT and style it, or use the ASS reference), cards (flattened PNGs; rebuild as Essential Graphics if the text needs editing), plus any speed or framing approximations.
 
-**Validate:** the file parses (`xml.dom.minidom`), the sequence count equals the hook count, clipitem ids are unique, each file id is defined in full only once, and every `pathurl` points at a file that exists on the user's computer (`device_list_dir`). If a raw file's local path isn't known (raws only came from Frame.io or Drive), ask where they're saved locally before writing the XML.
+**Validate:** the file parses (`xml.dom.minidom`), the sequence count equals the hook count (plus one for a nested body), every nested clipitem references the body sequence id, clipitem ids are unique, each file id is defined in full only once, and every `pathurl` points at a file that exists on the user's computer (`device_list_dir`). If a raw file's local path isn't known (raws only came from Frame.io or Drive), ask where they're saved locally before writing the XML.
 
 ## 3. Captions
 
@@ -47,7 +56,8 @@ One FCP7 xmeml v4 file, `<CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml`, with a bin hold
 Plain text, short:
 
 - Ticket, approved version, date, Frame links to the uploaded MP4s.
-- How to import: File → Import the XML (one bin, one sequence per hook), then the SRTs.
+- How to import: File → Import the XML (one bin, one sequence per hook, plus the nested BODY sequence when the hooks share a body; edit the BODY once and every hook updates), then the SRTs.
+- Fonts: the real brand fonts to swap in where a stand-in was used for the burned-in render (e.g. Gotham for Montserrat Bold).
 - Caption style to rebuild: font, size, colour, stroke, position.
 - Headline cards: flattened PNGs on V3; the copy for each card, so it can be retyped as Essential Graphics.
 - What doesn't carry over: grade, loudness, caption styling, card editability, any approximations.

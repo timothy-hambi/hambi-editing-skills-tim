@@ -35,7 +35,7 @@ Read the brief before asking anything: the ticket's name, Ad Type and properties
 
 ## 2. Let the sub-skill run
 
-The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, local delivery (`Exports vN`, `work\spec.json`, Edit Review) and the Premiere handoff. Don't duplicate or shortcut any of it. Sub-skills make no Frame.io writes; they read from Frame (footage, comments, originals) only.
+The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, delivery (in chat, plus `Exports vN`, `work\spec.json` and Edit Review where the sub-skill keeps local copies; `ugc-edit` keeps only `work\` files locally, since every round is on Frame) and the Premiere handoff. Don't duplicate or shortcut any of it. Sub-skills make no Frame.io writes; they read from Frame (footage, comments, originals) only.
 
 ## 3. After every rendered round: upload to Frame
 

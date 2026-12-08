@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Turn an SRT of one-line cues into a TikTok-native ASS caption track (ugc-standards UC1-UC3).
+"""Turn an SRT of one-line cues into an ASS caption track (ugc-standards UC1-UC6).
 
 Usage:
   python3 captions_ass.py cues.srt out.ass --font /path/TikTokSans-600.ttf
          [--size 58] [--stroke 4] [--y 0.62] [--max-w 900] [--hide a-b ...]
+         [--box "#A76B87" --pad 14] [--upper]
 
 Style (UC1): TikTok Sans Semibold, white, 4 px black stroke, no shadow.
+Brand style (--box): white text on a square box of that colour (ASS BorderStyle 3), no stroke,
+--pad px of padding round the text. Use it when the client's approved UGCs or Brand Hub set a
+boxed caption style (e.g. Revive: --box "#A76B87" --pad 14 --upper, Gotham/Montserrat Bold).
+--upper: show cues in capitals (the SRT keeps its own case).
 Placement (UC3): cue centre at --y of frame height (default 62%), clear of the bottom 35%.
 One cue at a time (UC2): each cue is cut to end exactly where the next begins.
 --hide a-b: seconds ranges where captions must not show (end card, E4). A cue that
 overlaps a hidden range is trimmed; a cue left under 6 frames is dropped and reported.
 --headlines h.json: [[start, end, "headline text"], ...] for every headline / hook text /
-title on screen. No repeats on screen: a cue whose words all appear (in order) in a headline
-that is on screen at the same time is removed for that stretch, so only the headline shows.
-Captions that say something different from the headline stay on.
+title on screen. No repeats on screen (UC5): a cue is removed for that stretch only when it
+repeats the WHOLE headline (every headline word appears, in order, in the cue). A cue that just
+shares a few words with the headline ("actually taking." under "HOW MUCH ARE YOU ACTUALLY
+TAKING?") stays on.
 
 Burn in with:  ffmpeg ... -vf "ass=out.ass:fontsdir=<dir of the ttf>" ...
 Prints warnings for cues wider than --max-w px (they are NOT re-broken: the
@@ -55,12 +61,12 @@ def words(t):
 
 
 def repeats(cue, headline):
-    """True if every word of the cue appears, in order, in the headline."""
+    """UC5: True only if the cue repeats the whole headline (every headline word, in order)."""
     cw, hw = words(cue), words(headline)
-    if not cw:
+    if not cw or not hw:
         return False
-    it = iter(hw)
-    return all(w in it for w in cw)
+    it = iter(cw)
+    return all(w in it for w in hw)
 
 
 def ass_t(t):
@@ -81,6 +87,9 @@ def main():
     ap.add_argument("--height", type=int, default=1920)
     ap.add_argument("--hide", nargs="*", default=[])
     ap.add_argument("--headlines")
+    ap.add_argument("--box", help='box colour "#RRGGBB" for a boxed brand style (no stroke)')
+    ap.add_argument("--pad", type=int, default=14, help="box padding in px (with --box)")
+    ap.add_argument("--upper", action="store_true", help="show cues in capitals")
     a = ap.parse_args()
 
     family = TTFont(a.font)["name"].getDebugName(1)
@@ -116,6 +125,17 @@ def main():
     if y > a.height * 0.65:
         print(f"WARN: y={y}px sits inside the bottom 35% UI zone", file=sys.stderr)
 
+    if a.box:
+        r, g, b = (int(a.box.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        bgr = f"&H00{b:02X}{g:02X}{r:02X}"
+        style_line = f"Style: UGC,{family},{a.size},&H00FFFFFF,&H00FFFFFF,{bgr},{bgr},0,0,0,0,100,100,0,0,3,{a.pad},0,5,60,60,0,1"
+        edge = a.pad
+    else:
+        style_line = f"Style: UGC,{family},{a.size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{a.stroke},0,5,60,60,0,1"
+        edge = a.stroke
+    if a.upper:
+        kept = [(s, e, t.upper()) for s, e, t in kept]
+
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {a.width}
@@ -125,20 +145,20 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: UGC,{family},{a.size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{a.stroke},0,5,60,60,0,1
+{style_line}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     rows = []
     for s, e, t in kept:
-        w = pil.getlength(t) + 2 * a.stroke
+        w = pil.getlength(t) + 2 * edge
         if w > a.max_w:
             print(f"WARN: cue wider than {a.max_w}px ({int(w)}px): {t}", file=sys.stderr)
         safe = t.replace("{", "(").replace("}", ")")
         rows.append(f"Dialogue: 0,{ass_t(s)},{ass_t(e)},UGC,,0,0,0,,{{\\an5\\pos({a.width // 2},{y})}}{safe}")
     open(a.out, "w", encoding="utf-8").write(head + "\n".join(rows) + "\n")
-    print(f"{a.out}: {len(kept)} cues, family='{family}', y={y}px, stroke={a.stroke}px")
+    print(f"{a.out}: {len(kept)} cues, family='{family}', y={y}px, " + (f"box={a.box} pad={a.pad}px" if a.box else f"stroke={a.stroke}px"))
     for t in dropped:
         print(f"DROPPED (hidden range or repeat): {t}", file=sys.stderr)
     return 0
