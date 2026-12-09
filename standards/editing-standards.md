@@ -166,6 +166,7 @@ Run this before every export. Any skill producing an edit must report pass or fa
 - 2026-12-08: v1.4 added P10 (never clip word tails; let the audio run past the picture cut) and A8 (cut handling noise in pauses; leave it under speech unless a denoise cleans it). Moved Revive Collagen's client overrides into `brand-hubs/revive-collagen.md`. Source: Frame notes on RC_C4_TriedCollagenGotNothing v3–v4.
 - 2026-12-09: v1.5 tightened S7 to Apple emojis only on every on-screen element (no Noto, Segoe, Twemoji or font emoji; Apple PNGs on Windows), and added it to checklist item 2. Matches `ugc-standards.md` UO7. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3.
 - 2026-12-09: v1.6 relaxed S4 (top safe zone strict; offer/CTA boxes may sit below the bottom safe-zone line), added S11 (frame-exact text changes, no blank frame between cards) and checklist item 3. Source: Tim's Frame notes on RC_C6_LastJanVsThisJan v1–v2.
+- 2026-12-10: Added fabÜ Wellness to Client overrides; full guide in `brand-hubs/fabu.md`. Source: Notion fabÜ Brand Guidelines + Brand Alignment pages, approved C9 UGCs, Tim's note on FabU_C3_NewYearVoicenote v1.
 - 2026-12-09: v1.7 added C9 (on-screen text and CTA wording exactly as the ticket, even when an approved reference ad worded it differently) and extended checklist item 10. Source: Tim's standing instruction for all edits.
 
 ---
@@ -186,3 +187,4 @@ Run this before every export. Any skill producing an edit must report pass or fa
 | Omni | Apple-style emojis in overlays. Stock or real B-roll outside the AI sections. Latest Dental Stick CTA from the Brand Hub. |
 | Pure Pet Food | Follow script punctuation exactly. Equalise interview levels. Logo angle matches the bag. 30% off badge on the end card. |
 | Prep Kitchen | Full guide: `prep-kitchen.md`. Show current best-selling meals only (never off-menu items). Protein claims read "UP TO Xg PROTEIN". Say "macro balanced portions" and "READY IN 3 MINS". Use current packaging and box only, and don't trust AI packaging. Never put yellow headlines on white backgrounds. Sofia Pro font. Founders are "Mark & Will". |
+| fabÜ Wellness | Full guide: `fabu.md`. Always "fabÜ" (lower-case f, Ü), product descriptors in caps (SHROOMS MENO & PERI), fabuwellness.com lower case. Never "hot flashes"/"hot flushes". UGC captions: TikTok Sans ASS 68 (≈50 px em), sentence case, 2 px outline + soft shadow at 64%. Pronounced "fab-you". UK English. |
