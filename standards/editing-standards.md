@@ -1,7 +1,7 @@
 ---
 name: editing-standards
 description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every editing skill (Premiere script-prompt, native/FFmpeg edit, QA) before planning, building or reviewing a cut.
-version: 1.6
+version: 1.7
 updated: 2026-12-09
 source: Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026 (814 comments, 159 HP files, 19 clients)
 owner: Tim Tamon (Post Production Lead, Systems)
@@ -39,6 +39,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **C5.** Use numerals in captions (3, not three). The exception is a single 0 or 1 standing alone, where it could be misread as O, l or I.
 - **C6.** UK clients use UK spelling (Oestrogen, colour, moisturise, sulphates) and £, never $.
 - **C7.** Captions follow the approved script's punctuation and wording. Never paraphrase approved copy.
+- **C9.** On-screen text, hooks, offers and CTA wording are copied exactly as the ticket/script has them, even when an approved reference ad used different wording. A reference ad shows style, never copy. If the ticket wording looks wrong or breaks a client rule, flag it and ask; don't swap in the reference's words. (Added 2026-12-09)
 - **C8.** Captions use correct sentence grammar, even though each cue is a single line. Keep full stops, commas, question marks and capitals; never strip them off the end of a cue. When a sentence spans several cues, its punctuation sits on the cue where it falls, and the cue that starts the next sentence opens with a capital (e.g. "with acne." then "It's the photos"). Where the punctuation comes from depends on the line:
   - **Line said word for word from the ticket script:** copy the script's punctuation and capitals exactly (C7).
   - **Line changed on the shoot** (words added, dropped or reworded): apply standard English grammar to what was actually said.
@@ -143,7 +144,7 @@ Run this before every export. Any skill producing an edit must report pass or fa
 7. [ ] The hook has a sound-off text overlay and opens on the strongest visual (H1, H2).
 8. [ ] There's one consistent grade and no glitches (G1, G3).
 9. [ ] VO sits above the music, levels are even, the mix is normalised, and no taps or knocks sit in the pauses (A2, A3, A8).
-10. [ ] The CTA, offer and end card match the ticket and Brand Hub (E1, E2).
+10. [ ] The CTA, offer and end card match the ticket and Brand Hub, and all on-screen text is worded exactly as the ticket, not a reference ad (E1, E2, C9).
 11. [ ] Compliance blurs and substantiation lines are in place (K1–K3).
 
 ---
@@ -165,6 +166,7 @@ Run this before every export. Any skill producing an edit must report pass or fa
 - 2026-12-08: v1.4 added P10 (never clip word tails; let the audio run past the picture cut) and A8 (cut handling noise in pauses; leave it under speech unless a denoise cleans it). Moved Revive Collagen's client overrides into `brand-hubs/revive-collagen.md`. Source: Frame notes on RC_C4_TriedCollagenGotNothing v3–v4.
 - 2026-12-09: v1.5 tightened S7 to Apple emojis only on every on-screen element (no Noto, Segoe, Twemoji or font emoji; Apple PNGs on Windows), and added it to checklist item 2. Matches `ugc-standards.md` UO7. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3.
 - 2026-12-09: v1.6 relaxed S4 (top safe zone strict; offer/CTA boxes may sit below the bottom safe-zone line), added S11 (frame-exact text changes, no blank frame between cards) and checklist item 3. Source: Tim's Frame notes on RC_C6_LastJanVsThisJan v1–v2.
+- 2026-12-09: v1.7 added C9 (on-screen text and CTA wording exactly as the ticket, even when an approved reference ad worded it differently) and extended checklist item 10. Source: Tim's standing instruction for all edits.
 
 ---
 

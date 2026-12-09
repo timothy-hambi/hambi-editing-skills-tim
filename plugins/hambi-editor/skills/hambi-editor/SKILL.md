@@ -63,6 +63,15 @@ If the user comes back with notes, `Render vN` or `Approved vN` and the workspac
 
 All sub-skills read the house rules from the `hambi-editing-skills-tim` repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\`): `standards/editing-standards.md`, `standards/ugc-standards.md` (UGC only) and `brand-hubs/<client>.md`. Order of authority: ticket → client rules → house standards.
 
+**Finding the repo (every run, every sub-skill).** The plugin works in any chat, inside or outside the Project, so find the repo in this order and use the first that works. Say in one line which copy you used.
+
+1. **The Project copy:** if this chat is in a Project with the repo synced, read the files with the Projects tool (`project_read`).
+2. **The local clone:** if the chat is linked to the editor's computer, read `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\`. It may hold changes not yet pushed, so it beats GitHub when both are reachable outside the Project.
+3. **GitHub (public):** otherwise, clone the latest copy into the workspace: `git clone --depth 1 https://github.com/timothy-hambi/hambi-editing-skills-tim hambi-repo`, then read `hambi-repo/standards/` and `hambi-repo/brand-hubs/`. If the clone fails, fetch the raw files with WebFetch from `https://raw.githubusercontent.com/timothy-hambi/hambi-editing-skills-tim/main/<path>`.
+4. **None reachable:** stop and say so. Never plan, render or QC an edit without the house standards.
+
+The Style Library (`D:\Hambi\03. Claude\Style Library\`) and the Edit Review app are local only: without the linked computer, say so in one line and carry on without them. Standards changes are still written to the local clone (or offered as a GitHub step), never only to a workspace copy, which is thrown away.
+
 Plugin-level rules shared by more than one sub-skill live in this skill's `references/`:
 
 - `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Sub-skills read it when they reach those steps; routing doesn't need it.

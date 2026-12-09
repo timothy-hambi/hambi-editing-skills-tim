@@ -65,7 +65,7 @@ When sources conflict, follow the highest one and list the conflict under open q
 4. `standards/ugc-standards.md`.
 5. `standards/editing-standards.md`, for anything the UGC file doesn't cover.
 
-Standards live in the hambi-editing-skills-tim repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). Read `ugc-standards.md` at the start of every run, it changes often.
+Standards live in the hambi-editing-skills-tim repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). Read `ugc-standards.md` at the start of every run, it changes often.
 
 ## Non-negotiables
 
@@ -93,7 +93,7 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
    - **Frame comment timecodes** are `HH:MM:SS:FF` at 30 fps (`00:00:29:06` = 29.2 s), and a comment's `duration` is in frames (a "remove" note with `duration: 20` covers a 20-frame range). Map each note onto the version it was left on, using that version's `spec_v<N>.json`, not the current one.
    - **Versioning:** a round delivered only in chat still counts as delivered, so the next round is a new `vN` even if that round never went to Frame. Gaps in the Frame stack (e.g. v1 → v3 → v4) are fine; say so in the round summary.
 9. **`Approved vN`:** build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to `<device_root>\Premiere\v<N>\` on the user's computer. The approved MP4s are already on Frame from that round; don't upload again. Project files are never uploaded to Frame.
-10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (local `usage-log.csv`, then the HP Editor Usage Log in Notion via the Notion connector), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
+10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (local `usage-log.csv`, then the HP Editor Usage Log in Notion via the Notion connector, never the Notion token / `notionApi` tools), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
 
 ## spec.json
 

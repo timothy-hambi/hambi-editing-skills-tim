@@ -33,7 +33,7 @@ Same set as `hp-editor-agent`. A later file overrides an earlier one, and for **
 2. **Client rules:** `brand-hubs/<client>.md` in the repo (lowercase, hyphenated; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\brand-hubs\`) if it exists, otherwise the client's Notion Brand Hub.
 3. **The ticket.** What the ticket says wins. Flag any conflict.
 
-If `D:\Hambi\...` isn't reachable, say so in one line and carry on with the Project copy.
+Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). If `D:\Hambi\...` isn't reachable, say so in one line and carry on without the local-only folders.
 
 ## Workflow
 

@@ -29,7 +29,7 @@ Load these on every run. A later file overrides an earlier one, so a client's ru
    - **If a source is missing:** with a client guide but no Brand Hub, carry on with the guide and say so. With more than one Brand Hub, ask which to use. With neither a file nor a hub, ask.
 4. **The ticket:** what the ticket says wins. Flag any conflict with a client rule.
 
-If `D:\Hambi\...` isn't reachable because the computer isn't linked, say so in one line. Then use the Project copy of the standards and carry on without the Style Library.
+Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). If `D:\Hambi\...` isn't reachable because the computer isn't linked, say so in one line and carry on without the Style Library.
 
 ## Workflow
 
@@ -428,7 +428,7 @@ The Cowork-check refusal logs nothing, because nothing ran.
       - Stage it with `device_stage_files`. If it doesn't exist, create it with the header below.
       - Append the row with `notion_url` blank, then commit with `SendUserFile` → fileUuid → `device_commit_files`, the same as the other script-made files.
       - Never edit or reorder other rows. The only rows you may change are this stage's own (after readings) and blank `notion_url`s (point 4 below).
-   2. **Notion:** create a page in the **HP Editor Usage Log** database with `notion-create-pages`, parent `data_source_id` `42211884-e3c9-8199-90c2-000b878f1bf8` (database: https://app.notion.com/p/42211884e3c9814990ffcc9c7f80f1c0, on the HP Editor Skill Usage page).
+   2. **Notion:** through the Notion connector (not the Notion token / `notionApi` tools), create a page in the **HP Editor Usage Log** database with `notion-create-pages`, parent `data_source_id` `42211884-e3c9-8199-90c2-000b878f1bf8` (database: https://app.notion.com/p/42211884e3c9814990ffcc9c7f80f1c0, on the HP Editor Skill Usage page).
       - Fill the properties from the same row, using the mapping below. Use `allow_async: false`, so the page URL comes back straight away.
       - Write the returned page URL into the row's `notion_url` and commit the CSV again.
    3. **If the Notion write fails,** don't retry in a loop and don't hold up the delivery. Leave `notion_url` blank, say in one line that the row is saved locally and will sync next time, and carry on.
