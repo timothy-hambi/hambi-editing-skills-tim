@@ -1,7 +1,7 @@
 ---
 name: ugc-standards
 description: Hambi Media house standards for UGC (creator) ad edits. Read by the UGC edit-from-scratch subskill and by ugc-revision before planning, building or reviewing a UGC cut.
-version: 0.4
+version: 0.5
 updated: 2026-12-09
 source: Client and internal Frame.io feedback on UGC edits: HG C2 The Whisk Is On Us (Esme), RC C4 Tried Collagen, Got Nothing (Dan), RC C6 Last January vs This January (Claire), Dec 2026
 owner: Tim Tamon (Post Production Lead, Systems)
@@ -24,7 +24,7 @@ Where this file and `editing-standards.md` conflict on a UGC edit, this file win
 
 ## 1. Captions
 
-- **UC1.** Captions are TikTok-native: TikTok Sans Semibold, white, with a 4 px black stroke and no shadow. Proxima Nova Semibold with the same stroke is an accepted alternative, but only with a full licensed font file; web-kit subsets are missing glyphs.
+- **UC1.** Captions are TikTok-native: TikTok Sans Semibold, 65 px on a 1080×1920 frame, white, with a 4 px black stroke and no shadow. 65 px is the default size (changed from 58 px on 2026-12-09); go smaller only when a single cue won't fit the 900 px safe width. Proxima Nova Semibold with the same stroke is an accepted alternative, but only with a full licensed font file; web-kit subsets are missing glyphs.
 - **UC2.** Only one caption cue is on screen at a time. A cue ends exactly as the next begins, and two lines of dialogue never stack.
 - **UC3.** Keep each cue to one line, two at most, and sit captions at about 62% of frame height, clear of the bottom 35% UI zone.
 - **UC4.** Never split a product name across caption cues. Keep the full name on one cue ("Revive Enhanced Plus", not "Revive Enhanced" / "Plus has"), and hold that cue until the next word is actually spoken. Where the name deserves emphasis, show it as a title card instead of a caption. (Added 2026-12-08)
@@ -67,7 +67,7 @@ Where this file and `editing-standards.md` conflict on a UGC edit, this file win
 
 Run this together with the `editing-standards.md` checklist.
 
-1. [ ] Captions are TikTok-native with a 4 px stroke (or the brand's approved UGC style), and only one cue is ever on screen (UC1–UC2).
+1. [ ] Captions are TikTok-native at 65 px with a 4 px stroke (or the brand's approved UGC style), and only one cue is ever on screen (UC1–UC2).
 2. [ ] Product names sit on one cue, partial headline overlaps keep their captions, and no sentence-ending word stands alone (UC4–UC6).
 3. [ ] Overlays are native white boxes (or the brand's approved UGC style), timed to the VO, with no unsaid lines (UO1–UO2).
 4. [ ] Overlay copy agrees with the VO, and the last CTA overlay reaches the final frame (UO5–UO6).
@@ -92,3 +92,4 @@ Run this together with the `editing-standards.md` checklist.
 - 2026-12-08: v0.2 added UC4 (product names on one cue, or a title card), UC5 (only hide captions that repeat the whole headline), UC6 (no lone sentence-ending word), UO6 (last CTA overlay to the final frame) and UV4 (cut pauses right before the next line; no mid-movement jump cuts). Source: Tim's and the AM's Frame notes on RC_C4_TriedCollagenGotNothing v1–v4.
 - 2026-12-09: v0.3 added UO7 (Apple emojis only, everywhere on screen) and checklist item 5. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 ("are these definitely apple emojis?") and Tim's follow-up.
 - 2026-12-09: v0.4 added UO8 (split-screen ❌/✅ rows aligned across the split with even gaps) and checklist item 6. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 (06:03).
+- 2026-12-09: v0.5 set the UC1 caption default to 65 px (was 58 px) and updated checklist item 1. Source: Tim's Frame note on CS_C5_HairdresserWinterGrey H1 v1 ("The subtitle font is small, can we set a new default to 65px").
