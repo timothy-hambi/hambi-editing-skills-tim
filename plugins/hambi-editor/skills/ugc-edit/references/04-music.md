@@ -40,15 +40,23 @@ Never name a specific Artlist track or link: Claude can't search or play the lib
 ## 4. Mixing a supplied track
 
 - Probe it and trim it to the sequence length. If it's too short, loop it with FFmpeg `aloop` at a musical phrase end and say so in the cut sheet.
-- Duck under speech (A2): `volume=-14dB` on the track (for a track around −12 LUFS; adjust for louder or quieter tracks), then `sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500` keyed from the dialogue, so the bed lands about 15 dB under the VO. Don't go lower: the old default (bed −20 dB, `threshold=0.02:ratio=8`) stacked to about 30 dB under the voice and the reviewer couldn't hear the music (Voy C10). With no dialogue (mode C), set the bed to land the mix at −14 LUFS.
+- **Level: the bed sits 20 dB under the VO** (house default, set by Tim on FabU C5, Dec 2026; a client rule or the brief can ask for another gap). Never guess the gain from the track's loudness: measure it. Render (or concat) the hook's dialogue on its own first, then run:
+
+  ```
+  python3 scripts/music_level.py --dialogue work/dlg_H1.wav --music music/track.mp3 --gap 20
+  ```
+
+  It ducks the track under the dialogue with `sidechaincompress=threshold=0.05:ratio=3:attack=30:release=500`, measures dialogue and bed the same way (EBU R128, before the master loudness pass) and prints the `track_db` that puts the bed `--gap` dB under the VO, then verifies it. Put that value in `spec.json` `music.track_db`. One measurement per job is enough (the hooks share the body and the voice); re-run it if the music or the dialogue changes.
+- Why measured: the old default (`volume=-14dB`, "about 15 dB under") was set by ear and never measured. On FabU C5 a −16.4 dB track gain left the bed about 1 dB under the voice in the final mix, and −24.4 dB about 7 dB under; both read as loud. Comparing a pre-master bed against the post-master mix is the mistake that hid it: always compare the two stems before the master pass, or the bed after it with the dialogue after it.
+- With no dialogue (mode C), set the bed so the mix lands at −14 LUFS.
 - 0.3 s fade-in, 1 s fade-out on the end card.
-- Mix, then `loudnorm=I=-14:TP=-1:LRA=11`. Verify with `ebur128`.
+- Mix, then a two-pass `loudnorm=I=-14:TP=-1.5:LRA=11` (measure, then apply with `linear=true`). A single pass plus `volume=-1.5dB` landed at −16.9 LUFS on FabU C5 v1. Verify with `ebur128`.
 - Check the Brand Guide for music rules (some brands want soft music or none at all).
 
-Record the file, its source path and the level in `spec.json` `music`, and in the XML on A2.
+Record the file, its source path, `track_db` and the measured gap (`music_level.py --json`) in `spec.json` `music`, and the same gain on A2 in the XML.
 
 ## QC
 
-- VO always clearly above the music, and the music still audible under it (about 15 dB below the VO, not 30).
+- The bed measures 20 dB under the VO (±1 dB) per `music_level.py`, or the gap the client/brief asks for. Report the measured gap in the round's QC table.
 - No music added when the raws already have a bed.
 - −14 ±0.5 LUFS, true peak below −1 dBTP.

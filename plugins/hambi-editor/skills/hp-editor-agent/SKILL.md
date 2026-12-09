@@ -262,7 +262,7 @@ Render the **Body first**, then each hook (hook segments + Body via concat).
 
 - **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/R:end=B/R`, `asetpts=PTS-STARTPTS`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing).
 - Dialogue: `loudnorm=I=-14:TP=-1:LRA=11` then `volume=-1.5dB`.
-- Music: duck under speech (`sidechaincompress`, or about −20 dB).
+- Music: the bed sits 20 dB under the VO, ducked with `sidechaincompress`. Set the gain by measurement with `../ugc-edit/scripts/music_level.py` (see `../ugc-edit/references/04-music.md` §4), not by a fixed dB value.
 - Verify with `ebur128`.
 
 **Encode:** x264 crf 18, bt709 tags, AAC 192k, `+faststart`, 1080×1920. Render **one sequence at a time**, because running renders in parallel runs out of memory.

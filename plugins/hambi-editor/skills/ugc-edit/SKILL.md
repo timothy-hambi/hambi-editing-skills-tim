@@ -54,6 +54,7 @@ While waiting for answers, start anything that doesn't depend on them: preflight
 | `scripts/captions_ass.py` | ASS caption track: TikTok-native or a brand box style (`--box`, `--upper`) |
 | `scripts/headline_cards.py` | Headline / title / overlay PNG cards (box and text colours, radius, font) |
 | `scripts/music_check.py`, `scripts/fetch_fonts.py` | Music in the raws; TikTok Sans |
+| `scripts/music_level.py` | Track gain that puts the ducked bed 20 dB under the VO, measured and verified (category 4) |
 
 ## Order of authority
 
@@ -108,7 +109,7 @@ Same base format as `ugc-revision` (sources, hooks, segments with `speed` or `fi
             "caption_font": "TikTok Sans 600", "overlay_font": "TikTok Sans 600", "notes": []},
   "caption_style": {"font": "fonts/TikTokSans-600.ttf", "size": 58, "stroke": 4, "y": 0.62},
   "headline_style": {"font": "fonts/TikTokSans-600.ttf", "size": 54, "y_top": 300, "mode": "lines"},
-  "music": {"status": "none_needed | waiting | supplied | in_raws", "file": null, "under_vo_db": -20},
+  "music": {"status": "none_needed | waiting | supplied | in_raws", "file": null, "gap_db": 20, "track_db": null},
   "hooks": {
     "H1": {
       "segments": [{"src": "h1", "in": 0.4, "out": 3.9}, {"src": "body", "in": 1.2, "out": 21.0}],
@@ -130,7 +131,7 @@ Per sequence, one FFmpeg `filter_complex`:
 - **HLG sources** (`color_transfer=arib-std-b67`): `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`.
 - **Headlines:** `overlay=0:0:enable='between(t,a,b)'` per card PNG (category 3). The `tpad` tail is applied before the overlays, and the last CTA card's `b` runs to the end of the padded video, so it holds through the final frame (UO6).
 - **Captions:** `ass=<seq>.ass:fontsdir=<fonts dir>` last, on top of everything (category 2). Captions stay on under headlines, except where they'd repeat the headline on screen; then only the headline shows.
-- **Audio:** dialogue `loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,volume=-1.5dB`; music mixed per category 4. Verify with `ebur128`.
+- **Audio:** music (if any) at `music.track_db` from `scripts/music_level.py`, ducked and mixed per category 4; then a two-pass `loudnorm=I=-14:TP=-1.5:LRA=11` (`linear=true`) on the mix. Verify with `ebur128`.
 - **Encode:** `libx264 -crf 18 -preset medium -pix_fmt yuv420p`, bt709 tags, AAC 192k, `-movflags +faststart`, 1080×1920.
 
 ## QC (every render)

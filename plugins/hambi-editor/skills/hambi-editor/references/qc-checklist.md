@@ -34,6 +34,7 @@ Open the images with Read. A check passes only when you've looked.
 | T3 | Join spot-check | The frame at one mid-video segment start matches that segment's first source frame (grayscale MSE on thumbnails; the sub-skill runs this, since only it knows the source path) |
 | T4 | Loudness | Integrated within 0.5 LU of the target (−14 LUFS unless the skill says otherwise, e.g. iterations match the original), true peak below −1 dBTP. Skipped with `--silent`, but an audio stream must exist |
 | T5 | Format | 1080×1920 (or the spec's size), the spec's fps, yuv420p, bt709 |
+| T4b | Music level (rounds with a music bed) | The bed measures the target gap under the VO (house default 20 dB, ±1 dB) per `ugc-edit/scripts/music_level.py`; report the measured gap. Skip when there's no added music |
 | T6 | Clean ends | No black or frozen frames at the head or tail; nothing runs past the last line (P8) |
 
 ## 2. Picture at every event (`strip_events.jpg`)
