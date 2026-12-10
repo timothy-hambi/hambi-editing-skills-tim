@@ -1,8 +1,8 @@
 ---
 name: ugc-standards
 description: Hambi Media house standards for UGC (creator) ad edits. Read by the UGC edit-from-scratch subskill and by ugc-revision before planning, building or reviewing a UGC cut.
-version: 0.5
-updated: 2026-12-09
+version: 0.6
+updated: 2026-12-10
 source: Client and internal Frame.io feedback on UGC edits: HG C2 The Whisk Is On Us (Esme), RC C4 Tried Collagen, Got Nothing (Dan), RC C6 Last January vs This January (Claire), Dec 2026
 owner: Tim Tamon (Post Production Lead, Systems)
 ---
@@ -41,6 +41,7 @@ Where this file and `editing-standards.md` conflict on a UGC edit, this file win
 - **UO6.** The last CTA overlay ("LINK BELOW 👇") holds right through the final frame, including any tail padding. It never drops off before the video ends. (Added 2026-12-08)
 - **UO7. Apple emojis only.** Every emoji on screen, in overlays, lists and captions alike (❌ ✅ 👇 ⭐ and so on), must be the Apple design, as it looks when typed on an iPhone. Never use Google Noto, Windows/Segoe, Twemoji or a font's built-in emoji: they read as non-native and reviewers spot them. In Premiere, use Apple emoji PNGs rather than typing the emoji into a text layer on Windows. Claude renders them from the `emoji-datasource-apple` image set. (Added 2026-12-09)
 - **UO8. Split-screen ❌/✅ lists.** In a before/after split screen, each ✅ item sits directly across from the ❌ it answers. Every row gets the same gap, measured from the end of one row to the start of the next. Where one side wraps to two lines and the other doesn't, centre the shorter item against its partner so the gaps look even on both sides. (Added 2026-12-09)
+- **UO9. UGC CTAs are not HP CTAs.** UGC doesn't use the HP end card or the Brand Hub's HP CTA video. The CTA is a simple on-screen prompt, usually a "Shop now" button or a "Link below 👇" overlay, shown for the last few seconds and held to the final frame (UO6). Follow the script for the wording and the moment it comes on (e.g. on "I've left a link below"). Use an offer line only if the script or VO has one ("15% OFF YOUR FIRST ORDER"). Add a branded end card only if the ticket asks for one. (Added 2026-12-10)
 
 ## 3. Picture and VO sync
 
@@ -70,7 +71,7 @@ Run this together with the `editing-standards.md` checklist.
 1. [ ] Captions are TikTok-native at 65 px with a 4 px stroke (or the brand's approved UGC style), and only one cue is ever on screen (UC1–UC2).
 2. [ ] Product names sit on one cue, partial headline overlaps keep their captions, and no sentence-ending word stands alone (UC4–UC6).
 3. [ ] Overlays are native white boxes (or the brand's approved UGC style), timed to the VO, with no unsaid lines (UO1–UO2).
-4. [ ] Overlay copy agrees with the VO, and the last CTA overlay reaches the final frame (UO5–UO6).
+4. [ ] Overlay copy agrees with the VO, and the last CTA overlay reaches the final frame (UO5–UO6). No HP end card unless the ticket asks for one (UO9).
 5. [ ] Every emoji on screen is an Apple emoji (UO7).
 6. [ ] Split-screen ❌/✅ rows line up across the split, with even gaps (UO8).
 7. [ ] In comparisons, the picture shows the right product on the right words (UV1).
@@ -93,3 +94,4 @@ Run this together with the `editing-standards.md` checklist.
 - 2026-12-09: v0.3 added UO7 (Apple emojis only, everywhere on screen) and checklist item 5. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 ("are these definitely apple emojis?") and Tim's follow-up.
 - 2026-12-09: v0.4 added UO8 (split-screen ❌/✅ rows aligned across the split with even gaps) and checklist item 6. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3 (06:03).
 - 2026-12-09: v0.5 set the UC1 caption default to 65 px (was 58 px) and updated checklist item 1. Source: Tim's Frame note on CS_C5_HairdresserWinterGrey H1 v1 ("The subtitle font is small, can we set a new default to 65px").
+- 2026-12-10: v0.6 added UO9 (UGC CTAs are a "Shop now" button or "Link below 👇" overlay to the final frame, per the script, not the HP end card) and extended checklist item 4. Source: Tim, on Naydaya_CM4_UGC_C2_ConfidentCate v1.
