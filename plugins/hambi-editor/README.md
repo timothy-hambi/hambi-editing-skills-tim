@@ -1,6 +1,6 @@
 # hambi-editor
 
-**Status:** v0.1.7, in testing
+**Status:** v0.2.0, in testing
 **Owner:** Tim Tamon (Post Production Lead, Systems)
 
 One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket and ask for the edit) and it:
@@ -14,6 +14,7 @@ One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket
 
 | Skill | Used for |
 |---|---|
+| `ai-production` | AI ads from a Notion ticket: scene plan with a model per shot, Nano Banana Pro stills, Kling 4.0 / Seedance 2.5 clips on Higgsfield (or Kie), each clip round uploaded to Frame, then hands the approved clips to `hp-editor-agent` for the cut. Approvals are given in chat and recorded per shot. Based on Raygen's hambi-ai-production |
 | `ugc-edit` | UGC / creator ad edited from the raws and a script: stitch, TikTok-native captions and headlines, optional music and Brand Guide |
 | `ugc-revision` | Actioning Frame.io comments on an existing UGC edit |
 | `iteration-editor` | Iterations of a running ad, with a lock check that proves nothing else moved |
@@ -29,9 +30,13 @@ Shared rules for picking takes, tightening and subtitles live in `skills/hambi-e
 | UGC from scratch | `Edit` folder next to the raws folder |
 | UGC revision | Stacked on the video with the comments |
 | HP | `CM#` › `INT` › `HP` › `C#` (missing folders created) |
+| AI generated clips | `CM#` › `INT` › `AI` › `C#` › `Generated` (one stack per shot; regenerations stack) |
+| AI rough cut | `CM#` › `INT` › `AI` › `C#` (stacked per hook) |
 | Iteration | Editor uploads v1 by hand and shares the link; v2 onwards stacked on it |
 
-Only MP4s go to Frame. XML, SRTs, cards and music stay on your computer.
+Only MP4s go to Frame. XML, SRTs, cards and music stay on your computer, and so do AI stills, review reels and shot maps.
+
+AI projects are saved on your computer under `D:\Hambi\03. Claude\AI Production\<year>\<MM. Month>\`. First run: say "run the ai-production setup" in Cowork (needs the Higgsfield connector).
 
 ## Sign-off words
 

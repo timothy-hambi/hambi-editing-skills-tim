@@ -15,7 +15,7 @@ If a file here and a copy somewhere else disagree, the version in this repo wins
 |---|---|
 | `standards/` | House editing standards that apply to every HP edit. Every editing skill reads these first. |
 | `skills/` | Claude skills for repeatable work, with one folder per skill. |
-| `plugins/` | Claude plugins that bundle several skills. `hambi-editor` holds the editing sub-skills and the Frame.io upload step. |
+| `plugins/` | Claude plugins that bundle several skills. `hambi-editor` holds the editing sub-skills (including AI production) and the Frame.io upload step. |
 | `sops/` | Finished SOPs for the Editing team, in Notion SOP format. |
 | `brand-hubs/` | One file per client: fonts, colours, CTAs, offers, pronunciation, banned visuals. |
 | `training/` | The fortnightly training plan and a log of every session. |

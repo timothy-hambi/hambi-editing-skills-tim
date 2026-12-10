@@ -12,7 +12,8 @@ It cuts from the ticket's script table, plus the build, but it **cuts in the clo
 - There is no Notion sub-page and no separate execute chat.
 - Before cutting, it collects the subtitle line breaks (step 1b).
 - It searches the client's Frame.io and Google Drive for B-roll before falling back to stock or placeholders, so editors don't have to supply every shot by hand (step 3b).
-- It renders v1, then works through feedback rounds (v2, v3…). Every round is also uploaded to Frame.io under `CM#` › `INT` › `HP` › `C#`, stacked on the previous version, by the plugin's Frame step (`../frame-delivery/SKILL.md`).
+- It renders v1, then works through feedback rounds (v2, v3…). Every round is also uploaded to Frame.io under `CM#` › `INT` › `HP` › `C#` (`CM#` › `INT` › `AI` › `C#` for an AI job), stacked on the previous version, by the plugin's Frame step (`../frame-delivery/SKILL.md`).
+- **AI jobs:** when `ai-production` hands over with an AI shot map, the footage is the approved generated clips. Follow this skill as written, with the changes in `../ai-production/references/handoff.md` §3: every mapped shot is an approved pick, the soundtrack is transcribed instead of the clips, the B-roll search covers only unmapped beats, Frame rounds use job type `ai`, and notes that need a new generation go back to `ai-production`.
 - When the edit is signed off with `Approved vN`, it delivers a **Premiere Pro XML** and the **subtitle SRTs**.
 - It logs each stage's workload and usage to the HP Editor Usage Log in Notion, with a local CSV copy, so the cost of a run can be measured on the Team plan (step 10).
 
@@ -285,7 +286,7 @@ Put these in `/mnt/user-data/outputs/<Seq base>/`:
 
 Then upload them to **Edit Review**, the local Frame.io-style review app. Don't post the MP4s in chat.
 
-**Frame.io:** after the Edit Review upload, hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (job type `hp`, with each hook's MP4 and the Body if it was rendered, plus the ticket's Campaign and Concept #). It uploads to `CM#` › `INT` › `HP` › `C#` and stacks each hook on its previous version. Put the Frame link per hook it returns in the chat summary.
+**Frame.io:** after the Edit Review upload, hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (job type `hp`, or `ai` when `spec.json` has `"ai_job": true`, with each hook's MP4 and the Body if it was rendered, plus the ticket's Campaign and Concept #). It uploads to `CM#` › `INT` › `HP` › `C#` (AI jobs: `CM#` › `INT` › `AI` › `C#`) and stacks each hook on its previous version. Put the Frame link per hook it returns in the chat summary.
 
 **Edit Review folder:** `D:\Hambi\03. Claude\Edit Review\`. The app is `review.html`, which opens in Chrome or Edge with no install. Its layout is described in `README.md` in that folder.
 
