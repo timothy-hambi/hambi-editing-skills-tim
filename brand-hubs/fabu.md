@@ -35,7 +35,7 @@ This file covers only what is specific to fabÜ. Anything not covered here follo
 
 fabÜ UGC follows a **native** look, with the specifics below measured from the approved C9 Rev2 exports.
 
-- **FAB-T1. Captions:** TikTok Sans SemiBold, **ASS size 68** (≈50 px em on 1080×1920; libass sizes by the font's ascent+descent, 1.36 em for TikTok Sans), white, **sentence case**, thin **2 px black outline** plus a **soft drop shadow** (≈3 px down-right, ~50% black). No box. Centred at about **64%** of frame height (y ≈ 1228). Measured against "step I was missing" / "and it's these:" on C9 H1: ascender-to-baseline ≈36 px. (C3 v1 went out at ASS 47 and was flagged as too small; ASS 68 matches.)
+- **FAB-T1. Captions:** TikTok Sans SemiBold, **ASS size 68** (≈50 px em on 1080×1920; libass sizes by the font's ascent+descent, 1.36 em for TikTok Sans), white, **sentence case**, **2 px black stroke only: no drop shadow** (shadow removed on C3 v4 to feel more native). No box. Centred at about **64%** of frame height (y ≈ 1228). Measured against "step I was missing" / "and it's these:" on C9 H1: ascender-to-baseline ≈36 px. (C3 v1 went out at ASS 47 and was flagged as too small; ASS 68 matches.)
 - **FAB-T2. Title / hook text and claim cards:** TikTok-native **white rounded box, black TikTok Sans SemiBold**, sentence case, centred at the top inside the safe zone, wrapping to two or three lines as needed (C9: "The step my 11-step routine was missing (35% off)"; NRV claim cards such as "Vitamin C contributes to normal collagen formation…"; offer cards "3-PACK 35% OFF", "60-day happiness guarantee").
 - **FAB-T3.** Where a face fills the caption zone (selfie shots), raise the captions above the head rather than covering the face (C3 H3: y ≈ 545 for the selfie section, below the voice-note bubble).
 
@@ -72,4 +72,4 @@ The editor doesn't change approved script copy, but flags these in the cut sheet
 
 ## Changelog
 
-- 2026-12-10: v1.0 created from the two Notion brand pages, the approved C9 Missing Step Yapper UGCs (caption and title style measured) and Tim's notes on FabU_C3_NewYearVoicenote v1 (captions ASS 47 → 68 to match C9; voice-note bubble moved below the top safe line, strict).
+- 2026-12-10: v1.0 created from the two Notion brand pages, the approved C9 Missing Step Yapper UGCs (caption and title style measured) and Tim's notes on FabU_C3_NewYearVoicenote v1 (captions ASS 47 → 68 to match C9; voice-note bubble moved below the top safe line, strict; v4: caption shadow removed, stroke only).
