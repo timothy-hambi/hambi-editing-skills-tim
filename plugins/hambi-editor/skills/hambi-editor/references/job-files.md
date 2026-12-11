@@ -74,9 +74,10 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
 | `checkpoint_<NNN>.json` | Every save (running count: `001`, `002`…) | The handoff, below |
 | `asr.json` | Once, after transcription | Word timings for every transcribed source. If sources are added later, save `asr_<NNN>.json` holding the full set |
 | Sheet | Each version | `<Seq>_CutSheet_v<N>.md` or `<Seq>_ChangeSheet_v<N>.md` |
+| `cards/` | Each rendered version, and before a style-frame wait | Every image the edit uses that isn't in the raws: headline/CTA card PNGs, overlays, cropped or made-up stills, plus the source crop of any still. A subfolder of `work/`; a changed image is saved under a new name (`cta_v2.png`) and the spec points at it |
 | Skill extras | As each skill says | e.g. `original_map.json` (iterations), `approvals_<NNN>.json` and scene plans (AI) |
 
-**How to save:** `create_file` with `parentId` = the `work` id, `contentMimeType` (`application/json` or `text/markdown`) and `disableConversionToGoogleType: true`. Small files: `textContent`. Anything over about 50 KB (word timings): `base64Content` as a file reference, `sha256:<64 hex>:<absolute workspace path>` (get the hash with `sha256sum`).
+**How to save:** `create_file` with `parentId` = the `work` id, `contentMimeType` (`application/json`, `text/markdown`, or `image/png` for cards) and `disableConversionToGoogleType: true`. Small files: `textContent`. Anything over about 50 KB (word timings, every PNG): `base64Content` as a file reference, `sha256:<64 hex>:<absolute workspace path>` (get the hash with `sha256sum`).
 
 **How to read back:** always `download_file_content`, which saves the exact bytes to a local path. Never use `read_file_content` for job files: it escapes characters (`_` → `\_`) and corrupts JSON.
 
@@ -92,7 +93,7 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
   "drive": {"path": "CLAUDE EDIT/…", "project": "<id>", "work": "<id>"},
   "version": 2,
   "stage": "intake | line_breaks | broll_approval | sheet | v_delivered | notes | approved | closed",
-  "files": {"spec": "spec_v2.json", "asr": "asr.json", "sheet": "…_CutSheet_v2.md"},
+  "files": {"spec": "spec_v2.json", "asr": "asr.json", "sheet": "…_CutSheet_v2.md", "cards": ["cta.png", "product_pic.png"]},
   "frame": "see spec_v2.json frame",
   "sources": "how to re-fetch footage: Frame/Drive links or the connected folder path",
   "unresolved": ["H2 hook text still unconfirmed"],
@@ -108,8 +109,8 @@ Run it when the user says "pick up where we left off", "continue", gives notes, 
 
 1. Work out the job from the message or ticket: client, CM#, format and C#, or the iteration's ticket title.
 2. Walk the folder path from section 2 **without creating anything**. No project folder or no `work/` folder: it's a new job, carry on to the preflight.
-3. `search_files` in `work/` for `title contains 'checkpoint_'`, `orderBy: modifiedTime desc`, `pageSize: 1`. Download it, then download the files it names (`spec_v<N>.json`, `asr.json`, the sheet, skill extras).
-4. Copy them into the workspace (`spec_v<N>.json` → `work/spec.json`). Re-fetch footage and originals from the sources recorded in `spec.json`; rebuild proxies only for what the next render needs. Don't transcribe again.
+3. `search_files` in `work/` for `title contains 'checkpoint_'`, `orderBy: modifiedTime desc`, `pageSize: 1`. Download it, then download the files it names (`spec_v<N>.json`, `asr.json`, the sheet, everything in `work/cards/`, skill extras).
+4. Copy them into the workspace (`spec_v<N>.json` → `work/spec.json`, cards → `work/cards/`). Re-fetch footage and originals from the sources recorded in `spec.json`; rebuild proxies only for what the next render needs. Don't transcribe again.
 5. Say in one line what you're resuming ("Resuming BIOMEL CM5 HP C6 at v2: actioning notes") and carry on from `next_action`.
 6. Never start a fresh v1 over a saved job unless the user asks for a fresh start.
 
