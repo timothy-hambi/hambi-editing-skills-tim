@@ -40,9 +40,9 @@ This file covers only what is specific to Revive. Anything not covered here foll
 - **RC-T2. Titles and overlays:** white ALL CAPS on the same square `#A76B87` box, one box per line, lines touching, centred at the top inside the safe zone. Gotham Bold matches Tim's reference; some approved UGCs use **Trajan Pro** small caps for the title instead (C4 Tonia). Ask which if the ticket doesn't say. Size used on RC C4: title 55 px, other cards 54 px.
 - **RC-T3. Disclaimer** ("*Vitamin C contributes to normal collagen formation"): small (~34 px) white text in the same box, on screen for as long as the 10,000mg claim card is.
 - **RC-T4.** Burned-in renders use the stand-in font; the Premiere handoff must name Gotham / Trajan Pro so the editor swaps them in.
-- **RC-T6. Trajan only on a box.** Trajan Pro is hard to read floating over footage, so on video use it **only inside a solid box**: white Trajan on the main brand pink `#C76E8C` box. A bigger first line can sit over a smaller second line in brackets, e.g. "Skin, hair & nails in your 40s, explained in 45 seconds / (before I get soaked 💦)". Anywhere without a box (labels, lists, hook lines), use Gotham Bold. (Added 2026-12-09, from Tim's reference and the RC C6 v1 note)
-- **RC-T7. Square boxes, sized to read.** Every text box is square-cornered (no rounded pills) in Enhanced Plus mauve `#A96D88` (exports sample at `#A76B87`). The offer box ("SUBSCRIBE & SAVE 15%") is 65–70 px Gotham Bold, white. (Added 2026-12-09, RC C6 v1 note)
-- **RC-T8. Soft shadow on unboxed text.** White text without a box gets a soft drop shadow at about 50–55% black opacity, about 7 px blur, 2 px offset. No double or wide glows: the AM found a stronger shadow "harsh/bold for the brand". (Added 2026-12-09, RC C6 v3 note)
+- **RC-T6. Trajan only on a box.** Trajan Pro is hard to read floating over footage, so on video use it **only inside a solid box**: white Trajan on the main brand pink `#C76E8C` box. A bigger first line can sit over a smaller second line in brackets, e.g. "Skin, hair & nails in your 40s, explained in 45 seconds / (before I get soaked 💦)". Anywhere without a box (labels, lists, hook lines), use Gotham Bold.
+- **RC-T7. Square boxes, sized to read.** Every text box is square-cornered (no rounded pills) in Enhanced Plus mauve `#A96D88` (exports sample at `#A76B87`). The offer box ("SUBSCRIBE & SAVE 15%") is 65–70 px Gotham Bold, white.
+- **RC-T8. Soft shadow on unboxed text.** White text without a box gets a soft drop shadow at about 50–55% black opacity, about 7 px blur, 2 px offset. No double or wide glows: the AM found a stronger shadow "harsh/bold for the brand".
 
 ### HP
 
@@ -94,10 +94,3 @@ This file covers only what is specific to Revive. Anything not covered here foll
 - **Meta:** polished, elevated, feminine: soft luxe pop or chic lounge that feels premium.
 - **Menopause content:** warm, reassuring, uplifting. Nothing melancholy.
 - **UGC:** no music for the first ~2 s, then a soft bed well under the VO (RC C4: "ZISO – Crave For Melody" from 12 s in, ducked under speech).
-
----
-
-## Changelog
-
-- 2026-12-08: v1.0 created from the Notion Brand Hub (POD 7), the approved UGCs in Frame P13 › UGCs, the client overrides row in editing-standards.md, and the Frame notes on RC_C4_TriedCollagenGotNothing v1–v6.
-- 2026-12-09: v1.1 added RC-T6 (Trajan only inside a solid brand-pink box on video; Gotham Bold elsewhere), RC-T7 (square mauve boxes; offer box 65–70 px) and RC-T8 (soft shadow values for unboxed text). Source: Tim's and the AM's Frame notes on RC_C6_LastJanVsThisJan v1–v4, plus Tim's Trajan box reference.

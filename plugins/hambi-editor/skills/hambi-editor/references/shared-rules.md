@@ -58,10 +58,10 @@ After each round, sort the notes and **offer** the change. Never write without a
 
 | Applies to | Goes in |
 |---|---|
-| Every edit type | `standards/editing-standards.md`, a new numbered rule plus a changelog line |
+| Every edit type | `standards/editing-standards.md`: a new numbered rule, `version`/`updated` bumped, a dated line in `standards/CHANGELOG.md` |
 | All UGC edits | `standards/ugc-standards.md`, same |
-| One client | `brand-hubs/<client>.md` (create it if needed) |
+| One client | `brand-hubs/<client>.md` (create it if needed), with a dated line in `brand-hubs/CHANGELOG.md` |
 | Tim's style for a category (HP) | That category's `_style_profile.md` in the Style Library |
 | This ad only | Stays on the ticket |
 
-Write repo changes to the local clone (never only to a workspace copy, which is thrown away) and give the GitHub step: the file ready in the clone plus a suggested commit message, so the user can commit and push in GitHub Desktop and then Sync now in the Project.
+Never put dates or "(Added …)" notes inside a rule. Write repo changes to the local clone (never only to a workspace copy, which is thrown away) and give the GitHub step: the file ready in the clone plus a suggested commit message, so the user can commit and push in GitHub Desktop and then Sync now in the Project.

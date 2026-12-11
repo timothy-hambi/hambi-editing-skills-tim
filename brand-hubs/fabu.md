@@ -69,7 +69,3 @@ The editor doesn't change approved script copy, but flags these in the cut sheet
 
 - **Music:** per ticket (C3 voicenote: none). No brand-wide rule yet.
 - **CTA / end card:** none supplied for UGC so far. C3 ends on the creator's own packshot (box + bottle). Use an offer card (FAB-T2) only when the ticket gives the copy.
-
-## Changelog
-
-- 2026-12-10: v1.0 created from the two Notion brand pages, the approved C9 Missing Step Yapper UGCs (caption and title style measured) and Tim's notes on FabU_C3_NewYearVoicenote v1 (captions ASS 47 → 68 to match C9; voice-note bubble moved below the top safe line, strict; v4: caption shadow removed, stroke only).

@@ -51,7 +51,7 @@ This file covers only what is specific to NB1. Anything not covered here follows
 - **NB1-V2.** New branding only (grey dotted box, Activate/Restore protocol cards), tub with the Nourish label on.
 - **NB1-V3.** Generic, unbranded supplement stock is fine for "the other guys" beats (greyscale works).
 - **NB1-V4.** Bloating stock is non-dramatic and never AI.
-- **NB1-A1.** UK VO, £ not $, numerals in captions. (Moved from the editing-standards Client overrides, 2026-12-11.)
+- **NB1-A1.** UK VO, £ not $, numerals in captions.
 
 ## 5. On-screen layout
 

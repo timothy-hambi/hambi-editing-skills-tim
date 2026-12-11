@@ -1,7 +1,7 @@
 ---
 name: editing-standards
 description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every hambi-editor sub-skill and by QA before planning, building or reviewing a cut.
-version: 1.8
+version: 1.9
 updated: 2026-12-11
 source: Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026 (814 comments, 159 HP files, 19 clients)
 owner: Tim Tamon (Post Production Lead, Systems)
@@ -39,7 +39,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **C5.** Use numerals in captions (3, not three). The exception is a single 0 or 1 standing alone, where it could be misread as O, l or I.
 - **C6.** UK clients use UK spelling (Oestrogen, colour, moisturise, sulphates) and £, never $.
 - **C7.** Captions follow the approved script's punctuation and wording. Never paraphrase approved copy.
-- **C9.** On-screen text, hooks, offers and CTA wording are copied exactly as the ticket/script has them, even when an approved reference ad used different wording. A reference ad shows style, never copy. If the ticket wording looks wrong or breaks a client rule, flag it and ask; don't swap in the reference's words. (Added 2026-12-09)
+- **C9.** On-screen text, hooks, offers and CTA wording are copied exactly as the ticket/script has them, even when an approved reference ad used different wording. A reference ad shows style, never copy. If the ticket wording looks wrong or breaks a client rule, flag it and ask; don't swap in the reference's words.
 - **C8.** Captions use correct sentence grammar, even though each cue is a single line. Keep full stops, commas, question marks and capitals; never strip them off the end of a cue. When a sentence spans several cues, its punctuation sits on the cue where it falls, and the cue that starts the next sentence opens with a capital (e.g. "with acne." then "It's the photos"). Where the punctuation comes from depends on the line:
   - **Line said word for word from the ticket script:** copy the script's punctuation and capitals exactly (C7).
   - **Line changed on the shoot** (words added, dropped or reworded): apply standard English grammar to what was actually said.
@@ -49,14 +49,14 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **S1.** Use the brand fonts from the Brand Hub for both captions and overlays. Never mix fonts that aren't in the brand set.
 - **S2.** Text must be readable on a phone over any background. Use a box, stroke or soft, diffuse shadow. Never use harsh hard-edged shadows, and avoid low-contrast text.
 - **S3.** Size text to fit. Big enough to read, small enough not to dominate the shot. Graphics and text boxes are 2 lines maximum, wrapped tightly with no wasted empty space.
-- **S4.** All text is centred horizontally. **The top safe zone is strict:** nothing goes above it, where the platform's top UI sits. Captions stay inside the safe zone. Offer and CTA boxes may sit lower, below the bottom safe-zone line, as long as they're clear of the captions and not covered by the platform's side buttons. On split screens, captions sit on the centre seam. (Relaxed for offer/CTA boxes 2026-12-09)
+- **S4.** All text is centred horizontally. **The top safe zone is strict:** nothing goes above it, where the platform's top UI sits. Captions stay inside the safe zone. Offer and CTA boxes may sit lower, below the bottom safe-zone line, as long as they're clear of the captions and not covered by the platform's side buttons. On split screens, captions sit on the centre seam.
 - **S5.** Text never covers the product, the pack label, people's faces, the CTA badge or key on-screen detail. Move it up or down rather than letting it collide.
 - **S6.** Show one message at a time. Hide captions while block copy, a banner or a headline is on screen. Drop overlays that just repeat the VO.
-- **S7.** Use sentence case unless the brand specifies caps. **Every emoji on screen must be an Apple emoji**, as it looks when typed on an iPhone: overlays, lists, captions, banners and end cards alike. Never use Google Noto, Windows/Segoe, Twemoji, a font's built-in emoji or clip-art. On Windows, place Apple emoji PNGs rather than typing the emoji into a text layer; Claude renders them from the `emoji-datasource-apple` image set. (Tightened 2026-12-09)
+- **S7.** Use sentence case unless the brand specifies caps. **Every emoji on screen must be an Apple emoji**, as it looks when typed on an iPhone: overlays, lists, captions, banners and end cards alike. Never use Google Noto, Windows/Segoe, Twemoji, a font's built-in emoji or clip-art. On Windows, place Apple emoji PNGs rather than typing the emoji into a text layer; Claude renders them from the `emoji-datasource-apple` image set.
 - **S8.** Only animate text with the style the brand has approved. Don't add pop-ins, bounces or transitions the brand doesn't use.
 - **S9.** Hold text on screen long enough to read: about 2 s minimum for stats, graphs and ingredient lists.
 - **S10.** Keep persistent banners (offers, Black Friday) at the top of frame for the whole video, never over the captions. Remove them on the end card only.
-- **S11. No text gaps between cards.** When one text card or overlay replaces another, the new one appears on the exact frame the old one ends. There must be no blank frame between them, which reads as the text flickering off. Step through every text change frame by frame before export. (Added 2026-12-09)
+- **S11. No text gaps between cards.** When one text card or overlay replaces another, the new one appears on the exact frame the old one ends. There must be no blank frame between them, which reads as the text flickering off. Step through every text change frame by frame before export.
 
 ## 2. B-roll and visuals
 
@@ -76,8 +76,8 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **B9.** Graphics must look native to the brand: brand colours and fonts, rounded boxes, and no default PowerPoint-style charts. Keep them sharp, never pixelated.
 - **B10.** Match on-screen visuals to the wording. A "meal deal" must look like a UK meal deal, a "scoop" must be a scoop, and the "fridge" line needs a fridge.
 - **B11.** Pick talent and B-roll subjects that match the target persona's age and look (e.g. women aged 40–50 for a 46-year-old pain point).
-- **B12.** **Multi-camera shoots:** when the shot is on one person, use the B-cam (or whichever camera is framed on that person). Use the A-cam full frame (wide) only in split screens. Only crop the A-cam to one person when no other camera covers that moment, and flag it. (Added 2026-11-25)
-- **B13.** **Check selfie footage for mirroring.** Front-camera UGC is often saved mirrored. Before using any shot, check on-pack text, logos and any visible writing; if it reads backwards, apply Horizontal Flip so the packaging is readable. Flip every shot from that source the same way, and flag flipped clips in the cut sheet. (Added 2026-11-25)
+- **B12.** **Multi-camera shoots:** when the shot is on one person, use the B-cam (or whichever camera is framed on that person). Use the A-cam full frame (wide) only in split screens. Only crop the A-cam to one person when no other camera covers that moment, and flag it.
+- **B13.** **Check selfie footage for mirroring.** Front-camera UGC is often saved mirrored. Before using any shot, check on-pack text, logos and any visible writing; if it reads backwards, apply Horizontal Flip so the packaging is readable. Flip every shot from that source the same way, and flag flipped clips in the cut sheet.
 
 ## 3. Cuts and pacing
 
@@ -89,8 +89,8 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **P6.** On-screen text, product shots and B-roll land on the word that mentions them, not before.
 - **P7.** If the runtime is long, bring the product shot and CTA in while the presenter is still speaking.
 - **P8.** End cleanly: no black frames, no empty tail, and no captions running past the final line.
-- **P9.** Cut every off-camera voice: slate countdowns ("three, two, one"), crew or director talk, and off-screen comments. Check the head and tail of every take, because a countdown's last word often sits right before the first line. (Added 2026-11-25)
-- **P10. Never clip a word's tail; let the audio run past the picture cut.** The ends of words like "much", "this" and "less" ("ch", "s", "sh", "th") are quiet in the voice range but carry plenty of high-frequency energy, so a cut set by voice level alone chops them off. Before setting an out-point, check the high band (above ~2.5 kHz) and keep going until it drops away. If the picture has to cut earlier (dead space, movement), keep the cut in the picture and let the audio run on as an L-cut, taking the extra frames from the silence before the next line. (Added 2026-12-08)
+- **P9.** Cut every off-camera voice: slate countdowns ("three, two, one"), crew or director talk, and off-screen comments. Check the head and tail of every take, because a countdown's last word often sits right before the first line.
+- **P10. Never clip a word's tail; let the audio run past the picture cut.** The ends of words like "much", "this" and "less" ("ch", "s", "sh", "th") are quiet in the voice range but carry plenty of high-frequency energy, so a cut set by voice level alone chops them off. Before setting an out-point, check the high band (above ~2.5 kHz) and keep going until it drops away. If the picture has to cut earlier (dead space, movement), keep the cut in the picture and let the audio run on as an L-cut, taking the extra frames from the silence before the next line.
 
 ## 4. Hooks
 
@@ -113,7 +113,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 - **A5.** AI VO matches the client's locale: a UK accent for UK brands, UK pronunciation (vitamin, oestrogen), and brand names said the client's way.
 - **A6.** Only use SFX on purpose: to land a beat (stamp, ding, whoosh, money, typing). Remove random SFX, and follow brand rules (some brands want none).
 - **A7.** Foley must sync with the picture, e.g. pen-on-paper sound matches the pen.
-- **A8. Handling noise in pauses.** Desk taps, knocks, marker clicks and prop bumps that fall in a pause between lines get cut out, with the cut made seamless from one line into the next (e.g. "This…" straight into "…makes life easier"). Noise that happens while someone is talking stays, unless a denoise (Adobe Podcast, iZotope, Auphonic) removes it cleanly without hurting the voice. (Added 2026-12-08)
+- **A8. Handling noise in pauses.** Desk taps, knocks, marker clicks and prop bumps that fall in a pause between lines get cut out, with the cut made seamless from one line into the next (e.g. "This…" straight into "…makes life easier"). Noise that happens while someone is talking stays, unless a denoise (Adobe Podcast, iZotope, Auphonic) removes it cleanly without hurting the voice.
 
 ## 7. CTA, offer and end card
 
@@ -149,32 +149,9 @@ Run this before every export. Any skill producing an edit must report pass or fa
 
 ---
 
-## Feedback loop (how this file grows)
-
-- When review feedback applies across clients (e.g. "don't cut mid-sentence"), add it here as a new numbered rule in the right section, with the date.
-- When feedback applies only to one client (fonts, colours, offers, pronunciation, banned visuals), it goes in that client's Brand Hub and the Client overrides below. Don't add it to sections 1–8.
-- When feedback applies only to that one ad (swap this clip, change this word), log it on the ticket. It never goes here.
-- When unsure whether a rule is general, propose it to Tim for approval before adding it.
-
-### Changelog
-
-- 2026-11-07: v1.0 created from Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026.
-- 2026-11-17: v1.1 added C8 (sentence grammar in captions: script punctuation for verbatim lines, standard grammar for lines changed on the shoot). Source: Tim's v1 notes on PF_HM_CM3_HP_C4.
-- 2026-11-20: Added Prep Kitchen to Client overrides. Source: CM1–CM4 EXT client feedback plus the Notion Brand Hub; full guide in prep-kitchen.md.
-- 2026-11-25: v1.2 added P9 (cut off-camera voices and slate countdowns) and B12 (B-cam for single-person shots, A-cam full frame for split screens). Source: Tim's v1 notes on Rheal_HM_CM8_HP_C7.
-- 2026-11-25: v1.3 added B13 (check selfie/front-camera footage for mirrored packaging and flip it). Source: Tim's v1 notes on RC_HM_CM2_IT_C1.
-- 2026-12-08: v1.4 added P10 (never clip word tails; let the audio run past the picture cut) and A8 (cut handling noise in pauses; leave it under speech unless a denoise cleans it). Moved Revive Collagen's client overrides into `brand-hubs/revive-collagen.md`. Source: Frame notes on RC_C4_TriedCollagenGotNothing v3–v4.
-- 2026-12-09: v1.5 tightened S7 to Apple emojis only on every on-screen element (no Noto, Segoe, Twemoji or font emoji; Apple PNGs on Windows), and added it to checklist item 2. Matches `ugc-standards.md` UO7. Source: AM Frame note on RC_C6_LastJanVsThisJan H2 v3.
-- 2026-12-09: v1.6 relaxed S4 (top safe zone strict; offer/CTA boxes may sit below the bottom safe-zone line), added S11 (frame-exact text changes, no blank frame between cards) and checklist item 3. Source: Tim's Frame notes on RC_C6_LastJanVsThisJan v1–v2.
-- 2026-12-10: Added fabÜ Wellness to Client overrides; full guide in `brand-hubs/fabu.md`. Source: Notion fabÜ Brand Guidelines + Brand Alignment pages, approved C9 UGCs, Tim's note on FabU_C3_NewYearVoicenote v1.
-- 2026-12-09: v1.7 added C9 (on-screen text and CTA wording exactly as the ticket, even when an approved reference ad worded it differently) and extended checklist item 10. Source: Tim's standing instruction for all edits.
-- 2026-12-11: v1.8 set A2 to the 20 dB music gap the skills and QC already use (was "−20 to −25%"). Removed the Client overrides rows for Revive Collagen, Prep Kitchen, fabÜ Wellness and NB1, which have their own files in `brand-hubs/` (NB1's remaining items moved into `nb1.md`). Source: context-bloat audit.
-
----
-
 ## Appendix: Client overrides (move into each Brand Hub)
 
-Clients with a file in `brand-hubs/` (Revive Collagen, Prep Kitchen, fabÜ Wellness, NB1) aren't listed here: use their file.
+Clients with a file in `brand-hubs/` aren't listed here: use their file.
 
 | Client | Rules |
 |---|---|
@@ -187,4 +164,3 @@ Clients with a file in `brand-hubs/` (Revive Collagen, Prep Kitchen, fabÜ Welln
 | Smol | New product render. SLS in caps. Lift saturation only where specified. Smol end card with a whoosh. |
 | Omni | Apple-style emojis in overlays. Stock or real B-roll outside the AI sections. Latest Dental Stick CTA from the Brand Hub. |
 | Pure Pet Food | Follow script punctuation exactly. Equalise interview levels. Logo angle matches the bag. 30% off badge on the end card. |
-

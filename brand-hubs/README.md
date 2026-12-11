@@ -14,3 +14,5 @@ Each Brand Hub covers:
 - Links to the client's Frame.io library and key files
 
 The client overrides at the bottom of `standards/editing-standards.md` are the starting point for each file. When a client's Brand Hub is created, move that client's row across.
+
+Log every change to a client file as a dated line in `CHANGELOG.md` (the editing skills don't read it), and bump `version` and `updated` in the file's header. Don't put dates or "(Added …)" notes in the rules themselves.

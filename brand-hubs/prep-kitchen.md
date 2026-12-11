@@ -111,8 +111,3 @@ This file covers only what is specific to Prep Kitchen. Anything not covered her
 3. [ ] Current packaging and box only, with no AI label glitches (PK-P1).
 4. [ ] Headlines are legible, with no yellow-on-white (PK-T1).
 5. [ ] Wording is "macro balanced portions" and "READY IN 3 MINS" (PK-C2, C3).
-
-## Changelog
-
-- 2026-11-20: v1.0 approved by Tim. PK-T1 changed so black headlines are used only when the client or ticket asks for them.
-- 2026-11-19: v0.1 draft from the Notion Brand Hub plus CM1–CM4 EXT feedback.
