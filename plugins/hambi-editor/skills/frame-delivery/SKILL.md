@@ -1,15 +1,17 @@
 ---
 name: frame-delivery
-description: "The hambi-editor plugin's shared Frame.io upload step. Uploads each rendered edit round (MP4s only) to the right Frame.io folder for the job type and stacks it on the previous version: UGC from scratch → Edit folder next to the raws; UGC revision → stacked on the commented video; HP → CM# › INT › HP › C#; AI production → generated clips to CM# › INT › AI › C# › Generated (one stack per shot) and AI rough-cut rounds to CM# › INT › AI › C#; iterations → editor uploads v1, later rounds stacked on it. Also holds the sign-off words (Render vN, Approved vN). Runs after every Render vN round from ugc-edit, ugc-revision, hp-editor-agent or iteration-editor, after every clip review round from ai-production, and on its own when Tim or an editor says 'upload v3 to Frame', 'stack this on v2', 'push this round to Frame' or 'frame-delivery'."
+description: "The hambi-editor plugin's shared Frame.io upload step. Uploads each rendered edit round (MP4s only) to the right Frame.io folder for the job type and stacks it on the previous version: UGC from scratch → Edit folder next to the raws; UGC revision → stacked on the commented video; HP → CM# › INT › HP › C#; AI production → generated clips to CM# › INT › AI › C# › Generated (one stack per shot) and AI rough-cut rounds to CM# › INT › AI › C#; iterations → Claude asks for the Frame folder link and uploads v1 there, later rounds stacked on it; any job whose folder can't be worked out → ask for a Frame folder link. Also holds the sign-off words (Render vN, Approved vN). Runs after every Render vN round from ugc-edit, ugc-revision, hp-editor-agent or iteration-editor, after every clip review round from ai-production, and on its own when Tim or an editor says 'upload v3 to Frame', 'stack this on v2', 'push this round to Frame' or 'frame-delivery'."
 ---
 
 # Frame.io delivery
 
-Every rendered round goes to Frame.io, stacked on the version before it, so reviewers can compare v<N> against the comments left on v<N-1>. This is the only place in the hambi-editor plugin that writes to Frame. The sub-skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`, `ai-production`) render or generate, check and deliver locally, then hand the round here.
+Every rendered round goes to Frame.io, stacked on the version before it, so reviewers can compare v<N> against the comments left on v<N-1>. This is the only place in the hambi-editor plugin that writes to Frame. The sub-skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`, `ai-production`) render or generate, check and deliver in chat, then hand the round here.
+
+**Helper agent.** Steps 1–3 are mechanical, so when the Agent tool is available, run them in a helper agent on `haiku` with a self-contained brief (see `../hambi-editor/references/job-files.md` §6): the round handoff below, the recorded `frame` block and this file's rules. Ask it to return one line per file and the `{v, file_id, stack_id}` records, then write those into `spec.json` yourself. If the Agent tool isn't available, run the steps inline.
 
 ## 0. The round handoff
 
-A sub-skill hands over a round after `Render vN`, once QC has passed and the files are delivered locally. `ai-production` hands over each batch of generated clips once they're downloaded, checked and committed to the computer, before asking for clip approval, so the review can happen on Frame too. Collect these from it (most are already in `spec.json`):
+A sub-skill hands over a round after `Render vN`, once QC has passed and the files are delivered in chat. `ai-production` hands over each batch of generated clips once they're downloaded and checked, before asking for clip approval, so the review can happen on Frame too. Collect these from it (most are already in `spec.json`):
 
 | Field | What it is |
 |---|---|
@@ -17,8 +19,8 @@ A sub-skill hands over a round after `Render vN`, once QC has passed and the fil
 | `client` | Client name, as on the ticket |
 | `version` | `N` for this round. For `ai-clips`, each file's own version (`_v###` in its name) |
 | `files` | One entry per hook or variation: `{key: "H1" / "V1" / "Body", export_name, local_path}`. For `ai-clips`, one entry per shot: `{key: "<shot ID>", export_name, local_path}`. `local_path` is the workspace render (e.g. `out/<name>.mp4`), never the copy in `/mnt/user-data/outputs/` |
-| `spec_path` | Path to `spec.json`, and the device folder it's committed to (`work\`). For `ai-clips`: the project's `Agent/approvals.json`, which holds the `frame` record instead |
-| `destination hints` | `ugc-edit`: the Frame link to the raws folder. `ugc-revision`: the Frame link of the commented video per hook. `hp`: the ticket's Campaign (CM#) and Concept # (C#). `iteration`: the editor's Frame link per variation, if already given. `ai-clips` and `ai`: the ticket's Campaign (CM#) and Concept # (C#) |
+| `spec_path` | Path to the workspace `spec.json` (saved to the job's Drive `work/` folder with the round's handoff). For `ai-clips`: the project's `Agent/approvals.json`, which holds the `frame` record instead |
+| `destination hints` | `ugc-edit`: the Frame link to the raws folder. `ugc-revision`: the Frame link of the commented video per hook. `hp`: the ticket's Campaign (CM#) and Concept # (C#). `iteration`: the Frame folder link the editor gives for v1, or the recorded files from v2 on. `ai-clips` and `ai`: the ticket's Campaign (CM#) and Concept # (C#) |
 
 Only files that changed this round are listed. If a field is missing and isn't in `spec.json`, ask for it in one line; don't guess a folder.
 
@@ -38,7 +40,6 @@ The same two words in every editing skill:
 - Plain "approved" or "render" with no version: ask which version. Never guess.
 - Notes or tweaks in place of either word: revise the sheet (or the edit) and ask again.
 - `Approved vN` never re-uploads. The version on Frame is already the approved one.
-- Edit Review buttons that copy `APPROVED <CODE> v<N>` count as `Approved vN`.
 
 ## 1. Where the files land
 
@@ -51,15 +52,17 @@ Pick the destination by job type. Record it in `spec.json` `frame` on the first 
 | **HP** (`hp-editor-agent`) | The client's project: `CM#` › `INT` › `HP` › `C#`. Create any folder in that path that doesn't exist yet. |
 | **AI generated clips** (`ai-production`, `ai-clips`) | `CM#` › `INT` › `AI` › `C#` › `Generated`. One stack per shot ID: a regenerated shot (`_v002`) stacks on its earlier take. Create any missing folder. |
 | **AI rough cut** (`hp-editor-agent` on an AI job, `ai`) | `CM#` › `INT` › `AI` › `C#`, next to `Generated`, stacked per hook like HP. |
-| **Iteration** (`iteration-editor`) | **v1 is uploaded by the editor, by hand**, because iterations live in a different folder that varies. Claude delivers v1 locally and asks for the Frame link of each uploaded variation. From v2 on, Claude stacks each round on the file at that link. |
+| **Iteration** (`iteration-editor`) | Iterations live in a folder that varies, so once v1 passes the lock check, **Claude asks for the Frame folder link** and uploads v1 there. From v2 on, Claude stacks each round on its v1 file. |
 
 How to resolve each one:
 
 - **UGC from scratch:** take the raws folder from the job (the Frame link given for the raws), `get_folder` it, and use its `parent_id`. List that parent's child folders; use an existing `Edit` folder or create one with `change_structure` `create_folder`.
 - **UGC revision:** the commented video comes from the Frame link on the ticket or in the prompt (`/view/<file_id>`, or the Frame Link property). `get_file` it. If it's already in a version stack (`parent_id` is a stack), stack onto that stack; otherwise create a stack with it (step 3). If the hooks are separate files, match each hook to its own file by the hook designation in the name.
-- **Iteration:** v1 isn't uploaded by Claude. After delivering v1, ask the editor to upload the MP4s to the iteration folder and paste the Frame link for each variation (`/view/<file_id>`). `get_file` each link, match it to its variation by name, and record `file_id` (and `stack_id` if it's already in a stack) in `spec.json` `frame.uploaded`. From v2 on, stack onto it like any other round. If a round is ready and no link was given yet, ask for it in the round's chat line and don't upload anywhere else.
+- **Iteration:** after v1 is delivered in chat, ask in one line: "Paste the Frame folder link for these variations and I'll upload them." `get_folder` the link (a `/view/<file_id>` link to a file in the folder works too: use its `parent_id`), record it as the destination in `spec.json` `frame`, and upload v1 there as new files (step 3). From v2 on, stack onto each variation's file like any other round. Until the link arrives, upload nothing anywhere.
 - **AI clips and AI rough cut:** same walk as HP below, with `AI` in place of `HP`; for clips, go one level further into `Generated`. Record the destination in `approvals.json` `frame` (clips) or `spec.json` `frame` (rough cut).
 - **HP:** find the client's Frame project (`read_context` `include=["projects"]`, match the client name; ask if more than one fits). Walk the root folder by name: `CM<n>` (from the ticket's Campaign), then `INT`, then `HP`, then `C<n>` (Concept #). Create each missing folder in turn. Never rename or move an existing folder that is close but not exact (e.g. `CM 10`); ask instead.
+
+- **Fallback for every job type:** if the destination can't be worked out (no Campaign or Concept # on the ticket, no Frame project for the client, a raws link that isn't on Frame, a near-miss folder name), don't guess and don't create a folder: ask "Paste the Frame folder link for this round and I'll upload there", then record it in `spec.json` `frame` so later rounds stack in the same place.
 
 Call `mandatory_init` once per conversation (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`). Show the folder path in the chat line for the round.
 
@@ -82,13 +85,13 @@ For each MP4:
 4. Stack:
    - **Existing stack:** `manage_assets` `move_file` with `parent_id` = the stack id. The new file becomes the current version.
    - **Single earlier file:** `manage_versions` `create_version_stack` with `[old_file_id, new_file_id]`, oldest first. The earlier file has to be in the same folder as the stack; for UGC revision, upload into the commented video's folder for this reason.
-5. Record `{"v": N, "file_id": "…", "stack_id": "…"}` in `spec.json` `frame.uploaded.<H>` and commit `spec.json` to the job's `work\` folder. For AI clips, record it with `python3 ../ai-production/scripts/approvals.py frameio --shot <ID> --v <N> --file-id … [--stack-id …] [--folder-id …]` and commit `approvals.json` to the project's `Agent\` folder.
+5. Record `{"v": N, "file_id": "…", "stack_id": "…"}` in `spec.json` `frame.uploaded.<H>`. The sub-skill saves it to Drive with the round's handoff (`../hambi-editor/references/job-files.md` §3). For AI clips, record it with `python3 ../ai-production/scripts/approvals.py frameio --shot <ID> --v <N> --file-id … [--stack-id …] [--folder-id …]`; `ai-production` saves `approvals.json` with its checkpoint.
 
-If the PUTs are refused (proxy 403, connection reset), don't loop: confirm the exports are committed locally and tell the user which files go into which folder by hand.
+If the PUTs are refused (proxy 403, connection reset), don't loop: the round is already in chat, so tell the user which files go into which folder by hand.
 
 ## 4. Rules
 
-- Only MP4s go to Frame. XML, SRTs, cards, music, fonts and READMEs stay local. For AI jobs, stills, review reels and the shot map also stay local; only the generated clips go up.
+- Only MP4s go to Frame. XML, SRTs, cards, music, fonts and READMEs go to the job's Drive `Premiere/` folder on approval (`../hambi-editor/references/job-files.md` §7). For AI jobs, stills, review reels and the shot map stay out of Frame too; only the generated clips go up.
 - Never delete, rename, move, comment on, resolve or share anything already in Frame. The only writes are: creating the destination folders above, uploading the round's MP4s, and stacking them.
 - Never overwrite a version on Frame. A re-render of the same round is uploaded as the next `vN`.
 - In chat, one line per hook: name, version, Frame link, and "stacked on v<N-1>" when it was.

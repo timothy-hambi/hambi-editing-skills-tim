@@ -11,7 +11,7 @@ Edits a UGC (creator) ad from scratch to `standards/ugc-standards.md`, without P
 5. **Brand Guide (optional):** asked at the start, together with a link to previously approved UGCs to match; pulled from the Brand Guide Checklist in Notion and `brand-hubs/<client>.md` when needed.
 6. **Revision:** if the job is just actioning Frame.io comments, it hands over to `ugc-revision`.
 7. **Frame.io upload:** every rendered round goes into an `Edit` folder next to the raws on Frame, stacked on the previous version so comments can be compared (done by the hambi-editor plugin's Frame step, not this skill).
-8. **Premiere handoff:** on `Approved vN`, the project files (XML with the shared body nested, SRTs, caption style file, headline PNGs, music, font and a README) are saved to the job's `Premiere\v<N>\` folder on your computer. They stay local and are never uploaded to Frame.
+8. **Premiere handoff:** on `Approved vN`, the project files (XML with the shared body nested, SRTs, caption style file, headline PNGs, music, font and a README) are saved to the job's `Premiere/` folder on the CLAUDE EDIT shared drive. They're never uploaded to Frame.
 
 Round MP4s aren't copied to your computer: each round is in chat and on Frame (stacked per hook). Only `work\spec.json` and the transcript are kept locally, so a later session can resume.
 

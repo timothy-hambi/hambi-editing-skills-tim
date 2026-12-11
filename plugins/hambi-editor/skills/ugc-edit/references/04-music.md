@@ -22,7 +22,7 @@ It measures the audio between spoken words and prints a verdict per clip plus an
 
 ## 2. The music question (one message)
 
-> The raws don't have any music. Do you want a track on this one? Send the file (or a path under D:\Hambi), or reply "no music". If you want a suggestion, I'll add an Artlist search brief to the cut sheet.
+> The raws don't have any music. Do you want a track on this one? Send the file (or its path in a connected folder), or reply "no music". If you want a suggestion, I'll add an Artlist search brief to the cut sheet.
 
 Carry on with the cut sheet while waiting; music status shows as `waiting`.
 

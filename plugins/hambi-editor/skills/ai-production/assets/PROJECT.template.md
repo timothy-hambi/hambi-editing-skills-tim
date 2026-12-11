@@ -9,7 +9,7 @@ Use the ai-production skill for all work on this project. Pre-production and gen
 - Computer folder: `{device}`
 - Checkpoint: `Agent/{client}_{concept}_Checkpoint_v###.json` (latest version wins)
 - Approvals: `Agent/approvals.json` (written only by `scripts/approvals.py`)
-- Edit Review job (once handed off): <job code from hp-editor-agent>
+- Drive job folder: CLAUDE EDIT/<CLIENT>/<CLIENT> CM<n>/<CLIENT> CM<n> AI C<n> (edit job code from hp-editor-agent once handed off)
 
 ## Format and pace
 - Format: <singing | 3d-explainer | general> (playbook in the skill's `references/playbooks/`; mixed formats: say which sections)

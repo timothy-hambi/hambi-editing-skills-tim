@@ -1,6 +1,6 @@
 ---
 name: ai-production
-description: AI ad production for Hambi in Cowork, from Notion ticket to scene plan with a recommended video model per shot, Nano Banana Pro stills for approval and Higgsfield videos (Kling 4.0 for stylised and scientific animation, Seedance 2.5 for UGC, realistic and singing shots), uploads every clip round to Frame.io (CM# › INT › AI › C# › Generated) through the plugin's frame-delivery step, then, once every clip is approved, hands the clips to hp-editor-agent for the rough cut, Edit Review and Frame rounds (CM# › INT › AI › C#). Use whenever the work involves an AI production project or Notion AI ticket, scene plans, frames, storyboards, Kling, Seedance, Higgsfield or Kie generations, model choice, singing or music-video concepts, Suno songs, lip-sync, 3D explainer or blueprint-grid concepts, start and end frames or chained transitions, even if the user only says "new AI project", "let's begin", "continue", "proceed" or "pick up where we left off" on an AI job.
+description: AI ad production for Hambi in Cowork, from Notion ticket to scene plan with a recommended video model per shot, Nano Banana Pro stills for approval and Higgsfield videos (Kling 4.0 for stylised and scientific animation, Seedance 2.5 for UGC, realistic and singing shots), uploads every clip round to Frame.io (CM# › INT › AI › C# › Generated) through the plugin's frame-delivery step, then, once every clip is approved, hands the clips to hp-editor-agent for the rough cut and Frame rounds (CM# › INT › AI › C#). Use whenever the work involves an AI production project or Notion AI ticket, scene plans, frames, storyboards, Kling, Seedance, Higgsfield or Kie generations, model choice, singing or music-video concepts, Suno songs, lip-sync, 3D explainer or blueprint-grid concepts, start and end frames or chained transitions, even if the user only says "new AI project", "let's begin", "continue", "proceed" or "pick up where we left off" on an AI job.
 ---
 
 # AI production (to hp-editor-agent)
@@ -17,11 +17,11 @@ Connected tools decide what's actually possible: report unsupported operations p
 
 **"Proceed" from the user means continue the remaining tasks or begin the task.** It doesn't skip any approval gate below.
 
-**Where things are.** This skill's folder is `${CLAUDE_SKILL_DIR}`. `scripts/<file>` means `python3 "${CLAUDE_SKILL_DIR}/scripts/<file>"`, and `references/<file>` means `${CLAUDE_SKILL_DIR}/references/<file>`. Projects live on the computer under `D:\Hambi\03. Claude\AI Production\<year>\<MM. Month>\` with a workspace copy at the same relative paths under `/home/claude/ai-jobs/`; commit rules are in `references/checkpoint.md`.
+**Where things are.** This skill's folder is `${CLAUDE_SKILL_DIR}`. `scripts/<file>` means `python3 "${CLAUDE_SKILL_DIR}/scripts/<file>"`, and `references/<file>` means `${CLAUDE_SKILL_DIR}/references/<file>`. Projects live on the computer under `<ai_production_root>\<year>\<MM. Month>\` (`ai_production_root` comes from the editor's setup file, `../hambi-editor/references/job-files.md` §8; Tim's is `D:\Hambi\03. Claude\AI Production`; pass it to `new_project.py --device-root`) with a workspace copy at the same relative paths under `/home/claude/ai-jobs/`; commit rules are in `references/checkpoint.md`. Each checkpoint is also saved to the job's folder on the **CLAUDE EDIT** shared drive, `CLIENT / CLIENT CM# / CLIENT CM# AI C# / work/`, the same folder hp-editor-agent uses for the cut.
 
 ## Start of every session
-1. **Cowork check.** `device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` must all be in the tool list. If any is missing, reply only: "This skill needs Cowork, because the project and clips are saved on your computer and hp-editor-agent cuts from there. Please open a Cowork session in the Claude desktop app with access to `D:\Hambi` and send the same message there." Start nothing else.
-2. **Environment.** Stage `D:\Hambi\03. Claude\AI Production\_environment.md`: the verified model IDs, Higgsfield tool names, reference format and costs. If it's missing, run `references/setup.md` first.
+1. **Cowork check.** `device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` must all be in the tool list. If any is missing, reply only: "This skill needs Cowork, because the project and clips are saved on your computer and hp-editor-agent cuts from there. Please open a Cowork session in the Claude desktop app with access to the AI Production folder and send the same message there." Start nothing else.
+2. **Environment.** Stage `<ai_production_root>\_environment.md`: the verified model IDs, Higgsfield tool names, reference format and costs. If it's missing, run `references/setup.md` first.
 3. **Resume or start.** If the user names an existing project or says "continue" / "pick up where we left off", follow the resume steps in `references/checkpoint.md` and carry on from the checkpoint's `next_action`. Reuse saved intake, transcripts, reference findings and plans; don't redo them.
 
 ## New project
@@ -73,7 +73,7 @@ The scene plan names the project's **Format**, from the ticket and references:
 | Video | Each shot on its approved model, from approved frames | Proceed once that shot's frame is approved |
 | Clip review | Every generated clip uploaded to Frame.io (frame-delivery, `ai-clips`) and shown in a review reel | **Show for approval** |
 | Hand-off | All clips approved → shot map → `hp-editor-agent` (`references/handoff.md`) | Proceed once `approvals.py ready` passes |
-| Edit | hp-editor-agent's own workflow: Render v1, Edit Review, Frame rounds, `Approved vN` | hp-editor-agent's gates |
+| Edit | hp-editor-agent's own workflow: Render v1, Frame rounds and comments, `Approved vN` → Premiere package on Drive | hp-editor-agent's gates |
 | Regeneration | Edit notes that need a new still or clip come back here | Normal frame and clip gates |
 
 Approval can cover a clearly named batch ("B01–B06 approved"). Approval of one test image is never approval of other scenes.
@@ -229,7 +229,7 @@ The supplied VO or song decides the timing, so read `Source Audio` before the sc
 
 ## Folders
 ```
-<Project Folder>                (computer: D:\Hambi\03. Claude\AI Production\<year>\<MM. Month>\…; workspace: same relative paths)
+<Project Folder>                (computer: <ai_production_root>\<year>\<MM. Month>\…; workspace: same relative paths)
 ├── Source Images/   Character References, Hook 1…N, Body   (stills and approved frames)
 ├── Source Assets/   Hook 1…N, Body                         (generated clips: hp-editor-agent's footage folder)
 ├── Source Audio/    supplied VO, songs, derived guides
@@ -240,7 +240,7 @@ The supplied VO or song decides the timing, so read `Source Audio` before the sc
 Preserve existing files; use shot IDs and version numbers (naming in `references/checkpoint.md`).
 
 ## Hand-off to the rough cut
-When every planned shot has an approved clip (`approvals.py ready` passes), follow `references/handoff.md`: build the AI shot map with `scripts/build_handoff.py`, commit it with the clips, save a checkpoint, then **load `hambi-editor:hp-editor-agent` with the Skill tool** (otherwise read `../hp-editor-agent/SKILL.md`) and run it with the ticket, the `Source Assets` folder as footage, the soundtrack and the shot map. From there the edit continues as normal in hp-editor-agent: subtitles, style, Render v1 into Edit Review, feedback rounds and `Approved vN` → Premiere XML. Its rounds go to Frame through frame-delivery as job type `ai`, so they land in `CM#` › `INT` › `AI` › `C#`, next to the `Generated` folder, not in the HP folder.
+When every planned shot has an approved clip (`approvals.py ready` passes), follow `references/handoff.md`: build the AI shot map with `scripts/build_handoff.py`, commit it with the clips, save a checkpoint, then **load `hambi-editor:hp-editor-agent` with the Skill tool** (otherwise read `../hp-editor-agent/SKILL.md`) and run it with the ticket, the `Source Assets` folder as footage, the soundtrack and the shot map. From there the edit continues as normal in hp-editor-agent: subtitles, style, Render v1, feedback rounds from Frame comments and `Approved vN` → Premiere package, all saved in the same Drive project folder (`… AI C#`). Its rounds go to Frame through frame-delivery as job type `ai`, so they land in `CM#` › `INT` › `AI` › `C#`, next to the `Generated` folder, not in the HP folder.
 
 Edit notes that need a new still or clip come back to this skill for those shots only (`references/handoff.md` §4), then return to hp-editor-agent's next round.
 
@@ -251,7 +251,7 @@ When switching projects: stop new submissions, record outstanding jobs, save com
 
 ## Keep session cost down
 Cost grows with turns times context size, because every turn re-reads the whole history.
-- At each stage boundary (scene plan approved, stills approved, clips approved, hand-off) save and commit a checkpoint, then tell the user: "Checkpoint saved. Starting a fresh session from it will cost much less than continuing this one." Resume with "pick up where we left off".
+- At each stage boundary (scene plan approved, stills approved, clips approved, hand-off) save and commit a checkpoint, save its Drive copy, then tell the user in the shared format (`../hambi-editor/references/job-files.md` §5) with the recommended model for the next stage: "Checkpoint saved for `<project>`. Next: `<next_action>`. Recommended: a new chat on **`<model>`, `<effort>`**: say 'pick up where we left off `<project>`'." (Scene plan: Opus, high. Stills and clip rounds: Sonnet, low to medium. Rough cut: Opus, medium.)
 - If the session gets very long, say so, save a checkpoint and suggest a new session. Do the same before the user steps away for a long wait.
 - Submit generations in batches and wait once per batch. Don't poll in tight loops, and don't update the task list every step.
 - Put repeated mechanical steps in one script instead of many single Bash calls.

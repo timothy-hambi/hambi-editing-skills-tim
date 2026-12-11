@@ -1,14 +1,15 @@
 # hambi-editor
 
-**Status:** v0.2.0, in testing
+**Status:** v0.3.0, in testing
 **Owner:** Tim Tamon (Post Production Lead, Systems)
 
 One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket and ask for the edit) and it:
 
 1. **Reads the brief and picks the sub-skill** for the job.
-2. **Runs that sub-skill** for the edit itself: sheet, `Render vN`, render, QC, local delivery, feedback rounds, `Approved vN` handoff.
+2. **Runs that sub-skill** for the edit itself: sheet, `Render vN`, render, QC, delivery in chat, feedback rounds (Frame comments or chat), `Approved vN` handoff.
    QC is one shared step (`skills/hambi-editor/references/qc-checklist.md` + `scripts/qc_check.py`) that every sub-skill runs after every render, so the bar is the same for all of them.
 3. **Uploads every rendered round to Frame.io**, stacked on the previous version, so comments can be compared. The sub-skills don't upload themselves; the plugin does it once, the same way for all of them.
+4. **Saves the job to the CLAUDE EDIT shared drive after every round**, so any chat, on any computer, can pick it up with "pick up where we left off". At natural breaks it suggests a new chat and the model to use for the next stage.
 
 ## Sub-skills
 
@@ -32,11 +33,28 @@ Shared rules for picking takes, tightening and subtitles live in `skills/hambi-e
 | HP | `CM#` › `INT` › `HP` › `C#` (missing folders created) |
 | AI generated clips | `CM#` › `INT` › `AI` › `C#` › `Generated` (one stack per shot; regenerations stack) |
 | AI rough cut | `CM#` › `INT` › `AI` › `C#` (stacked per hook) |
-| Iteration | Editor uploads v1 by hand and shares the link; v2 onwards stacked on it |
+| Iteration | Claude asks for the Frame folder link and uploads v1 there; v2 onwards stacked on it |
+| Anything it can't place | Claude asks for a Frame folder link instead of guessing |
 
-Only MP4s go to Frame. XML, SRTs, cards and music stay on your computer, and so do AI stills, review reels and shot maps.
+Only MP4s go to Frame. AI stills, review reels and shot maps stay on your computer.
 
-AI projects are saved on your computer under `D:\Hambi\03. Claude\AI Production\<year>\<MM. Month>\`. First run: say "run the ai-production setup" in Cowork (needs the Higgsfield connector).
+## Where job files land on Drive (CLAUDE EDIT shared drive)
+
+```
+CLAUDE EDIT/
+├── BIOMEL/
+│   └── BIOMEL CM5/
+│       └── BIOMEL CM5 HP C6/          (format HP, UGC or AI before the C#)
+│           ├── work/                  spec_vN.json, checkpoint_NNN.json, asr.json, sheets
+│           └── Premiere/              on Approved vN: XML, README, cards/ fonts/ music/ vo/ footage/ subtitles/
+├── ITERATIONS/
+│   └── <exact ticket title, with / \ : * ? " < > | replaced by ->/
+└── _SETUP/                            one setup file per editor (Drive for desktop path, raws folder, Style Library)
+```
+
+Full rules: `skills/hambi-editor/references/job-files.md`. Every editor needs to be a **Content manager** on CLAUDE EDIT, and should sync it with Google Drive for desktop, with the project folder set to Available offline (or Mirror mode), so the XML opens linked.
+
+AI projects are saved on your computer under the AI Production folder in your setup file (Tim's: `D:\Hambi\03. Claude\AI Production\<year>\<MM. Month>\`), with each checkpoint also saved to Drive. First run: say "run the ai-production setup" in Cowork (needs the Higgsfield connector).
 
 ## Sign-off words
 
@@ -45,4 +63,4 @@ AI projects are saved on your computer under `D:\Hambi\03. Claude\AI Production\
 
 ## Adding a sub-skill
 
-Add `skills/<name>/SKILL.md`, add a row to the routing table in `skills/hambi-editor/SKILL.md`, run the shared QC step after every render, and end the sub-skill's round with a handoff to `frame-delivery` instead of its own upload. Bump the version in `.claude-plugin/plugin.json`.
+Add `skills/<name>/SKILL.md`, add a row to the routing table in `skills/hambi-editor/SKILL.md`, run the shared QC step after every render, end the sub-skill's round with a handoff to `frame-delivery` instead of its own upload, and save and resume job files with `skills/hambi-editor/references/job-files.md`. Bump the version in `.claude-plugin/plugin.json`.

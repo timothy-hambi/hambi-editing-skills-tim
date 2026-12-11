@@ -1,25 +1,27 @@
 # Premiere handoff (final project files)
 
-Runs only when the user sends `Approved vN` (the concept is signed off). The MP4s for that version are already on Frame from its round (category 7), so nothing is uploaded here. The project files **stay local**: they're saved on the user's computer only and are never uploaded to Frame.io.
+Runs only when the user sends `Approved vN` (the concept is signed off). The MP4s for that version are already on Frame from its round (category 7), so nothing is uploaded here. The project files go to the job's `Premiere/` folder on the CLAUDE EDIT shared drive (`../../hambi-editor/references/job-files.md` §7) and are never uploaded to Frame.io.
 
 Check first that the approved version is the latest in `spec.json`. If any notes from the last round are still open, list them and ask whether to ignore them.
 
 ## 1. Handoff folder
 
-Everything goes into one folder on the user's computer:
+Everything goes into the job's `Premiere/` folder on Drive (`CLIENT / CLIENT CM# / CLIENT CM# UGC C# / Premiere/`). Create all six folders, even the ones that stay empty:
 
 ```
-<device_root>\Premiere\v<N>\
-  <CLIENT>_<CONCEPT>_ALL_HOOKS_v<N>.xml
-  <CLIENT>_<CONCEPT>_H<n>_Subtitles_v<N>.srt     (one per hook, full captions incl. removed repeats)
-  <CLIENT>_<CONCEPT>_H<n>_Captions_v<N>.ass      (one per hook, the exact burned-in captions)
-  cards\<card>.png                               (every headline PNG and build step used)
-  music\<track file>                             (only if a supplied track was used)
-  fonts\TikTokSans-600.ttf                       (or the brand font used)
-  README.txt
+Premiere/
+  <CLIENT> CM<n> UGC C<n>_v<N>.xml
+  README.md
+  subtitles/<CLIENT>_<CONCEPT>_H<n>_Subtitles_v<N>.srt   (one per hook, full captions incl. removed repeats)
+  subtitles/<CLIENT>_<CONCEPT>_H<n>_Captions_v<N>.ass    (one per hook, the exact burned-in captions)
+  cards/<card>.png                                     (every headline PNG and build step used)
+  music/<track file>                                   (only if a supplied track was used)
+  fonts/TikTokSans-600.ttf                             (or the brand font used)
+  vo/                                                  (a supplied VO, if any)
+  footage/                                             (B-roll or stock pulled into the edit, if any; never the raws)
 ```
 
-Each approved version gets its own `v<N>` folder; never overwrite an earlier handoff.
+If the concept is approved again later, the new files sit next to the old ones with their own `_v<N>`; never overwrite an earlier handoff.
 
 ## 2. The XML
 
@@ -36,14 +38,14 @@ Each sequence (hook, or nested body) is built like this:
 
 - **V1:** a clipitem per segment (`start`, `end`, `in`, `out` in frames), speed changes as a `timeremap` filter with `speed` as a percentage. `pathurl` points at the **original** raw files on the user's computer, not the proxies. Rotated or cropped sources get Basic Motion rotation, scale and position matching `spec.json`; 4K portrait sources get scale 50%.
 - **V2:** B-roll and placeholder clips, if any.
-- **V3:** headline card PNGs from `Premiere\v<N>\cards\` as `<stillframe>TRUE</stillframe>`, timed as in `spec.json`.
+- **V3:** headline card PNGs from `Premiere/cards/` as `<stillframe>TRUE</stillframe>`, timed as in `spec.json`.
 - **A1:** the creator's audio, following the V1 segments.
-- **A2:** the music file from `Premiere\v<N>\music\`, at the level in `spec.json`, if there is one.
+- **A2:** the music file from `Premiere/music/`, at the level in `spec.json`, if there is one.
 - Each file is declared in full once, then reused as `<file id="…"/>`.
-- `pathurl` format: `file://localhost/D%3a/<url-quoted path>`.
+- `pathurl` format: `file://localhost/<url-quoted path>` (Windows: `file://localhost/G%3a/…`). Raws point at the editor's local copy (`raws_root` in their setup file, or the connected folder they came from); everything in `Premiere/` points at its Drive for desktop path, `<drive_root>/CLAUDE EDIT/<project path>/Premiere/<folder>/<file>` (job-files §8).
 - **Markers at frame 0:** grade (HLG source: set SDR or apply the conversion LUT), loudness (the render was −14 LUFS; clips are at 0 dB), captions (import the SRT and style it, or use the ASS reference), cards (flattened PNGs; rebuild as Essential Graphics if the text needs editing), plus any speed or framing approximations.
 
-**Validate:** the file parses (`xml.dom.minidom`), the sequence count equals the hook count (plus one for a nested body), every nested clipitem references the body sequence id, clipitem ids are unique, each file id is defined in full only once, and every `pathurl` points at a file that exists on the user's computer (`device_list_dir`). If a raw file's local path isn't known (raws only came from Frame.io or Drive), ask where they're saved locally before writing the XML.
+**Validate:** the file parses (`xml.dom.minidom`), the sequence count equals the hook count (plus one for a nested body), every nested clipitem references the body sequence id, clipitem ids are unique, each file id is defined in full only once, and every `pathurl` points at a raw file whose local path is known or at a file in the `Premiere/` package. If a raw file's local path isn't known (raws only came from Frame.io or Drive), ask where they're saved locally before writing the XML; with no answer, point at the file name and say in the README that one relink is needed.
 
 ## 3. Captions
 
@@ -51,9 +53,9 @@ Each sequence (hook, or nested body) is built like this:
 - **ASS:** the exact styled captions that were burned into the MP4 (TikTok Sans 600, white, 4 px black stroke, 62% height, repeats of headlines removed). Premiere can't import it; it's the style reference, and it can be burned onto a re-export with FFmpeg.
 - Say in the README that the SRT includes cues hidden in the MP4 because they repeated a headline, and list their times, so the editor deletes them after import.
 
-## 4. README.txt
+## 4. README.md
 
-Plain text, short:
+Short, following job-files §7:
 
 - Ticket, approved version, date, Frame links to the uploaded MP4s.
 - How to import: File → Import the XML (one bin, one sequence per hook, plus the nested BODY sequence when the hooks share a body; edit the BODY once and every hook updates), then the SRTs.
@@ -65,8 +67,8 @@ Plain text, short:
 
 ## 5. Save it
 
-`SendUserFile` each file (`display: attach`) to get its fileUuid, then `device_commit_files` into `<device_root>\Premiere\v<N>\` (script-made files can't be committed via `stagedPath`). Copy the music and font files from the workspace the same way. Don't send the raw files again; the XML points at them where they already are.
+Upload each file to its folder with `create_file` (`disableConversionToGoogleType: true`; binaries such as PNGs, fonts and music as a `base64Content` file reference, `sha256:<hex>:<path>`). Don't upload the raw files; the XML points at them where they already are.
 
-In chat: one line saying the handoff is in `<device_root>\Premiere\v<N>\`, what's in it, and an offer to test-import it through the Premiere MCP if Premiere is open.
+In chat: the Drive link to `Premiere/`, one line per folder that has files, and an offer to test-import it through the Premiere MCP if Premiere is open. Then save the final checkpoint (`stage: "closed"`).
 
-**If the computer isn't linked:** send the files in chat as attachments and say they couldn't be saved locally.
+**If Drive isn't reachable:** send the files in chat as attachments and say they couldn't be saved to Drive.

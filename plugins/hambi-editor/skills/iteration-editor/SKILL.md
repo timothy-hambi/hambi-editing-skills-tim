@@ -1,6 +1,6 @@
 ---
 name: "iteration-editor"
-description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → Render vN → FFmpeg render with a lock check that proves nothing else moved → editor uploads v1 to Frame and shares the link; the hambi-editor plugin stacks later rounds on it → review rounds (Edit Review if installed, otherwise chat) → Approved vN → Premiere XML. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent when there is no script table and the job is a few changes to an existing edit."
+description: "Edit an iteration of an already-running ad without Premiere: Notion Iteration Ticket (Iterations table, one row per variation) → find the original → change sheet → Render vN → FFmpeg render with a lock check that proves nothing else moved → Claude asks for the Frame folder link and uploads v1 there; the hambi-editor plugin stacks later rounds on it → review rounds, each saved to the CLAUDE EDIT drive → Approved vN → Premiere package. Use whenever Tim or an editor shares a ticket named Iteration_…, a ticket with Ad Type Iterations, a 'Link to original', or asks to iterate on, tweak, re-hook, re-VO, re-caption, reorder, re-CTA or add an offer/BFCM angle to a finished or live ad, e.g. 'do this iteration', 'iteration-editor', 'make the V1 and V2 iterations', 'swap the hook on the winning ad', 'just the change sheet for this iteration'. Use this instead of hp-editor-agent when there is no script table and the job is a few changes to an existing edit."
 ---
 
 # Iteration Editor (native edit)
@@ -18,7 +18,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 ## Non-negotiables
 
 1. **Only the listed changes.** If something isn't in the row's Description, it stays. Don't tidy, re-grade, re-caption, re-level or "improve" locked sections, even where they break a house standard. Flag those in the change sheet instead and let Tim decide.
-2. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the change sheet: render, lock check, deliver, then hand the round to the plugin's Frame step (which, from v2 on, stacks it on the editor's Frame upload). `Approved vN` signs off the iteration: Premiere XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
+2. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the change sheet: render, lock check, deliver, then hand the round to the plugin's Frame step (v1 goes to the Frame folder link the editor gives; from v2 on it stacks). `Approved vN` signs off the iteration: Premiere package only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 3. **Locked sections come from the original export.** Rebuild only the section that changes. Everything else is taken straight from the original's final MP4, so it can't drift.
 4. **Lock check on every render.** Run `scripts/lock_check.py` and report the result. A failed range blocks delivery.
 5. **One source of truth.** All edit decisions live in `spec.json`. The renderer, the lock check and the XML builder all read it.
@@ -29,35 +29,19 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 
 Same set as `hp-editor-agent`. A later file overrides an earlier one, and for **new or changed elements only**:
 
-1. **House standards:** `standards/editing-standards.md` (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\editing-standards.md`), including its Client overrides appendix.
-2. **Client rules:** `brand-hubs/<client>.md` in the repo (lowercase, hyphenated; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\brand-hubs\`) if it exists, otherwise the client's Notion Brand Hub.
+1. **House standards:** `standards/editing-standards.md` (synced into the Project, or the local clone), including its Client overrides appendix.
+2. **Client rules:** `brand-hubs/<client>.md` in the repo (lowercase, hyphenated) if it exists, otherwise the client's Notion Brand Hub.
 3. **The ticket.** What the ticket says wins. Flag any conflict.
 
-Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). If `D:\Hambi\...` isn't reachable, say so in one line and carry on without the local-only folders.
+Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop).
 
 ## Workflow
 
-### Review mode (decide once, before the preflight)
+### Job folder and resume check
 
-Renders are reviewed in **Edit Review** when the user has it, and in chat when they don't. Nothing else in the workflow changes between the two.
+Every iteration's files live on the **CLAUDE EDIT** shared drive in `ITERATIONS/<ticket title, cleaned>/`, following `../hambi-editor/references/job-files.md`. The ticket title is the Iteration Ticket's page title, exactly as written, with each of `/ \ : * ? " < > |` replaced by `-` (job-files §2). That folder name is also the job's key: if it already exists, it's the same iteration.
 
-1. **Edit Review mode** needs all of these:
-   - the computer tools `device_list_dir`, `device_stage_files` and `device_commit_files`, plus `SendUserFile`;
-   - `review.html` in `D:\Hambi\03. Claude\Edit Review\`. If it isn't there, look for an `Edit Review` folder holding `review.html` in the connected folders (one `device_list_dir` per connected root, no deeper search). Use the folder you find as `<ER>` everywhere below.
-2. **Chat mode** is the default whenever any of that is missing: a regular chat, a computer that isn't linked, or someone who doesn't have the review app. Say it in one line ("Edit Review isn't set up here, so I'll post renders in chat") and carry on. Don't stop the job, and don't ask the user to install or move anything.
-
-Record the mode in the preflight table. If the computer drops mid-job, switch to chat mode for that round and say so.
-
-### Resume check (Edit Review mode only)
-
-1. Work out the job code from the message (`iteration-editor: notes done for <CODE> v<N>`, `iteration-editor: APPROVED <CODE> v<N>`) or from the ticket's naming.
-2. `device_list_dir` on `<ER>\jobs\<Seq base>\`. If it has `work\spec.json`, the job is in progress:
-   - stage `job.json`, `work\spec.json`, `work\original_map.json`, `notes.json` and `status.json`;
-   - re-download the original export from the Frame.io or Foreplay source recorded in `spec.json` (or stage `<ER>\jobs\<Seq base>\original\` if it's there);
-   - say in one line which version you're resuming from and carry on at step 8 or step 9.
-3. Otherwise it's a new job. Never overwrite a saved `spec.json` with a new v1 unless the user asks for a fresh start.
-
-In chat mode there's no resume. A new session starts from step 1, using the change sheet and `spec.json` the user still has in the chat.
+Before the preflight, run the resume check in job-files §4 with that folder. On a resumed job, also download `original_map.json` from `work/`, re-download the original export from the Frame.io or Foreplay source recorded in `spec.json` `original`, and carry on at step 8 or step 9 as `next_action` says.
 
 ### 0. Preflight
 
@@ -66,7 +50,7 @@ One short table, read-only. Any ❌ that blocks the job stops the run.
 - **Notion:** fetch the ticket and query the Iterations table.
 - **Frame.io:** `mandatory_init` (account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`).
 - **Foreplay:** `get_lenses` for the client. This only matters when Link to original is a Foreplay link; if the connector is missing, fall back to Frame.io.
-- **Review mode:** Edit Review (with the `<ER>` path) or chat, from the check above. Chat mode is never a ❌.
+- **Drive:** find the CLAUDE EDIT drive and the `ITERATIONS/<cleaned title>` path, creating nothing yet. Without the Drive connector, say the job can't be saved for a new chat and carry on (not a ❌).
 - **Cloud tools:** `ffmpeg -version`; `pip install faster-whisper --break-system-packages`.
 - **AI voice:** is a voice connector (e.g. ElevenLabs) connected? Only matters if a row changes VO.
 
@@ -263,51 +247,25 @@ One variation at a time (parallel renders run out of memory).
 
 Files go in `/mnt/user-data/outputs/<Seq base>/`: one MP4 per variation, the change sheet with the lock-check table, and SRTs only if captions were added or reworded.
 
-**Frame.io, in both modes:** once the round passes the lock check, hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (job type `iteration`). The Frame step handles both cases: on v1 it asks the editor to upload each variation by hand and paste the links, and records them; from v2 on it stacks each changed variation on its file from the link. Don't upload anything to Frame from this skill.
-
-#### Edit Review mode
-
-Don't post the MP4s in chat. `<ER>` is the Edit Review folder found in the review-mode check; its layout is in `<ER>\README.md`.
-
-1. **job.json.** On v1, write `<ER>\jobs\<Seq base>\job.json`:
-   ```json
-   {"code":"<Seq base>","title":"<Brand> · Iteration · <Concept>","client":"<Brand>","ticket":"<Notion URL>",
-    "skill":"iteration-editor","deliver":"the Premiere XML and any SRTs, VO and card files",
-    "note":"Iteration of <original name>","updated":"<ISO now>",
-    "sequences":[
-      {"id":"V1","label":"V1 · <Concept Name>","versions":[{"v":1,"file":"v1/<Seq>_v1.mp4","created":"<date>"}]},
-      {"id":"ORIGINAL","label":"Original (live ad)","versions":[{"v":1,"file":"original/<original file name>.mp4","created":"<date>"}]}
-    ]}
-   ```
-   - One sequence per variation (`V1`, `V2`…), then `ORIGINAL` last, so reviewers can flip between them. Add `"srt"` to a version only when captions were added or reworded.
-   - `skill` and `deliver` make the app's **Notes done** and **Approve** buttons copy an `iteration-editor:` message instead of the HP one. Older copies of `review.html` ignore them and copy `HP-editor-agent: …`. Treat that message the same way when the code matches an iteration job.
-   - On later versions, stage the current `job.json` first, append the new version to each variation that changed, bump `updated` and write it back. `ORIGINAL` stays at v1. Never overwrite the user's `notes.json` or `status.json`.
-2. **Upload.** `SendUserFile` each MP4 (and SRT) with `display: attach` to get fileUuids, then `device_commit_files` them into `<ER>\jobs\<Seq base>\v<N>\`. Commit the change sheet (with the lock-check table) into the same folder, and `job.json` to the job root (`stagedPath` works for files written with Write). On v1 only, also commit the original export into `<ER>\jobs\<Seq base>\original\`.
-3. **Working files.** After every version, commit into `<ER>\jobs\<Seq base>\work\`: `spec.json`, `spec_v<N>.json`, `original_map.json` and the word timings (`asr.json`). These are what the resume check reads.
-4. **Message the app.** Append to `agent.json` `messages` (`{at, version, text}`), e.g. "v1 uploaded: V1, 33.5 → 31.8 s, lock check PASS". It shows on the job's status line.
-5. **Chat.** Write 3–5 lines: "v<N> is in Edit Review", the job code, what changed per variation, old vs new duration, the lock check result, ⚠️ approximations and open questions. Ask the user to leave timestamped notes, then click **Notes done → revise** or **Approve v<N>** and paste the copied message here.
-
-#### Chat mode (default)
-
-- `SendUserFile` each MP4 with `display: render`, plus the change sheet. If a folder is connected, also commit the MP4s and change sheet into it with `device_commit_files`, beside the original if it lives there, and say where.
-- Use the same 3–5 line summary, and ask for notes as replies in chat, with a timecode and the variation (e.g. "V1 0:09.4: start the bag shot later"). `Approved v<N>` in chat signs it off (a bare "approved" gets a one-line question about the version).
+1. **Chat:** `SendUserFile` each MP4 with `display: render`, plus the change sheet (with the lock-check table).
+2. **Frame.io:** once the round passes the lock check, hand it to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff (job type `iteration`). On v1 it asks: "Paste the Frame folder link for these variations and I'll upload them," then uploads there; from v2 on it stacks each changed variation on its file. Don't upload anything to Frame from this skill.
+3. **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3) into `ITERATIONS/<cleaned title>/work/`: `spec_v<N>.json`, the change sheet, `original_map.json` and `asr.json` (v1 only), and `checkpoint_<NNN>.json` with `ticket_title` (the exact original title) and `next_action`.
+4. **Summary in chat,** 3–5 lines: the job code, what changed per variation, old vs new duration, the lock check result, one line per variation with its Frame link, ⚠️ approximations and open questions. Ask for notes as comments on Frame or replies in chat, with the variation and a timecode (e.g. "V1 0:09.4: start the bag shot later"), then a message saying the notes are in, or `Approved v<N>` (a bare "approved" gets a one-line question about the version).
+5. **New chat:** after v1, suggest one for the review rounds (job-files §5; recommended: Sonnet, low to medium).
 
 ### 8. Feedback rounds
 
-**Trigger.** In Edit Review mode, the message the app copies (`iteration-editor: notes done for <CODE> v<N>`, or the older `HP-editor-agent: …` wording for an iteration job code), or the user saying the notes are in. In chat mode, the user's notes in chat.
+**Trigger.** The user says the notes are in, pastes notes in chat, or comes back with "pick up where we left off". If `spec.json` isn't in the workspace, run the resume check first.
 
-**Edit Review mode:**
+**Read the notes.**
 
-- If `spec.json` isn't in the workspace, run the resume check first.
-- Stage `notes.json` and `status.json` fresh. Act on every note with `state` `open` on the latest version. Notes carry `seq` (`V1`, `V2`, `ORIGINAL`), `version`, `t` (seconds into that cut) and `text`.
-- If `status.json` isn't `notes_submitted` for the latest version, check before revising, because they may still be adding notes.
-- Map each `t` through that variation's `segments` to the original timecode. That tells you whether the note lands in a changed section or a locked one.
-- A note on `ORIGINAL` is context, not a change. Reply that it's on the live ad and ask whether it should apply to the variations.
-- Reply to every note in `agent.json`: `notes[<id>] = {state: "done" | "dismissed", reply: "<one line>", version: <N+1>, at: <ISO>}`. Use `dismissed` only with a reason. Commit `agent.json` together with the v<N+1> files.
+- **Frame comments:** `read_comments` fresh on each variation's latest file in `spec.json` `frame.uploaded`. Skip comments already marked complete on Frame. Each comment's timestamp is seconds or frames into that variation.
+- **Chat notes:** take the variation and timecode from the note; ask once if either is missing.
+- Map each timestamp through that variation's `segments` to the original timecode. That tells you whether the note lands in a changed section or a locked one.
 
-**Chat mode:** answer each note in a numbered list in the same reply as v<N+1>, with the same done/dismissed-with-reason rule.
+**Reply in chat** with a numbered list in the same reply as v<N+1>: one line per note, **done** with what changed, or **dismissed** with the reason. Never comment on, reply to or resolve anything on Frame.
 
-**Both modes:** each note becomes a `spec.json` change, the version goes up, and only the variations that changed are re-rendered. Run the step 6 QC again, then deliver as in step 7.
+Each note becomes a `spec.json` change, the version goes up, and only the variations that changed are re-rendered. Run the step 6 QC again, then deliver as in step 7.
 
 Two things are specific to iterations:
 
@@ -316,11 +274,11 @@ Two things are specific to iterations:
 
 After each round, sort the notes as the other skills do: all clients → offer `editing-standards.md`; this client → offer `brand-hubs/<client>.md`; this ad → stays on the ticket. Don't write any of these without an OK.
 
-### 9. Approval → Premiere XML
+### 9. Approval → Premiere package
 
-**Sign-off** is any of: the app's copied `iteration-editor: APPROVED <CODE> v<N>` (or the older `HP-editor-agent: APPROVED …` for an iteration job code); `status.json` showing `{state: "approved", version: N}`; or `Approved v<N>` in chat. In Edit Review mode, stage `status.json` first and check that the approved version is the latest. If notes are still open, list them and ask whether to ignore them.
+**Sign-off** is `Approved v<N>` in chat. Check that the approved version is the latest, and read the Frame comments on it: if notes are still open, list them and ask whether to ignore them.
 
-On sign-off, build **one** FCP7 xmeml v4 file, `<Seq base>_ALL_v<N>.xml`, with one sequence per variation, following `ugc-revision` step 8 for structure, `pathurl`s and validation.
+On sign-off, build **one** FCP7 xmeml v4 file, `<cleaned title>_v<N>.xml`, with one sequence per variation, following `ugc-revision` step 8 for structure and validation, and `../hambi-editor/references/job-files.md` §7 for the `Premiere/` folders and `pathurl`s.
 
 - **V1:** the original export for the locked ranges, and the new clips for the changed section.
 - **V2:** card and text PNGs.
@@ -331,19 +289,20 @@ Tell the user what the XML is: the locked sections are the flattened original, n
 
 Validate the XML: it parses, ids are unique, each file is defined once, and there's one sequence per variation.
 
-**The delivery set** is always:
+**The delivery set** goes into `ITERATIONS/<cleaned title>/Premiere/`, with all six folders created even if some stay empty (job-files §7):
 
-- the XML;
-- the **approved export**, one `<Seq>_v<N>.mp4` per variation. This is the exact render that passed the lock check and was approved, ready to upload or send without opening Premiere;
-- the **original export** the XML points at;
-- any SRTs, new VO files and card PNGs (in `cards\`).
+| Where | What |
+|---|---|
+| `Premiere/` root | The XML, `README.md`, and the **approved export**, one `<Seq>_v<N>.mp4` per variation: the exact render that passed the lock check, ready to upload or send without opening Premiere |
+| `footage/` | The **original export** the XML points at, and any new clips |
+| `vo/` | New VO files |
+| `cards/` | Card and text PNGs |
+| `subtitles/` | Any SRTs |
+| `music/`, `fonts/` | A new music track or fonts, if used |
 
-Don't re-encode or re-render the approved MP4 for delivery. Reuse the file (or its fileUuid) from the approved round.
+Don't re-encode or re-render the approved MP4 for delivery. Reuse the file from the approved round. Point the `pathurl`s at the files' Drive for desktop paths from the editor's setup file (job-files §8); if the path isn't known, say in the README and a frame-0 marker that the media needs one relink.
 
-**Deliver:**
-
-- **Edit Review mode:** `SendUserFile` (`attach`), then `device_commit_files` the delivery set into `<ER>\delivery\<CODE>\`. Point the `pathurl`s there. Append an `agent.json` message: "Approved v<N> delivered: XML, export MP4s and original in delivery\<CODE>".
-- **Chat mode:** `SendUserFile` (`attach`) the delivery set, with the approved MP4s first. If a folder is connected, also commit them into a `<Seq base>_delivery\` subfolder there and point the `pathurl`s at it. If nothing is connected, the `pathurl`s can't be known: say the media needs relinking on import, and add a frame-0 marker saying so.
+**Deliver:** give the Drive link to `Premiere/` in chat and save the final checkpoint (`stage: "closed"`).
 
 In the chat summary, list the approved MP4s by name and duration before the XML.
 
@@ -374,6 +333,5 @@ If the user explicitly asks for the iteration to be built inside their open Prem
 - Treating V2 as a revision of V1. They are separate ads from the same original, each built from the original, not from each other.
 - Normalising the whole render to −14 LUFS. That changes the locked audio. Match new elements to the original.
 - Fixing things nobody asked for. An iteration with an extra change is a broken test.
-- Everything in `hp-editor-agent`'s Pitfalls about Frame.io listings, `stagedPath` commits, background transcodes and reading Edit Review files fresh applies here too.
-- Stopping the job because Edit Review isn't there. Chat mode is the normal path for anyone without the review app.
-- Writing `job.json` without `"skill":"iteration-editor"`. The app then copies an `HP-editor-agent:` message, which can start the wrong skill in a fresh chat.
+- Everything in `hp-editor-agent`'s Pitfalls about Frame.io listings, background transcodes, reading Frame comments fresh and reading job files back with `download_file_content` applies here too.
+- Tidying the ticket title for the folder name. Only the nine characters in job-files §2 change; everything else stays exactly as the ticket has it.

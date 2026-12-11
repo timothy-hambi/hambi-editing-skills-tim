@@ -1,6 +1,6 @@
 # Shared QC checklist (every rendered round, every sub-skill)
 
-`ugc-edit`, `ugc-revision`, `hp-editor-agent` and `iteration-editor` all run this file after every render, before anything is delivered, uploaded to Frame or put in Edit Review. Each sub-skill then runs only its own extras (listed at the end). A round that fails any item is fixed and re-rendered; it never reaches chat, Frame or Edit Review.
+`ugc-edit`, `ugc-revision`, `hp-editor-agent` and `iteration-editor` all run this file after every render, before anything is delivered or uploaded to Frame. Each sub-skill then runs only its own extras (listed at the end). A round that fails any item is fixed and re-rendered; it never reaches chat, Frame or Edit Review.
 
 **The rule behind it:** never report a change as done without looking at it in the rendered file. Every item in the round's cut sheet or change sheet needs evidence (a frame, a close-up, a measurement). "The code was changed" is not evidence: on RC C6 v4 the renderer patch silently didn't apply, and Google emojis shipped while the sheet said Apple.
 

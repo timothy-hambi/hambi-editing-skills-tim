@@ -1,6 +1,6 @@
 # Video models: routing, prompting, singing and music videos
 
-Exact model IDs, and which models and lip-sync tools the Higgsfield connector currently offers, are in `D:\Hambi\03. Claude\AI Production\_environment.md`. Only propose models listed there. If a model below has been retired, say so in the plan and propose the closest listed alternative for approval.
+Exact model IDs, and which models and lip-sync tools the Higgsfield connector currently offers, are in `<ai_production_root>\_environment.md` (Tim's: `D:\Hambi\03. Claude\AI Production\_environment.md`). Only propose models listed there. If a model below has been retired, say so in the plan and propose the closest listed alternative for approval.
 
 ## Defaults by shot type
 

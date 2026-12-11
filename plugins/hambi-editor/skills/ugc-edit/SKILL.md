@@ -1,6 +1,6 @@
 ---
 name: ugc-edit
-description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render (the hambi-editor plugin uploads every round to Frame.io), and on final sign-off save the Premiere project files (XML, SRTs, cards, music) locally. Each part can also run on its own ('just caption this', 'add the hook titles'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
+description: "Edit a UGC (creator) ad from scratch to Hambi's UGC standards, without Premiere: stitch the creator's raw files to the script and the prompt's instructions, add TikTok-native captions (TikTok Sans, 4 px stroke) and TikTok-native headlines/hook text/titles (black TikTok Sans on a white rounded box), add music only if the raws have none and the user wants it, apply the client's Brand Guide when asked, render (the hambi-editor plugin uploads every round to Frame.io), save each round to the CLAUDE EDIT drive, and on final sign-off save the Premiere package there. Each part can also run on its own ('just caption this', 'add the hook titles'). Use whenever Tim or an editor says ugc-edit, or asks to edit, stitch, cut, caption or title a UGC / creator ad from raw files and a script. If the job is only actioning Frame.io comments on an existing UGC edit, hand over to ugc-revision."
 ---
 
 # UGC Edit (from scratch)
@@ -18,12 +18,13 @@ The skill is split into **categories**. A full edit runs them in order, but each
 | 5 | Brand Guide | `references/05-brand-guide.md` | Optional: only when the user says the brand needs it |
 | 6 | Revision from Frame comments | hands over to `ugc-revision` | Only when the job is actioning Frame comments |
 | 7 | Upload to Frame.io (MP4s only, stacked per version) | done by the plugin: `../frame-delivery/SKILL.md` | On every rendered round, after QC: hand the round over, don't upload here |
-| 8 | Premiere handoff (project files, local only) | `references/07-premiere-handoff.md` | Only on `Approved vN` (concept signed off) |
+| 8 | Premiere handoff (project files to the job's `Premiere/` folder on Drive) | `references/07-premiere-handoff.md` | Only on `Approved vN` (concept signed off) |
 
 Read only the reference files for the categories this run needs. Scripts are in `scripts/`.
 
 ## Step 0: Route the request
 
+0. **Resume check.** Run `../hambi-editor/references/job-files.md` §4 for the job's folder, `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` on the CLAUDE EDIT drive. If a saved job is found, carry on from its `next_action` instead of starting a new edit.
 1. **Revision check (category 6).** If the user wants comments on an existing UGC edit actioned ("action the Frame comments", "do the amends", "revise H2 from the client notes", a Frame link to a version with comments and no raw-footage brief), this isn't a new edit. Say in one line that you're using ugc-revision, then load it with the Skill tool (`hambi-editor:ugc-revision`; otherwise read `../ugc-revision/SKILL.md`) and follow it. Carry across anything already collected here: the Brand Guide answer, the Frame folder link and any fonts. Its rounds go to Frame through the plugin's Frame step like every other round.
 2. **Single category.** If the user asks for one part only (e.g. "just add captions to this export", "add hook titles to these three hooks"), run that category's reference on the file given and skip the rest. Still ask the Brand Guide question if text styling is involved.
 3. **Full edit.** Otherwise run the full workflow below.
@@ -33,7 +34,7 @@ Read only the reference files for the categories this run needs. Scripts are in 
 Pull what you can from the prompt and the Notion ticket first (`notion-fetch`, `include_file_urls: true`). Then ask, in **one** short message, only for the items still missing:
 
 1. **Script.** The Notion ticket, or a pasted script with the hooks and body.
-2. **Raw files.** A Frame.io folder, Google Drive folder or local folder under `D:\Hambi\`.
+2. **Raw files.** A Frame.io folder, Google Drive folder or a folder on the editor's computer (connected to this chat).
 3. **Brand Guide and approved references (category 5).** Ask both in one line: "Does this brand need its Brand Guide applied (name the brand, or say no)? And is there a folder of previously approved UGCs for this brand I should match the caption and title style to (Frame link, or say none)?" Not every brand needs a Brand Guide, so never assume either way. If the ticket links a Brand Hub, treat that as a yes. If `brand-hubs/<client>.md` already names an approved-UGC folder, use it and say so instead of asking. Approved references set the caption and title style; read them before the style frames (05-brand-guide step 2b).
 4. **Frame.io upload folder (category 7).** Rounds go into an `Edit` folder next to the raws folder on Frame (plugin Frame step), so a Frame link to the raws is enough and you don't ask. If the raws aren't on Frame at all, ask which Frame folder to use now so the upload doesn't stall.
 5. **Caption line breaks (category 2).** Offer: mark subtitle breaks with "/" in the script, or reply "default" for the house rule.
@@ -66,7 +67,7 @@ When sources conflict, follow the highest one and list the conflict under open q
 4. `standards/ugc-standards.md`.
 5. `standards/editing-standards.md`, for anything the UGC file doesn't cover.
 
-Standards live in the hambi-editing-skills-tim repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). Read `ugc-standards.md` at the start of every run, it changes often.
+Standards live in the hambi-editing-skills-tim repo (synced into the Project, or the local clone). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). Read `ugc-standards.md` at the start of every run, it changes often.
 
 ## Non-negotiables
 
@@ -75,15 +76,15 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 3. **Never invent copy.** Headline and overlay text comes from the ticket or prompt, word for word. Prices, offers and claims are never made up. Missing copy becomes a visible placeholder (`[HOOK TEXT] H2`) plus a suggestion in the cut sheet.
 4. **Version everything.** `vN` in every filename, never overwrite a delivered version. Each round's MP4s live on Frame (stacked per hook) and in chat; they are not copied to the user's computer.
 5. **Render one sequence at a time.** The workspace has 2 CPUs and 7 GB RAM; parallel renders get killed.
-6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. This skill makes no Frame writes; the plugin's Frame step creates the `Edit` folder and uploads and stacks each round (category 7). Project files (XML, SRT, cards, music) stay local.
+6. **Read-only on sources.** Never move, rename, comment on or delete anything in Frame.io or Drive. This skill makes no Frame writes; the plugin's Frame step creates the `Edit` folder and uploads and stacks each round (category 7). Project files (XML, SRT, cards, music) go to the job's `Premiere/` folder on Drive, never to Frame.
 
 ## Tools this skill needs
 
-`device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` (to read raws from `D:\Hambi`, keep `work\spec.json` for resuming, and save the Premiere handoff), plus the Notion and Frame.io connectors. If the computer isn't linked, say so in one line: raws can still come from Frame.io or Drive and every round still goes to chat and Frame; only the resume files and the final handoff can't be saved locally.
+The Notion, Frame.io and Google Drive connectors, plus `SendUserFile`. Drive holds the job files and the Premiere package (`../hambi-editor/references/job-files.md`); without it, say so in one line: every round still goes to chat and Frame, but the job can't be resumed in a new chat and the handoff is sent in chat instead. The computer tools (`device_list_dir`, `device_stage_files`) are only needed when raws are on the editor's computer.
 
 ## Full workflow
 
-1. **Preflight** (one short table, read-only): Notion ticket, Frame.io `mandatory_init` (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`), raws reachable, `df -h`, `ffmpeg -version`, `pip install faster-whisper fonttools brotli soundfile scipy --break-system-packages`, fonts via `scripts/fetch_fonts.py`. A ❌ that blocks the job stops the run.
+1. **Preflight** (one short table, read-only): Notion ticket, Frame.io `mandatory_init` (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`), the CLAUDE EDIT drive and the job's folder path (nothing created yet), raws reachable, `df -h`, `ffmpeg -version`, `pip install faster-whisper fonttools brotli soundfile scipy --break-system-packages`, fonts via `scripts/fetch_fonts.py`. A ❌ that blocks the job stops the run.
 2. **Brand Guide** (category 5, if yes): load it before planning, because it can change fonts, colours, CTA and banned shots.
 3. **Stitch plan** (category 1): footage, proxies, transcripts, take picks, structure.
 4. **Music check** (category 4): run `scripts/music_check.py` on the raws. If they have no music, ask the one music question. Don't wait for the answer to send the cut sheet.
@@ -93,8 +94,8 @@ Standards live in the hambi-editing-skills-tim repo (synced into the Project; lo
 8. **Feedback rounds** until the user sends `Approved vN`. Notes come in chat or as Frame comments on the uploaded round; each becomes a `spec.json` change in a new cut sheet (`Render vN+1`). Re-render only what changed; the new round goes to the plugin's Frame step and stacks on top of the last. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).
    - **Frame comment timecodes** are `HH:MM:SS:FF` at 30 fps (`00:00:29:06` = 29.2 s), and a comment's `duration` is in frames (a "remove" note with `duration: 20` covers a 20-frame range). Map each note onto the version it was left on, using that version's `spec_v<N>.json`, not the current one.
    - **Versioning:** a round delivered only in chat still counts as delivered, so the next round is a new `vN` even if that round never went to Frame. Gaps in the Frame stack (e.g. v1 → v3 → v4) are fine; say so in the round summary.
-9. **`Approved vN`:** build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to `<device_root>\Premiere\v<N>\` on the user's computer. The approved MP4s are already on Frame from that round; don't upload again. Project files are never uploaded to Frame.
-10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (local `usage-log.csv`, then the HP Editor Usage Log in Notion via the Notion connector, never the Notion token / `notionApi` tools), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
+9. **`Approved vN`:** build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to the job's `Premiere/` folder on Drive, with all six folders (`cards`, `fonts`, `music`, `vo`, `footage`, `subtitles`). The approved MP4s are already on Frame from that round; don't upload again. Project files are never uploaded to Frame.
+10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (`../hp-editor-agent/references/approval-and-usage.md` §2: the HP Editor Usage Log in Notion via the Notion connector, never the Notion token / `notionApi` tools), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
 
 ## spec.json
 
@@ -147,7 +148,8 @@ Run the shared QC step first: read `../hambi-editor/references/qc-checklist.md` 
 
 - Outputs in `/mnt/user-data/outputs/<CLIENT>_<CONCEPT>/`: one MP4 per hook, one SRT per hook, the cut sheet.
 - `SendUserFile` the MP4s (`display: render`) and the SRTs (`display: attach`). **Don't copy round MP4s to the user's computer:** the latest version is on Frame, stacked per hook, and in chat. (Committing ~50 MB MP4s through the bridge timed out on most rounds of RC C4.)
-- **Resume files only:** `device_commit_files` `spec.json`, a copy named `spec_v<N>.json` and `asr.json` (by fileUuid, after `SendUserFile` `display: attach`) into `<device_root>\work\`, so a later session can resume and Frame notes can be mapped onto the version they were left on. They're small; if one times out, retry it once on its own.
+- **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3) into the job's `work/` folder: `spec_v<N>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<NNN>.json` with `next_action`. A later chat resumes from these, and Frame notes are mapped onto the version they were left on.
+- **New chat:** after v1, and after every 3 rounds in the same chat, suggest one (job-files §5; recommended: Sonnet, medium for the edit, Sonnet, low to medium for revisions).
 - In chat: 3–5 lines covering runtime per hook, music status, Brand Guide on/off, ⚠️ items and open questions. One line per hook with its Frame link. Ask for timestamped notes (chat or Frame comments) or `Approved vN`.
 - **Notes on one hook that touch the shared body** go into every hook that uses that body; say so in the round summary. Hook-only notes stay on that hook, and only the hooks that changed get a new version (gaps in a stack are fine).
 
@@ -173,7 +175,7 @@ Whenever a repo file changes, give the GitHub step: the updated file ready in th
 
 ## Pitfalls
 
-- A creator's personal Drive folder lists as empty through the connector. Ask for a local download into `D:\Hambi\04. Post Production Lead\<CLIENT>_<CONCEPT>_raw` and stage it.
+- A creator's personal Drive folder lists as empty through the connector. Ask for a local download into a connected folder (e.g. `<raws_root>\<CLIENT>_<CONCEPT>_raw`, with `raws_root` from the editor's setup file) and stage it.
 - Creator "Raw" files are sometimes their finished cut with text removed. Compare durations with any Edited files and say which you used.
 - faster-whisper: load WAVs into a float32 numpy array (passing the path throws an `av` TypeError). A clip whose only text is "Thank you." is a silent-clip hallucination.
 - TikTok Sans from jsDelivr has no ★ glyph. Draw stars as polygons in Pillow.

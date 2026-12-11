@@ -1,10 +1,10 @@
 # Setup (once per person, in Cowork)
 
-Run when the user says "run the ai-production setup", or when `D:\Hambi\03. Claude\AI Production\_environment.md` is missing. Inspect before changing anything, generate nothing, and spend no credits.
+Run when the user says "run the ai-production setup", or when `<ai_production_root>\_environment.md` is missing. Inspect before changing anything, generate nothing, and spend no credits.
 
 ## 1. Cowork and the computer
 - The skill needs Cowork with the linked computer: `device_list_dir`, `device_stage_files`, `device_commit_files` and `SendUserFile` must all be in the tool list (the same check hp-editor-agent makes). Without them, stop and ask the user to open a Cowork session in the Claude desktop app with access to `D:\Hambi`.
-- Check `D:\Hambi\03. Claude\AI Production\` exists (`device_list_dir`). If it doesn't, ask the user to create it, or to name another folder; record the choice in the environment file.
+- Find `ai_production_root` in the editor's setup file (`../../hambi-editor/references/job-files.md` §8; Tim's is `D:\Hambi\03. Claude\AI Production\`) and check it exists (`device_list_dir`). If there's no setup value or the folder doesn't exist, ask the user to create it or name another folder, and save the choice to their setup file.
 
 ## 2. Connectors
 | Connector | Needed for | Check |
@@ -26,7 +26,7 @@ Each session that needs one stages it with `device_stage_files` and copies it to
 `ffmpeg -version`, `python3 -c "import PIL"`, and `pip install faster-whisper librosa --break-system-packages` (word timings for VO and songs, beat maps for songs). The workspace can reach Higgsfield's API through the connector, and `api.kie.ai` and `generativelanguage.googleapis.com` directly.
 
 ## 5. Record the environment
-From the Higgsfield read-only call, write `D:\Hambi\03. Claude\AI Production\_environment.md` (create it in the workspace, then commit it):
+From the Higgsfield read-only call, write `<ai_production_root>\_environment.md` (create it in the workspace, then commit it):
 - the exact model IDs for Kling 4.0, Seedance 2.5, Nano Banana Pro, Soul and Sync Lipsync 3, and every video and image model offered (the skill only proposes models on this list);
 - whether Nano Banana Pro takes reference images and 9:16; how many references;
 - whether Seedance 2.5 takes a last frame and audio references on Higgsfield;

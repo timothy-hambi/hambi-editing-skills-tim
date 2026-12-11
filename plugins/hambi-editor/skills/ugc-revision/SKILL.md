@@ -1,6 +1,6 @@
 ---
 name: "ugc-revision"
-description: "Action client/internal Frame.io feedback on a creator's UGC ad (all hooks) without Premiere: Notion ticket → cut sheet → Render vN → FFmpeg render → hambi-editor plugin uploads it stacked on the commented Frame video → feedback loops → Approved vN → single Premiere XML."
+description: "Action client/internal Frame.io feedback on a creator's UGC ad (all hooks) without Premiere: Notion ticket → cut sheet → Render vN → FFmpeg render → hambi-editor plugin uploads it stacked on the commented Frame video → job saved to the CLAUDE EDIT shared drive after every round → feedback loops (Frame comments or chat) → Approved vN → Premiere package with a single XML."
 ---
 
 # UGC Revision (native edit)
@@ -13,12 +13,17 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 
 1. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the cut sheet: render, QC, deliver, then hand the round to the plugin's Frame step, which stacks it on the video that carries the comments. `Approved vN` signs off the concept: final XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
 2. **One source of truth.** All edit decisions live in `spec.json`. The renderer and the XML builder both read it, so the MP4 and the XML can't drift apart.
-3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. Both live in the repo's `standards/` folder (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\standards\`). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
+3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. Both live in the repo's `standards/` folder (synced into the Project, or the local clone). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
 4. **Brand rules.** Pull fonts, colours, offer wording and banned visuals from the client's Brand Hub and the Client overrides in `editing-standards.md`. If a brand font file isn't available, ask once. If none is supplied, use the agreed stand-in and flag it.
 5. **Ticket overrides.** Ticket instructions beat client comments. For example, "ignore the hat/table comment" means you keep those.
-6. **Version every round.** Use `vN` in every filename, put each round's exports in their own `Exports vN` folder, and never overwrite a delivered version.
+6. **Version every round.** Use `vN` in every filename and never overwrite a delivered version.
+7. **Saved after every round.** The job lives on the CLAUDE EDIT shared drive in `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` (the same folder as the original `ugc-edit` job, if there was one), following `../hambi-editor/references/job-files.md`.
 
 ## Workflow
+
+### 0. Resume check
+
+Before gathering the brief, run the resume check in `../hambi-editor/references/job-files.md` §4 for the job's folder (client, Campaign and Concept # from the ticket, format `UGC`). On a resumed job, re-fetch the footage from the sources in `spec.json` and carry on at step 7 or step 8 as `next_action` says.
 
 ### 1. Gather the brief
 
@@ -32,7 +37,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
   - The ticket link is usually a **version stack**. Use `list_version_stack_versions`, then read comments on the newest version **and** the older ones.
   - List the parent folder to find the sibling hook stacks (Hook 1/2/3) and read their comments too. "Same feedback throughout" means every hook gets the same fixes.
 - **Footage.** Try the Google Drive connector first (`search_files` with `parentId = '<folder id>'`).
-  - If the folder belongs to the creator's personal account, its subfolders usually list as empty. Don't burn calls: ask the user to download the folder into a connected local folder (e.g. `D:\Hambi\04. Post Production Lead\<CLIENT>_<CONCEPT>_raw`).
+  - If the folder belongs to the creator's personal account, its subfolders usually list as empty. Don't burn calls: ask the user to download the folder into a connected local folder (e.g. `<raws_root>\<CLIENT>_<CONCEPT>_raw`, with `raws_root` from their setup file, job-files §8).
   - Then stage the files with `device_stage_files` and copy them from `/mnt/user-data/uploads/...` into a work dir.
   - Files called "Raw" from creators are often their finished cut with the text removed. That's usually the best plate to revise from. Check by comparing durations with the Edited files.
 
@@ -122,20 +127,24 @@ Run the shared QC step first: read `../hambi-editor/references/qc-checklist.md` 
 
 ### 6. Deliver each round
 
-Use `SendUserFile` with `display: render` for the MP4s, then `device_commit_files` with each **fileUuid** into `<device_root>\Exports vN\`. Committing script-made MP4s via `stagedPath` returns HTTP 400.
+Use `SendUserFile` with `display: render` for the MP4s and `display: attach` for the cut sheet.
 
 Then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for. List only the changed hooks; unchanged hooks aren't re-uploaded. Give it the commented video's Frame link for each hook. The Frame step stacks each hook on that video and records the IDs in `spec.json` `frame.uploaded`.
 
-In the chat, say in 2–3 lines what changed, give one line per hook with its Frame link ("stacked on v<N-1>"), and flag anything you'd change next. Then ask for timestamped notes (chat or Frame comments) or `Approved vN`.
+Then **save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3): `spec_v<N>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<NNN>.json` with `next_action`.
+
+In the chat, say in 2–3 lines what changed, give one line per hook with its Frame link ("stacked on v<N-1>"), and flag anything you'd change next. Then ask for notes as comments on Frame or in chat (hook and timecode), then a message saying the notes are in, or `Approved vN`. After the first round, and after every 3 rounds in the same chat, suggest a new chat (job-files §5; recommended: Sonnet, low to medium).
 
 ### 7. Feedback loops
 
 For each round:
 
-1. Map every note to a `spec.json` change.
-2. Bump `version`.
-3. Re-render only the hooks that changed (copy unchanged hooks forward under the new `vN` name).
-4. QC, deliver to `Exports vN`, and hand the changed hooks to the plugin's Frame step, which stacks them on their previous version.
+1. **Read the notes fresh:** `read_comments` on each hook's latest file in `spec.json` `frame.uploaded` (skip comments already marked complete), plus any notes pasted in chat. If `spec.json` isn't in the workspace, run the resume check (step 0) first.
+2. Map every note to a `spec.json` change.
+3. Bump `version`.
+4. Re-render only the hooks that changed (copy unchanged hooks forward under the new `vN` name).
+5. QC, then deliver as in step 6: chat, the plugin's Frame step (stacked on the previous version), and the handoff saved to Drive.
+6. **Reply in chat** with a numbered list, one line per note: **done** with what changed, or **dismissed** with the reason. Never comment on, reply to or resolve anything on Frame.
 
 After each round, sort the feedback:
 
@@ -151,7 +160,7 @@ Build **one** FCP7 xmeml v4 file: `<xmeml><project><children><bin><name>…Seque
 **Files**
 
 - Each source or card file is declared in full **once** (`<file id=…>` with `pathurl`, rate, duration and media); later uses are `<file id="…"/>`.
-- `pathurl` format: `file://localhost/D%3a/<url-quoted path>`, pointing at the user's local footage and `<device_root>\Premiere\cards\*.png`.
+- `pathurl` format: `file://localhost/<url-quoted path>` (Windows: `file://localhost/G%3a/…`), pointing at the user's local footage and at the cards' Drive for desktop path, `<drive_root>/CLAUDE EDIT/<project path>/Premiere/cards/*.png` (`../hambi-editor/references/job-files.md` §7–8).
 
 **Tracks per sequence**
 
@@ -172,7 +181,7 @@ Build **one** FCP7 xmeml v4 file: `<xmeml><project><children><bin><name>…Seque
 - clipitem ids are unique;
 - each file id is fully defined only once.
 
-Send the XML and card PNGs with `SendUserFile` (`attach`), then commit them to `<device_root>\Premiere\` (cards in `cards\`).
+Save the package to the job's `Premiere/` folder on Drive, with all six folders created even if some stay empty (job-files §7): the XML and `README.md` at the root, card PNGs in `cards/`, SRTs in `subtitles/`, and any fonts, music or VO in their folders. Give the Drive link in chat and save the final checkpoint (`stage: "closed"`).
 
 Tell the user:
 
