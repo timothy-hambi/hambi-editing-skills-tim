@@ -102,7 +102,7 @@ Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fonts
 
 **Cards** (Pillow): render each as a transparent 1080×1920 PNG.
 
-- One rounded box in the brand colour, with a soft Gaussian shadow (blur 14, alpha 90).
+- Default style is TikTok-native (`ugc-standards.md` UO1): a white rounded box with black TikTok Sans Semibold, no shadow. Use a brand box colour, font or shadow only where the Brand Hub, `brand-hubs/<client>.md` or the brand's approved UGCs set one for UGC (e.g. Revive's square mauve box).
 - Lines word-wrapped to `max_w` and centred.
 - Draw stars as polygons, because brand fonts often lack the ★ glyph.
 - Keep cards inside safe zones (top edge at y ≥ 270 px, clear of the bottom 35%) and off the product.

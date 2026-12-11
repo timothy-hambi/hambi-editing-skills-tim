@@ -1,8 +1,8 @@
 ---
 name: nb1
 description: NB1 brand guide for HP edits. Read after editing-standards.md; adds only NB1 specifics and overrides.
-version: 1.0
-updated: 2026-12-03
+version: 1.1
+updated: 2026-12-11
 sources:
   - Notion Brand Hub "NB1" (current): https://app.notion.com/p/42411884e3c981de960ac39ffbfc3d6e
   - Tim's v1–v2 notes on NB1_HM_CM4_HP_C8 (3 Dec 2026)
@@ -50,6 +50,8 @@ This file covers only what is specific to NB1. Anything not covered here follows
 - **NB1-V1.** No pharma, lab coats or cold clinical imagery, even when a script line mentions a lab. Use the app/report screen recordings (Frame.io "New Reports") or kit/product footage instead of factory or lab-coat footage.
 - **NB1-V2.** New branding only (grey dotted box, Activate/Restore protocol cards), tub with the Nourish label on.
 - **NB1-V3.** Generic, unbranded supplement stock is fine for "the other guys" beats (greyscale works).
+- **NB1-V4.** Bloating stock is non-dramatic and never AI.
+- **NB1-A1.** UK VO, £ not $, numerals in captions. (Moved from the editing-standards Client overrides, 2026-12-11.)
 
 ## 5. On-screen layout
 

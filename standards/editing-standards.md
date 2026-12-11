@@ -1,8 +1,8 @@
 ---
 name: editing-standards
-description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every editing skill (Premiere script-prompt, native/FFmpeg edit, QA) before planning, building or reviewing a cut.
-version: 1.7
-updated: 2026-12-09
+description: Hambi Media house editing standards for HP (high-production) ad edits. Read by every hambi-editor sub-skill and by QA before planning, building or reviewing a cut.
+version: 1.8
+updated: 2026-12-11
 source: Frame.io INT/HP feedback, 8 Oct – 7 Nov 2026 (814 comments, 159 HP files, 19 clients)
 owner: Tim Tamon (Post Production Lead, Systems)
 ---
@@ -107,7 +107,7 @@ The rules are ordered by how often reviewers flagged each issue. Sections 1–3 
 ## 6. Audio
 
 - **A1.** Music fits the brand and the brief's mood. Prefer tracks already used in client-approved concepts. Avoid sad, cheesy or orchestral "inspirational" tracks unless briefed.
-- **A2.** The VO always sits clearly above the music: duck music under speech, roughly −20 to −25% under VO. Even out levels across speakers and interviews.
+- **A2.** The VO always sits clearly above the music: the bed sits 20 dB under the VO (±1 dB, measured, not guessed), ducked under speech, unless the client or brief sets another gap. Even out levels across speakers and interviews.
 - **A3.** Normalise the final mix. If an export sounds quiet, lift it (target about −14 LUFS integrated for social).
 - **A4.** Clean the dialogue. Remove reverb and echo with Adobe Podcast or Auphonic, and check the hook for stray sounds.
 - **A5.** AI VO matches the client's locale: a UK accent for UK brands, UK pronunciation (vitamin, oestrogen), and brand names said the client's way.
@@ -168,17 +168,18 @@ Run this before every export. Any skill producing an edit must report pass or fa
 - 2026-12-09: v1.6 relaxed S4 (top safe zone strict; offer/CTA boxes may sit below the bottom safe-zone line), added S11 (frame-exact text changes, no blank frame between cards) and checklist item 3. Source: Tim's Frame notes on RC_C6_LastJanVsThisJan v1–v2.
 - 2026-12-10: Added fabÜ Wellness to Client overrides; full guide in `brand-hubs/fabu.md`. Source: Notion fabÜ Brand Guidelines + Brand Alignment pages, approved C9 UGCs, Tim's note on FabU_C3_NewYearVoicenote v1.
 - 2026-12-09: v1.7 added C9 (on-screen text and CTA wording exactly as the ticket, even when an approved reference ad worded it differently) and extended checklist item 10. Source: Tim's standing instruction for all edits.
+- 2026-12-11: v1.8 set A2 to the 20 dB music gap the skills and QC already use (was "−20 to −25%"). Removed the Client overrides rows for Revive Collagen, Prep Kitchen, fabÜ Wellness and NB1, which have their own files in `brand-hubs/` (NB1's remaining items moved into `nb1.md`). Source: context-bloat audit.
 
 ---
 
 ## Appendix: Client overrides (move into each Brand Hub)
 
+Clients with a file in `brand-hubs/` (Revive Collagen, Prep Kitchen, fabÜ Wellness, NB1) aren't listed here: use their file.
+
 | Client | Rules |
 |---|---|
-| Revive Collagen | Full guide: `revive-collagen.md`. "HYDROLYSED" spelling. Blur third-party tubs and bottles. Black Friday banner at the top for the full video, never over captions. Osman's BFCM end card. Use the BBC Good Food logo, not text. |
 | Hunter & Gather | Warm grade. Soft, calm music from approved concepts. No SFX or pop transitions. Scoop and whisk, never a spoon. No collagen-in-water shots. Lower third: "Amy Moring, Co-Founder". |
 | Naydaya | New packaging only. Sentence-case overlays about 20% down from the top. No zooms, clean cuts only. 15% offer stamp. Pronounced "nay-day-ah". UK VO. |
-| NB1 | Brown NB1 text boxes. Numerals in captions. UK VO. £ not $. No old branding. Non-dramatic, non-AI bloating stock. |
 | Cornish Seaweed | Subtitle style from the Brand Hub. Blonde hair for Purple Shampoo. Purple shampoo B-roll only. Realistic (not AI) before/afters. Correct CTA per product. |
 | Bella+Duke | Caption boxes #003a3a (Spirulina) with white text. YOUTH font for headers, DM Sans bold for sub-headers. Substantiation line "Source: Health+Happiness Survey 2024". Write "Bella+Duke" with no spaces. |
 | Happy Tuesdays | No alcohol or hangover references. UGC/iPhone-style stock only. Don't cover packs or creators' faces. |
@@ -186,5 +187,4 @@ Run this before every export. Any skill producing an edit must report pass or fa
 | Smol | New product render. SLS in caps. Lift saturation only where specified. Smol end card with a whoosh. |
 | Omni | Apple-style emojis in overlays. Stock or real B-roll outside the AI sections. Latest Dental Stick CTA from the Brand Hub. |
 | Pure Pet Food | Follow script punctuation exactly. Equalise interview levels. Logo angle matches the bag. 30% off badge on the end card. |
-| Prep Kitchen | Full guide: `prep-kitchen.md`. Show current best-selling meals only (never off-menu items). Protein claims read "UP TO Xg PROTEIN". Say "macro balanced portions" and "READY IN 3 MINS". Use current packaging and box only, and don't trust AI packaging. Never put yellow headlines on white backgrounds. Sofia Pro font. Founders are "Mark & Will". |
-| fabÜ Wellness | Full guide: `fabu.md`. Always "fabÜ" (lower-case f, Ü), product descriptors in caps (SHROOMS MENO & PERI), fabuwellness.com lower case. Never "hot flashes"/"hot flushes". UGC captions: TikTok Sans ASS 68 (≈50 px em), sentence case, 2 px stroke only (no shadow) at 64%. Pronounced "fab-you". UK English. |
+

@@ -47,12 +47,12 @@ Write the cues into `spec.json` (`hooks.<H>.captions`), then the SRT per hook fr
 
 ```
 python3 scripts/captions_ass.py H1.srt H1.ass --font work/fonts/TikTokSans-600.ttf \
-        --size 58 --stroke 4 --y 0.62 --hide 24.2-27.0 --headlines H1_headlines.json
+        --size 65 --stroke 4 --y 0.62 --hide 24.2-27.0 --headlines H1_headlines.json
 ```
 
 Then in the render: `...,ass=H1.ass:fontsdir=work/fonts` as the last video filter, so captions sit on top of headlines and B-roll.
 
-- `--size`: 58 px suits most UGC; go up to 64 for short, punchy cues. Keep one size per edit.
+- `--size`: 65 px is the default (UC1). Go smaller only when a single cue won't fit the 900 px safe width. Keep one size per edit.
 - The script warns about cues wider than 900 px. Don't re-break marked cues; flag them.
 - If a face or the product sits at 62% for a stretch, move captions for those cues (S5): a second ASS style or a per-cue `\pos`, noted in the cut sheet.
 

@@ -108,7 +108,7 @@ Same base format as `ugc-revision` (sources, hooks, segments with `speed` or `fi
   "frame": {"folder_id": "…", "folder_url": "…", "uploaded": {}},
   "brand": {"applied": true, "hub_url": "…", "client_guide": "brand-hubs/hunter-and-gather.md",
             "caption_font": "TikTok Sans 600", "overlay_font": "TikTok Sans 600", "notes": []},
-  "caption_style": {"font": "fonts/TikTokSans-600.ttf", "size": 58, "stroke": 4, "y": 0.62},
+  "caption_style": {"font": "fonts/TikTokSans-600.ttf", "size": 65, "stroke": 4, "y": 0.62},
   "headline_style": {"font": "fonts/TikTokSans-600.ttf", "size": 54, "y_top": 300, "mode": "lines"},
   "music": {"status": "none_needed | waiting | supplied | in_raws", "file": null, "gap_db": 20, "track_db": null},
   "hooks": {

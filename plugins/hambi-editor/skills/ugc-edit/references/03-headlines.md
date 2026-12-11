@@ -48,7 +48,7 @@ python3 scripts/headline_cards.py cards.json work/cards --font work/fonts/TikTok
 When the script or ticket gives a disclaimer or restrictions line (e.g. an end-card "Requires a free online consultation…"):
 
 - Copy it word for word, even if the grammar looks off; flag the wording under open questions instead of fixing it.
-- Same box style, at caption size: `"size": 44` in the card matches the 58 px burned-in captions. Use `"text": …, "wrap": true` so it wraps to `max_w`.
+- Same box style, at caption size: `"size": 49` in the card matches the 65 px burned-in captions. Use `"text": …, "wrap": true` so it wraps to `max_w`.
 - Place it under the captions, top around y=1340 (about 150 px under the 62% caption line), unless the user says otherwise.
 - On screen for the time the script says (e.g. the last 3 s), in every hook. Captions stay on above it.
 
