@@ -20,12 +20,14 @@ Every sub-skill follows this file for where a job's files live, how a round is s
 
 ```
 CLAUDE EDIT/
-└── <CLIENT>/                      ← client name in capitals (ticket's client field, else the client prefix in the ticket name)
+└── <CLIENT>/                      ← client name in capitals, plain A–Z/0–9 only (see below)
     └── <CLIENT> CM<n>/            ← the ticket's Campaign
         └── <CLIENT> CM<n> <FORMAT> C<n>/   ← one per concept and format
             ├── work/
             └── Premiere/          ← on Approved vN only
 ```
+
+`<CLIENT>` is the ticket's client field (else the client prefix in the ticket name) in capitals with accents removed and only letters, digits and spaces kept: fabÜ → `FABU`. Use the same spelling in the campaign and project folder names.
 
 `<FORMAT>` comes from the ticket first (Ad Type, or the format code in the ticket name), then from the routed sub-skill:
 
@@ -49,11 +51,12 @@ CLAUDE EDIT/
 
 Clean the ticket title by replacing each of `/ \ : * ? " < > |` with `-`. Change nothing else: keep case, spaces, brackets and underscores exactly as the ticket has them. Example: `ITERATION: Iteration 1_[01/11]_[PRWP]_[BFCM motion design]` → `ITERATION- Iteration 1_[01-11]_[PRWP]_[BFCM motion design]`. Record the original title in the checkpoint (`ticket_title`).
 
-**Find before create, at every level.** For each folder in the path:
+**Find before create, at every level.** Run this immediately before each create, never from a search done earlier in the chat: another chat may have made the folder in the meantime.
 
-1. `search_files` with `parentId = '<parent id>' and mimeType = 'application/vnd.google-apps.folder' and title = '<name>'`.
-2. Keep only results whose title matches exactly (same case). One match: use it. None: `create_file` with `contentMimeType: application/vnd.google-apps.folder`. More than one: use the oldest and tell the user there's a duplicate to tidy.
-3. Never rename, move or trash a folder you didn't create. A near miss (`Biomel`, `BIOMEL CM 5`) is not a match: ask before creating alongside it.
+1. List the parent's folders: `search_files` with `parentId = '<parent id>' and mimeType = 'application/vnd.google-apps.folder'` (no title clause), paging to the end.
+2. Compare names in code. Exact match (same case): use it; if several, use the oldest and tell the user there's a duplicate to tidy. No exact match: compare again with case, accents, punctuation and spaces ignored (`FABÜ` = `FABU` = `Fab U`, `BIOMEL CM 5` = `BIOMEL CM5`). A match there is a near miss: use the existing folder if it follows the naming rule above, otherwise ask before creating alongside it.
+3. Nothing matches: `create_file` with `contentMimeType: application/vnd.google-apps.folder`.
+4. Never rename, move or trash a folder you didn't create.
 
 Record the IDs in `spec.json` `drive`: `{"project": "<id>", "work": "<id>", "premiere": "<id or null>", "path": "CLAUDE EDIT/BIOMEL/BIOMEL CM5/BIOMEL CM5 HP C6"}`. Later rounds use the IDs and skip the searches.
 
