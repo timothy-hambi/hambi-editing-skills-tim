@@ -38,7 +38,7 @@ python3 scripts/headline_cards.py cards.json work/cards --font work/fonts/TikTok
 ```
 
 - Defaults: 54 px text, top edge at y=290, max width 960 px, TikTok's own text background (`"mode": "lines"`): one box per line sized to its text, lines touching, outer corners rounded, inside corners joined with a concave curve. This is the look reviewers asked for ("inside corners connected"). Use `"mode": "block"` only if the ticket or Brand Guide shows a single box.
-- Colour emoji in the copy (e.g. 👇) are drawn from Noto Color Emoji; TikTok Sans has none.
+- Emoji in the copy (e.g. 👇 ✅ ⭐) are drawn as Apple emoji PNGs (emoji-datasource-apple, fetched and cached by the script); TikTok Sans has none. If they can't be fetched the script stops rather than draw a non-Apple emoji; `--emoji-dir` takes a folder of PNGs for offline use. A `WARN: font has no glyph` line (e.g. → in TikTok Sans) means that character would show as a box: change the copy or the font.
 - `"build": true` writes `<name>_stepN.png` for line-by-line lists.
 - Per card, `"style": {"y_top": …, "size": …}` overrides placement or size.
 - A line too wide is shrunk and reported: shorten the line rather than accept tiny text.

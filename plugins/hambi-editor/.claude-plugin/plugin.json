@@ -1,6 +1,6 @@
 {
   "name": "hambi-editor",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Hambi Media's editing plugin: routes each job to the right sub-skill (AI production, UGC edit, UGC revision, iteration, HP rough cut), uploads every rendered round, and every AI clip round, to Frame.io stacked on the previous version, and saves each job to the CLAUDE EDIT shared drive so any chat can pick it up.",
   "author": {
     "name": "Tim Tamon"
