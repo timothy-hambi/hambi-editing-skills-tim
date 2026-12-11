@@ -71,7 +71,7 @@ Read `../hambi-editor/references/shared-rules.md` once per chat: sign-off words,
 
 ## Non-negotiables
 
-1. **Sign-off words** (shared-rules §1). `Render vN` signs off the cut sheet; `Approved vN` signs off the concept (Premiere handoff and usage log only).
+1. **Sign-off words** (shared-rules §1). `Render vN` signs off the cut sheet; `Approved vN` signs off the concept (Premiere handoff only).
 2. **One source of truth.** Every decision (segments, captions, headlines, music, brand settings) lives in `spec.json`. The renderer, the SRT writer, the XML builder and the plugin's Frame step read only `spec.json`.
 3. **Never invent copy.** Headline and overlay text comes from the ticket or prompt, word for word. Prices, offers and claims are never made up. Missing copy becomes a visible placeholder (`[HOOK TEXT] H2`) plus a suggestion in the cut sheet.
 4. **Version everything.** `vN` in every filename, never overwrite a delivered version. Each round's MP4s live on Frame (stacked per hook) and in chat; they are not copied to the user's computer.
@@ -92,7 +92,6 @@ The Notion, Frame.io and Google Drive connectors, plus `SendUserFile`. Drive hol
 7. **QC** (below), then **deliver** the round in chat, then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (category 7).
 8. **Feedback rounds** until the user sends `Approved vN`, as in shared-rules §4: each note becomes a `spec.json` change in a new cut sheet (`Render vN+1`), only what changed is re-rendered, and the round goes to the plugin's Frame step. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).
 9. **`Approved vN`:** build the Premiere handoff (category 8): XML, SRTs, caption ASS, headline PNGs, music, font and a README, saved to the job's `Premiere/` folder on Drive, with all six folders (`cards`, `fonts`, `music`, `vo`, `footage`, `subtitles`). The approved MP4s are already on Frame from that round; don't upload again. Project files are never uploaded to Frame.
-10. **Usage row:** log the run the same way as `hp-editor-agent` step 10 (`../hp-editor-agent/references/approval-and-usage.md` §2: the HP Editor Usage Log in Notion via the Notion connector, never the Notion token / `notionApi` tools), with Ad Type `UGC`, Category `UGC`, Mode A/B/C. Logging never blocks a delivery.
 
 ## spec.json
 

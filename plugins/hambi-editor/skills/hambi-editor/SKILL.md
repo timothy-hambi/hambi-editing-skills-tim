@@ -66,5 +66,5 @@ Plugin-level rules shared by more than one sub-skill live in this skill's `refer
 - `references/shared-rules.md`: sign-off words, house standards and finding the repo, Frame/Drive read-only rules, feedback rounds (reading notes, replying, versioning), sorting notes into the standards.
 - `references/render.md`: the FFmpeg picture, audio, loudness and encode settings, workspace limits, fonts and emojis, and what iterations do differently.
 - `references/job-files.md`: the CLAUDE EDIT Drive folder rules, the handoff saved after every round, the resume check, when to suggest a new chat and on which model, helper agents, the `Premiere/` package and the editor setup file.
-- `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Read it only when a sub-skill reaches those steps.
+- `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and pointers to `scripts/timecode.py` and `scripts/subtitles.py` (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Read it only when a sub-skill reaches those steps.
 - `references/qc-checklist.md` + `scripts/qc_check.py`: the shared QC step every sub-skill runs after every render.

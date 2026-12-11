@@ -1,6 +1,6 @@
 # hambi-editor
 
-**Status:** v0.4.2, in testing
+**Status:** v0.5.0, in testing
 **Owner:** Tim Tamon (Post Production Lead, Systems)
 
 One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket and ask for the edit) and it:
@@ -22,7 +22,7 @@ One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket
 | `hp-editor-agent` | HP rough cuts from a ticket and footage. Also the fallback when an edit doesn't match any other sub-skill |
 | `frame-delivery` | The shared Frame.io upload step (also usable on its own: "upload v3 to Frame") |
 
-Shared references live in `skills/hambi-editor/references/`: `shared-rules.md` (sign-off words, finding the standards, Frame read-only rules, feedback rounds, sorting notes into the standards), `render.md` (FFmpeg settings), `job-files.md` (Drive, handoff, resume), `qc-checklist.md` (QC after every render) and `cut-and-subtitles.md` (take picks, tightening, subtitles).
+Shared references live in `skills/hambi-editor/references/`: `shared-rules.md` (sign-off words, finding the standards, Frame read-only rules, feedback rounds, sorting notes into the standards), `render.md` (FFmpeg settings), `job-files.md` (Drive, handoff, resume), `qc-checklist.md` (QC after every render) and `cut-and-subtitles.md` (take picks, tightening, subtitles; the helper code is in `scripts/timecode.py` and `scripts/subtitles.py`).
 
 ## Where each round lands on Frame
 

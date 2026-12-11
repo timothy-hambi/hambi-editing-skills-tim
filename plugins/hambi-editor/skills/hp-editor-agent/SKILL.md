@@ -16,7 +16,6 @@ It cuts from the ticket's script table, plus the build, but it **cuts in the clo
 - **AI jobs:** when `ai-production` hands over with an AI shot map, the footage is the approved generated clips. Follow this skill as written, with the changes in `../ai-production/references/handoff.md` §3: every mapped shot is an approved pick, the soundtrack is transcribed instead of the clips, the B-roll search covers only unmapped beats, Frame rounds use job type `ai`, and notes that need a new generation go back to `ai-production`.
 - After every round it saves the job to its folder on the **CLAUDE EDIT** shared drive (`CLIENT / CLIENT CM# / CLIENT CM# HP C#`, or `… AI C#` for an AI job), following `../hambi-editor/references/job-files.md`, so any chat can pick it up.
 - When the edit is signed off with `Approved vN`, it delivers a **Premiere package** to the job's `Premiere/` folder on Drive: XML, SRTs, cards and B-roll.
-- It logs each stage's workload and usage to the HP Editor Usage Log in Notion, so the cost of a run can be measured on the Team plan (step 10).
 
 ## Reference files
 
@@ -46,7 +45,6 @@ Look at your own tool list before the preflight.
 
 Follow `../hambi-editor/references/job-files.md` §4. The job's folder is `CLIENT / CLIENT CM# / CLIENT CM# HP C#` (`… AI C#` for an AI job). On a resumed job, also:
 
-- add 1 to `sessions` in the checkpoint's `usage` block (step 10);
 - rebuild proxies only for the sources the sequences being re-rendered use, from the source links in `spec.json`. Don't transcribe again; `asr.json` has the word timings;
 - carry on at step 8 (notes) or step 9 (approval), as `next_action` says.
 
@@ -61,7 +59,6 @@ Report this as one short table. It's read-only, and any ❌ that blocks the job 
 - **Computer (optional):** `device_list_dir` on the Style Library.
 - **Disk:** `df -h` on the workspace. Note the free space; step 3b checks each download batch against it.
 - **Cloud tools:** check `ffmpeg -version`, and install faster-whisper with `pip install faster-whisper --break-system-packages`.
-- **Usage baseline:** start the stage clock and ask for the before readings, as in step 10. This doesn't go in the table and doesn't block the run.
 
 ### 1. Read the brief
 
@@ -190,7 +187,7 @@ Read `../hambi-editor/references/cut-and-subtitles.md` (the plugin's shared cut 
 - **§2:** tightening. Cut intros, fillers, stutters, and pauses over 0.3 s down to about 0.14 s, using the 10 ms dB envelope with the kept-word guard. Verify that no kept word is lost.
 - **§3:** structure. One **Body**, plus one sequence per hook that plays the hook segments followed by the Body.
 
-Copy its **Timecode helper** (§5) into the scratchpad. Use its **Subtitle helper** (§6) for word timing and SRT writing only. The cue boundaries come from the "/" markers (step 1b), and its 4/2-word chunking is used only when the user replied "default".
+Import the helpers in `../hambi-editor/scripts/` (`timecode.py`; `subtitles.py` for word timing and SRT writing only). The cue boundaries come from the "/" markers (step 1b), and its 4/2-word chunking is used only when the user replied "default".
 
 - **Mode C:** script chunks become timed cards paced to the style profile's shot length. Use counters or value stacks wherever the concept is about counting (e.g. a running "VALUE IN BOX £"). Ask before using any number the ticket leaves unconfirmed, such as gift values.
 - **B-roll and graphics, pass 1:**
@@ -264,10 +261,9 @@ Then deliver the round:
 
 1. **Chat:** `SendUserFile` each hook's MP4 (and the Body, if rendered) with `display: render`, and the cut sheet and SRTs with `display: attach`.
 2. **Frame.io:** hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (job type `hp`, or `ai` when `spec.json` has `"ai_job": true`, with each hook's MP4 and the Body if it was rendered, plus the ticket's Campaign and Concept #). It uploads to `CM#` › `INT` › `HP` › `C#` (AI jobs: `CM#` › `INT` › `AI` › `C#`) and stacks each hook on its previous version. Upload the Body too, so reviewers can comment on it directly.
-3. **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3): find or create the project folder and `work/`, then save `spec_v<N>.json`, the cut sheet, `asr.json` (v1 only, or `asr_<NNN>.json` if sources were added) and `checkpoint_<NNN>.json` with `stage: "v_delivered"`, the usage counters (step 10) and `next_action`: "Read Frame comments on v<N> and action the notes (step 8)." Proxies aren't saved; they're rebuilt from the source links in `spec.json`.
+3. **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3): find or create the project folder and `work/`, then save `spec_v<N>.json`, the cut sheet, `asr.json` (v1 only, or `asr_<NNN>.json` if sources were added) and `checkpoint_<NNN>.json` with `stage: "v_delivered"` and `next_action`: "Read Frame comments on v<N> and action the notes (step 8)." Proxies aren't saved; they're rebuilt from the source links in `spec.json`.
 4. **Summary in chat,** 3–5 lines: the job code, runtime per hook, style applied, one line per hook with its Frame link, ⚠️ items and open questions. Ask for notes as **comments on Frame** (or in chat, with the hook and a timecode), then a message saying the notes are in, or `Approved v<N>`.
-5. **Usage row:** on v1, write the `v1` usage row (step 10) and put the after-readings question in this summary.
-6. **New chat:** after v1, suggest one for the feedback rounds (`../hambi-editor/references/job-files.md` §5; recommended: Sonnet, medium).
+5. **New chat:** after v1, suggest one for the feedback rounds (`../hambi-editor/references/job-files.md` §5; recommended: Sonnet, medium).
 
 ### 8. Feedback rounds
 
@@ -281,15 +277,11 @@ Then regenerate the SRTs for any sequence whose timing or wording changed, QC, a
 
 Sort the notes into the standards as in shared-rules §5.
 
-Then write the round's usage row (step 10). Ask for the next round's before readings when the next notes arrive. After every 3 rounds in the same chat, suggest a new one (`../hambi-editor/references/job-files.md` §5).
+After every 3 rounds in the same chat, suggest a new one (`../hambi-editor/references/job-files.md` §5).
 
 ### 9. Approval → Premiere package
 
-On `Approved v<N>`, read `references/approval-and-usage.md` §1 and follow it: check for open Frame comments, then build the XML, SRTs and cards into the job's `Premiere/` folder on Drive (`cards`, `fonts`, `music`, `vo`, `footage`, `subtitles`), with paths that link on the editor's computer, and a README.
-
-### 10. Usage log
-
-At the start and end of every stage (v1, each round, approval), follow `references/approval-and-usage.md` §2: ask for the before and after usage readings, keep the counters in the checkpoint's `usage` block, and write one row per stage to the HP Editor Usage Log in Notion. **Logging never blocks, delays or replaces a delivery.**
+On `Approved v<N>`, read `references/approval.md` and follow it: check for open Frame comments, then build the XML, SRTs and cards into the job's `Premiere/` folder on Drive (`cards`, `fonts`, `music`, `vo`, `footage`, `subtitles`), with paths that link on the editor's computer, and a README.
 
 ## Pitfalls
 
@@ -301,5 +293,3 @@ At the start and end of every stage (v1, each round, approval), follow `referenc
 - Never invent prices, gift values or claims. When a ticket says "confirm on the day", ask.
 - If the creator didn't record the scripted VO, say so before building and offer text-led or a supplied VO.
 - Never re-break subtitles the user marked with "/". Flag long cues instead of changing them.
-- A Notion failure never loses a usage row: it waits in the checkpoint's `usage_pending` and step 10 syncs it next stage.
-- Never estimate or invent a usage reading. A blank reading is fine; a guessed one spoils the benchmark.
