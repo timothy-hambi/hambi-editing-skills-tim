@@ -12,7 +12,6 @@ One folder per Claude skill. Each folder contains:
 | `editor-pipeline-check/` | Live | Daily 12AM PH run, morning brief, deadline and capacity checks, Notes check |
 | `ticket-status-checker/` | Live | Checks which Client Review tickets are actually approved (read-only) |
 | `slack-checkmark-check/` | Live | Who has and hasn't ✅'d a Slack message |
-| `premiere-script-prompt/` | Retired | No longer used; its cut and subtitle rules moved into the hambi-editor plugin |
 | `frame-feedback-int/` | Live | Internal Frame.io feedback sweep into editing standards updates |
 | `frame-feedback-ext/` | Live | Client Frame.io feedback sweep into Brand Hub updates |
 | `edit-performance-tracker/` | Live | Monthly report on how HP edits perform once live |
@@ -23,4 +22,4 @@ One folder per Claude skill. Each folder contains:
 
 Update the status column when a skill moves from Planned to In progress to Live.
 
-The editing skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`) and the Frame.io upload step now live in the **hambi-editor** plugin: `plugins/hambi-editor/`. See its README.
+The editing skills (`ugc-edit`, `ugc-revision`, `iteration-editor`, `hp-editor-agent`, `ai-production`) and the Frame.io upload step now live in the **hambi-editor** plugin: `plugins/hambi-editor/`. See its README. The old `premiere-script-prompt` skill was removed in Dec 2026; its cut and subtitle rules live in the plugin.

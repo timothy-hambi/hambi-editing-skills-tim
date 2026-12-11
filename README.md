@@ -30,8 +30,8 @@ When rules conflict on an edit, follow the highest source and note the conflict 
 
 ## Where a new rule goes
 
-- **It applies to every client.** Add it to `standards/editing-standards.md` as a numbered rule and add a changelog line.
-- **It applies to one client only.** Add it to that client's file in `brand-hubs/`.
+- **It applies to every client.** Add it to `standards/editing-standards.md` (or `ugc-standards.md` for UGC only) as a numbered rule, and add a dated line to `standards/CHANGELOG.md`.
+- **It applies to one client only.** Add it to that client's file in `brand-hubs/`, and add a dated line to `brand-hubs/CHANGELOG.md`.
 - **It applies to one ad only.** Log it on the Notion ticket. It doesn't go in this repo.
 - **You're not sure.** Raise it with Tim before adding it.
 
