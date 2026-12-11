@@ -72,7 +72,7 @@ Go through every line of this round's cut sheet or change sheet (and every note 
 
 ## 6. House checklists
 
-Read the standards fresh from the repo every run (`standards/editing-standards.md`, plus `standards/ugc-standards.md` for UGC and `brand-hubs/<client>.md`), then run their pre-export checklists. Checklist items covered above don't need repeating; list only failures or N/A items.
+Run the pre-export checklists of the standards read this chat (`editing-standards.md`, plus `ugc-standards.md` for UGC and `brand-hubs/<client>.md`; shared-rules §2). Checklist items covered above don't need repeating; list only failures or N/A items.
 
 ## 7. Report
 

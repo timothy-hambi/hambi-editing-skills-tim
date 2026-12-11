@@ -1,6 +1,6 @@
 ---
 name: frame-delivery
-description: "The hambi-editor plugin's shared Frame.io upload step. Uploads each rendered edit round (MP4s only) to the right Frame.io folder for the job type and stacks it on the previous version: UGC from scratch → Edit folder next to the raws; UGC revision → stacked on the commented video; HP → CM# › INT › HP › C#; AI production → generated clips to CM# › INT › AI › C# › Generated (one stack per shot) and AI rough-cut rounds to CM# › INT › AI › C#; iterations → Claude asks for the Frame folder link and uploads v1 there, later rounds stacked on it; any job whose folder can't be worked out → ask for a Frame folder link. Also holds the sign-off words (Render vN, Approved vN). Runs after every Render vN round from ugc-edit, ugc-revision, hp-editor-agent or iteration-editor, after every clip review round from ai-production, and on its own when Tim or an editor says 'upload v3 to Frame', 'stack this on v2', 'push this round to Frame' or 'frame-delivery'."
+description: "The hambi-editor plugin's shared Frame.io upload step. Uploads each rendered edit round (MP4s only) to the right Frame.io folder for the job type and stacks it on the previous version: UGC from scratch → Edit folder next to the raws; UGC revision → stacked on the commented video; HP → CM# › INT › HP › C#; AI production → generated clips to CM# › INT › AI › C# › Generated (one stack per shot) and AI rough-cut rounds to CM# › INT › AI › C#; iterations → Claude asks for the Frame folder link and uploads v1 there, later rounds stacked on it; any job whose folder can't be worked out → ask for a Frame folder link. Runs after every Render vN round from ugc-edit, ugc-revision, hp-editor-agent or iteration-editor, after every clip review round from ai-production, and on its own when Tim or an editor says 'upload v3 to Frame', 'stack this on v2', 'push this round to Frame' or 'frame-delivery'."
 ---
 
 # Frame.io delivery
@@ -28,18 +28,7 @@ When the user asks for the upload on its own ("upload v3 to Frame", "stack this 
 
 When the step finishes, give the sub-skill back one line per file (name, version, Frame link, "stacked on v<N-1>" when it was) so it can put them in its round summary.
 
-## Sign-off words
-
-The same two words in every editing skill:
-
-| Word | When | What happens |
-|---|---|---|
-| `Render vN` | The cut sheet / change sheet is signed off | Render the round, QC, deliver, then upload to Frame and stack it (this file) |
-| `Approved vN` | The concept is signed off, no more notes | Final handoff: Premiere XML and project files, usage log, close-out. No new render and no new upload |
-
-- Plain "approved" or "render" with no version: ask which version. Never guess.
-- Notes or tweaks in place of either word: revise the sheet (or the edit) and ask again.
-- `Approved vN` never re-uploads. The version on Frame is already the approved one.
+Sign-off words (`Render vN`, `Approved vN`): `../hambi-editor/references/shared-rules.md` §1. `Approved vN` never re-uploads.
 
 ## 1. Where the files land
 
@@ -64,7 +53,7 @@ How to resolve each one:
 
 - **Fallback for every job type:** if the destination can't be worked out (no Campaign or Concept # on the ticket, no Frame project for the client, a raws link that isn't on Frame, a near-miss folder name), don't guess and don't create a folder: ask "Paste the Frame folder link for this round and I'll upload there", then record it in `spec.json` `frame` so later rounds stack in the same place.
 
-Call `mandatory_init` once per conversation (Hambi account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`). Show the folder path in the chat line for the round.
+Call `mandatory_init` once per conversation (`../hambi-editor/references/shared-rules.md` §3). Show the folder path in the chat line for the round.
 
 ## 2. Find the earlier version
 

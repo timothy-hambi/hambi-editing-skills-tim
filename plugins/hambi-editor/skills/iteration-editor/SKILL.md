@@ -18,7 +18,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 ## Non-negotiables
 
 1. **Only the listed changes.** If something isn't in the row's Description, it stays. Don't tidy, re-grade, re-caption, re-level or "improve" locked sections, even where they break a house standard. Flag those in the change sheet instead and let Tim decide.
-2. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the change sheet: render, lock check, deliver, then hand the round to the plugin's Frame step (v1 goes to the Frame folder link the editor gives; from v2 on it stacks). `Approved vN` signs off the iteration: Premiere package only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
+2. **Sign-off words** (`../hambi-editor/references/shared-rules.md` §1). `Render vN` signs off the change sheet: render, lock check, deliver, then the plugin's Frame step (v1 to the folder link the editor gives; v2 on stacks). `Approved vN`: Premiere package only.
 3. **Locked sections come from the original export.** Rebuild only the section that changes. Everything else is taken straight from the original's final MP4, so it can't drift.
 4. **Lock check on every render.** Run `scripts/lock_check.py` and report the result. A failed range blocks delivery.
 5. **One source of truth.** All edit decisions live in `spec.json`. The renderer, the lock check and the XML builder all read it.
@@ -33,7 +33,7 @@ Same set as `hp-editor-agent`. A later file overrides an earlier one, and for **
 2. **Client rules:** `brand-hubs/<client>.md` in the repo (lowercase, hyphenated) if it exists, otherwise the client's Notion Brand Hub.
 3. **The ticket.** What the ticket says wins. Flag any conflict.
 
-Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop).
+Read `../hambi-editor/references/shared-rules.md` once per chat (finding the repo, Frame read-only rules, feedback rounds).
 
 ## Workflow
 
@@ -231,9 +231,7 @@ Rules:
 
 One variation at a time (parallel renders run out of memory).
 
-- **Picture:** `R` is the original export's frame rate (`spec.json` `fps`). Make each input constant `R` **once, before** splitting it (`[i:v]fps=R,split=N`; new clips at other rates are evened out here). Per segment **`trim=start_frame=A:end_frame=B`** with `A=round(in×R)`, `B=round(out×R)`, then `setpts=PTS-STARTPTS`, then `concat`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Locked ranges cut this way stay frame-identical to the original, which is what the lock check expects. Tone-map only new HLG sources; the original export is already SDR.
-- **Audio:** build from the `audio` list with `adelay`/`amix` (`normalize=0`) or `concat`; original audio passes through at unity gain. Where audio is cut, use the same frame boundaries in seconds (`atrim=start=A/R:end=B/R`, `asetpts=PTS-STARTPTS`), not `start_sample`/`end_sample`.
-- **Encode once:** x264 `-crf 16 -preset medium`, the original's fps and size, bt709 tags, AAC 256k, `+faststart`.
+Render with `../hambi-editor/references/render.md`, including its §6 iteration differences (original's fps and size, locked audio at unity, crf 16 / AAC 256k). Locked ranges cut with frame-based trims stay frame-identical to the original, which is what the lock check expects. Build audio from the `audio` list with `adelay`/`amix` (`normalize=0`) or `concat`. Encode once.
 
 **QC each variation:**
 
@@ -257,22 +255,14 @@ Files go in `/mnt/user-data/outputs/<Seq base>/`: one MP4 per variation, the cha
 
 **Trigger.** The user says the notes are in, pastes notes in chat, or comes back with "pick up where we left off". If `spec.json` isn't in the workspace, run the resume check first.
 
-**Read the notes.**
-
-- **Frame comments:** `read_comments` fresh on each variation's latest file in `spec.json` `frame.uploaded`. Skip comments already marked complete on Frame. Each comment's timestamp is seconds or frames into that variation.
-- **Chat notes:** take the variation and timecode from the note; ask once if either is missing.
-- Map each timestamp through that variation's `segments` to the original timecode. That tells you whether the note lands in a changed section or a locked one.
-
-**Reply in chat** with a numbered list in the same reply as v<N+1>: one line per note, **done** with what changed, or **dismissed** with the reason. Never comment on, reply to or resolve anything on Frame.
-
-Each note becomes a `spec.json` change, the version goes up, and only the variations that changed are re-rendered. Run the step 6 QC again, then deliver as in step 7.
+Read the notes and reply as in `../hambi-editor/references/shared-rules.md` §4, per variation instead of per hook. Map each timestamp through that variation's `segments` to the original timecode: that tells you whether the note lands in a changed section or a locked one. Only the variations that changed are re-rendered; run the step 6 QC again, then deliver as in step 7.
 
 Two things are specific to iterations:
 
 - **A note on a locked section** asks for something the ticket didn't. Don't just do it. Reply that it's outside the iteration and ask Tim whether to widen the scope. If he says yes, add it to the change list and shrink the locked range.
 - **A note that applies to every variation** (they share a body) is applied to all of them. Say so.
 
-After each round, sort the notes as the other skills do: all clients → offer `editing-standards.md`; this client → offer `brand-hubs/<client>.md`; this ad → stays on the ticket. Don't write any of these without an OK.
+After each round, sort the notes into the standards (shared-rules §5).
 
 ### 9. Approval → Premiere package
 
@@ -333,5 +323,5 @@ If the user explicitly asks for the iteration to be built inside their open Prem
 - Treating V2 as a revision of V1. They are separate ads from the same original, each built from the original, not from each other.
 - Normalising the whole render to −14 LUFS. That changes the locked audio. Match new elements to the original.
 - Fixing things nobody asked for. An iteration with an extra change is a broken test.
-- Everything in `hp-editor-agent`'s Pitfalls about Frame.io listings, background transcodes, reading Frame comments fresh and reading job files back with `download_file_content` applies here too.
+- Read job files back with `download_file_content`, never `read_file_content` (job-files §3).
 - Tidying the ticket title for the folder name. Only the nine characters in job-files §2 change; everything else stays exactly as the ticket has it.

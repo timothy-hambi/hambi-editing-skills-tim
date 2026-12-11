@@ -31,7 +31,7 @@ Load these on every run. A later file overrides an earlier one, so a client's ru
    - **If a source is missing:** with a client guide but no Brand Hub, carry on with the guide and say so. With more than one Brand Hub, ask which to use. With neither a file nor a hub, ask.
 4. **The ticket:** what the ticket says wins. Flag any conflict with a client rule.
 
-Find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). If the computer isn't linked or the Style Library path isn't known, say so in one line and carry on without it.
+Read `../hambi-editor/references/shared-rules.md` once per chat (sign-off words, finding the repo, Frame read-only rules, feedback rounds). If the computer isn't linked or the Style Library path isn't known, say so in one line and carry on without it.
 
 ## Workflow
 
@@ -238,24 +238,11 @@ The renderer, the SRT writer and the XML builder all read only `spec.json`.
 
 Render the **Body first**, then each hook (hook segments + Body via concat).
 
-**Picture**
+Render with `../hambi-editor/references/render.md` (picture, audio, loudness, encode, one sequence at a time). HP specifics:
 
-- Output frame rate `R` is `spec.json` `fps` (30 unless the ticket says otherwise). Make each input constant `R` **once, before** splitting it: `[i:v]fps=R,split=N`. This also evens out mixed-rate sources (25, 23.976, iPhone variable frame rate).
-- Per segment: **`trim=start_frame=A:end_frame=B`** with `A=round(in×R)`, `B=round(out×R)`, then `setpts=<1/speed>*(PTS-STARTPTS)`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Join with `concat`, then add 0.2 s of `tpad`.
-- HLG footage is tone-mapped to SDR:
-  `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
-- Cards are Pillow PNGs, overlaid with `enable='between(t,a,b)'`.
-- Subtitles are **burned into the review MP4 only**, from the same cues as the SRT, so reviewers see them in place. They stay one line, styled per the client rules and the style profile. The SRT is the deliverable.
-- Use the brand font if supplied. Otherwise use DM Sans from jsDelivr `@fontsource/dm-sans` (GitHub raw is blocked) and flag it.
-
-**Audio**
-
-- **Audio trims** use the same frame boundaries in seconds: `atrim=start=A/R:end=B/R`, `asetpts=PTS-STARTPTS`, with 10 ms fades at each join. Not `start_sample`/`end_sample` (it lost 1 s of audio in testing).
-- Dialogue: `loudnorm=I=-14:TP=-1:LRA=11` then `volume=-1.5dB`.
-- Music: the bed sits 20 dB under the VO, ducked with `sidechaincompress`. Set the gain by measurement with `../ugc-edit/scripts/music_level.py` (see `../ugc-edit/references/04-music.md` §4), not by a fixed dB value.
-- Verify with `ebur128`.
-
-**Encode:** x264 crf 18, bt709 tags, AAC 192k, `+faststart`, 1080×1920. Render **one sequence at a time**, because running renders in parallel runs out of memory.
+- Subtitles are **burned into the review MP4 only**, from the same cues as the SRT, so reviewers see them in place: one line, styled per the client rules and the style profile. The SRT is the deliverable.
+- Cards: text cards, hook text and the end card as Pillow PNGs. Use the brand font if supplied; otherwise DM Sans, flagged in the cut sheet.
+- Music, when there's a track: the bed per render.md §2, at the level recorded in `spec.json`.
 
 **QC**
 
@@ -288,30 +275,11 @@ Then deliver the round:
 
 **Check the workspace first.** If `spec.json` isn't in the workspace (a new chat), run the resume check near the top before doing anything else.
 
-**Read the notes.**
+Read the notes and reply as in `../hambi-editor/references/shared-rules.md` §4 (Frame comments on the hooks and the Body, chat notes, numbered done/dismissed reply). Map each timestamp to a spec row through the sequence's segment table; a note at a time inside the Body part of a hook is a Body note.
 
-- **Frame comments:** `read_comments` on each file in `spec.json` `frame.uploaded` for the latest version (hooks and Body). Read them fresh every round; reviewers may have added more since. Each comment has a timestamp (seconds or frames into that cut) and text.
-- **Chat notes:** take the hook and timecode from the note. Ask once if either is missing.
-- Act on every comment on the latest version, plus any on an earlier version that wasn't actioned yet (list those and say so). Skip comments already marked complete on Frame.
-- Map each timestamp to a spec row through the sequence's segment table.
-- A note on a hook at a time inside the Body part is a Body note, so it applies to every hook. Say so.
+Then regenerate the SRTs for any sequence whose timing or wording changed, QC, and deliver v<N+1> as in step 7.
 
-**Reply in chat** with a numbered list, one line per note: who left it and where (hook, timecode), then **done** with what changed, or **dismissed** with the reason (e.g. it conflicts with the ticket or client rules). Never comment on, reply to or resolve anything on Frame.
-
-**Then:**
-
-- Each note becomes a `spec.json` change, and the version number goes up.
-- Re-render only the sequences that changed. A Body change means every hook changes.
-- Regenerate the SRTs for any sequence whose timing or wording changed.
-- QC, then deliver v<N+1> as in step 7.
-
-After each round, sort the notes:
-
-- **All clients:** offer to add them to `editing-standards.md`.
-- **This client only:** offer to add them to `brand-hubs/<client>.md` in the repo, creating it if needed.
-- **Tim's own style:** offer to add them to the category's `_style_profile.md`.
-
-Don't write any of these without an OK.
+Sort the notes into the standards as in shared-rules §5.
 
 Then write the round's usage row (step 10). Ask for the next round's before readings when the next notes arrive. After every 3 rounds in the same chat, suggest a new one (`../hambi-editor/references/job-files.md` §5).
 
@@ -326,11 +294,8 @@ At the start and end of every stage (v1, each round, approval), follow `referenc
 ## Pitfalls
 
 - The Frame.io audit log errors on this account; don't use it.
-- Folder listings can run past 70k characters. Let the tool save them to disk and parse with `jq`.
-- A creator's Google Drive folder lists as empty through the connector. Ask for a local download.
 - Drive downloads through the connector come back as base64 in the reply, so keep them to small files (about 20 MB). Anything bigger goes to the editor as a local download.
 - Never pass a beat off as Exact when it's only Close. A Close pick with a clear note beats a reviewer finding the gap.
-- For 4K HEVC iPhone clips, decode and transcode in the background. The cloud has 2 CPUs and 7 GB RAM.
 - Script-made files can't be committed to the computer via `stagedPath` (HTTP 400). Always use `SendUserFile` → fileUuid → `device_commit_files` (Style Library profile only).
 - Never rely on the workspace surviving between rounds. The job's `work/` folder on Drive is the saved state (step 7). Read it back with `download_file_content`, never `read_file_content`.
 - Never invent prices, gift values or claims. When a ticket says "confirm on the day", ask.
@@ -338,4 +303,3 @@ At the start and end of every stage (v1, each round, approval), follow `referenc
 - Never re-break subtitles the user marked with "/". Flag long cues instead of changing them.
 - A Notion failure never loses a usage row: it waits in the checkpoint's `usage_pending` and step 10 syncs it next stage.
 - Never estimate or invent a usage reading. A blank reading is fine; a guessed one spoils the benchmark.
-- Frame can't wake this chat. Always read the comments fresh at the start of each round; never trust an earlier read, because reviewers may have added notes since.

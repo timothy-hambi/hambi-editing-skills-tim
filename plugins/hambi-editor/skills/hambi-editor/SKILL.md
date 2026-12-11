@@ -51,34 +51,20 @@ When the sub-skill has rendered a round on `Render vN`, passed QC and delivered 
 - If the upload fails (proxy refuses the PUTs, connection reset), don't loop. The round is still delivered in chat; say which files go into which Frame folder by hand and carry on.
 - After the Frame step, the sub-skill saves the round's handoff to Drive (`references/job-files.md` §3) and checks whether to suggest a new chat (§5).
 
-## 4. Sign-off words
+## 4. Sign-off words and shared rules
 
-The same everywhere in the plugin (details in `frame-delivery`):
-
-- `Render vN`: the sheet is signed off. Render, QC, deliver, upload.
-- `Approved vN`: the concept is signed off. Final handoff, no new render, no upload.
-- A bare "approved" or "render" with no version: ask which version.
+`Render vN` renders a round; `Approved vN` triggers the final handoff only. These, the house standards and how to find them, Frame read-only rules, feedback rounds and sorting notes into the standards are in `references/shared-rules.md`. Every sub-skill reads it once per chat.
 
 ## 5. Resuming a job
 
 If the user comes back with "pick up where we left off", notes, `Render vN` or `Approved vN` and the workspace has no `spec.json`, route the same way as section 1 (the ticket, the job code or the checkpoint's `skill` tells you the sub-skill), then run the resume check in `references/job-files.md` §4. It finds the job's folder on the CLAUDE EDIT drive, loads the newest checkpoint and spec, and carries on from `next_action`. The Frame destination and earlier file/stack IDs are in `spec.json` `frame`, so later rounds stack onto the same place.
 
-## Shared sources
-
-All sub-skills read the house rules from the `hambi-editing-skills-tim` repo (synced into the Project; local clone `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\`): `standards/editing-standards.md`, `standards/ugc-standards.md` (UGC only) and `brand-hubs/<client>.md`. Order of authority: ticket → client rules → house standards.
-
-**Finding the repo (every run, every sub-skill).** The plugin works in any chat, inside or outside the Project, so find the repo in this order and use the first that works. Say in one line which copy you used.
-
-1. **The Project copy:** if this chat is in a Project with the repo synced, read the files with the Projects tool (`project_read`).
-2. **The local clone:** if the chat is linked to the editor's computer and they have a clone (Tim's: `D:\Hambi\03. Claude\hambi-editing-skills-tim\hambi-editing-skills-tim\`), read it. It may hold changes not yet pushed, so it beats GitHub when both are reachable outside the Project.
-3. **GitHub (public):** otherwise, clone the latest copy into the workspace: `git clone --depth 1 https://github.com/timothy-hambi/hambi-editing-skills-tim hambi-repo`, then read `hambi-repo/standards/` and `hambi-repo/brand-hubs/`. If the clone fails, fetch the raw files with WebFetch from `https://raw.githubusercontent.com/timothy-hambi/hambi-editing-skills-tim/main/<path>`.
-4. **None reachable:** stop and say so. Never plan, render or QC an edit without the house standards.
-
-The Style Library is local only, at the path in the editor's setup file (`references/job-files.md` §8): without the linked computer or the path, say so in one line and carry on without it. Standards changes are still written to the local clone (or offered as a GitHub step), never only to a workspace copy, which is thrown away.
+## Shared references
 
 Plugin-level rules shared by more than one sub-skill live in this skill's `references/`:
 
-- `references/job-files.md`: the CLAUDE EDIT Drive folder rules, the handoff saved after every round, the resume check, when to suggest a new chat and on which model, helper agents, the `Premiere/` package and the editor setup file. Every sub-skill follows it.
-
-- `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Sub-skills read it when they reach those steps; routing doesn't need it.
-- `references/qc-checklist.md` + `scripts/qc_check.py`: the shared QC step every sub-skill runs after every render (technical checks, frame strips at every cut and text change, 100% close-ups of every card and emoji, text-gap check, sheet-vs-render evidence).
+- `references/shared-rules.md`: sign-off words, house standards and finding the repo, Frame/Drive read-only rules, feedback rounds (reading notes, replying, versioning), sorting notes into the standards.
+- `references/render.md`: the FFmpeg picture, audio, loudness and encode settings, workspace limits, fonts and emojis, and what iterations do differently.
+- `references/job-files.md`: the CLAUDE EDIT Drive folder rules, the handoff saved after every round, the resume check, when to suggest a new chat and on which model, helper agents, the `Premiere/` package and the editor setup file.
+- `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and the timecode and subtitle helpers (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Read it only when a sub-skill reaches those steps.
+- `references/qc-checklist.md` + `scripts/qc_check.py`: the shared QC step every sub-skill runs after every render.

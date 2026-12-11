@@ -1,6 +1,6 @@
 # hambi-editor
 
-**Status:** v0.3.0, in testing
+**Status:** v0.4.0, in testing
 **Owner:** Tim Tamon (Post Production Lead, Systems)
 
 One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket and ask for the edit) and it:
@@ -22,7 +22,7 @@ One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket
 | `hp-editor-agent` | HP rough cuts from a ticket and footage. Also the fallback when an edit doesn't match any other sub-skill |
 | `frame-delivery` | The shared Frame.io upload step (also usable on its own: "upload v3 to Frame") |
 
-Shared rules for picking takes, tightening and subtitles live in `skills/hambi-editor/references/cut-and-subtitles.md` (moved from the retired premiere-script-prompt; captions follow C8: script punctuation and grammar).
+Shared references live in `skills/hambi-editor/references/`: `shared-rules.md` (sign-off words, finding the standards, Frame read-only rules, feedback rounds, sorting notes into the standards), `render.md` (FFmpeg settings), `job-files.md` (Drive, handoff, resume), `qc-checklist.md` (QC after every render) and `cut-and-subtitles.md` (take picks, tightening, subtitles).
 
 ## Where each round lands on Frame
 
@@ -63,4 +63,4 @@ AI projects are saved on your computer under the AI Production folder in your se
 
 ## Adding a sub-skill
 
-Add `skills/<name>/SKILL.md`, add a row to the routing table in `skills/hambi-editor/SKILL.md`, run the shared QC step after every render, end the sub-skill's round with a handoff to `frame-delivery` instead of its own upload, and save and resume job files with `skills/hambi-editor/references/job-files.md`. Bump the version in `.claude-plugin/plugin.json`.
+Add `skills/<name>/SKILL.md`, add a row to the routing table in `skills/hambi-editor/SKILL.md`, point it at `shared-rules.md` and `render.md` instead of restating them, run the shared QC step after every render, end the sub-skill's round with a handoff to `frame-delivery` instead of its own upload, and save and resume job files with `skills/hambi-editor/references/job-files.md`. Bump the version in `.claude-plugin/plugin.json`.

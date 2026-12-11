@@ -11,13 +11,12 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 
 ## Non-negotiables
 
-1. **Sign-off words** (`../frame-delivery/SKILL.md`). `Render vN` signs off the cut sheet: render, QC, deliver, then hand the round to the plugin's Frame step, which stacks it on the video that carries the comments. `Approved vN` signs off the concept: final XML only, no new upload. Never render without `Render vN`; never export the XML without `Approved vN`. A bare "approved" or "render" with no version gets a one-line question, not a guess.
+1. **Shared rules.** Read `../hambi-editor/references/shared-rules.md` once per chat: sign-off words (`Render vN` → render, QC, deliver, stack on the commented video; `Approved vN` → final XML only), finding the standards repo, Frame read-only rules, feedback rounds.
 2. **One source of truth.** All edit decisions live in `spec.json`. The renderer and the XML builder both read it, so the MP4 and the XML can't drift apart.
-3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. Both live in the repo's `standards/` folder (synced into the Project, or the local clone). Outside the Project, find the repo with the order in `../hambi-editor/SKILL.md` → Shared sources (Project copy, local clone, public GitHub, else stop). `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
+3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
 4. **Brand rules.** Pull fonts, colours, offer wording and banned visuals from the client's Brand Hub and the Client overrides in `editing-standards.md`. If a brand font file isn't available, ask once. If none is supplied, use the agreed stand-in and flag it.
 5. **Ticket overrides.** Ticket instructions beat client comments. For example, "ignore the hat/table comment" means you keep those.
-6. **Version every round.** Use `vN` in every filename and never overwrite a delivered version.
-7. **Saved after every round.** The job lives on the CLAUDE EDIT shared drive in `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` (the same folder as the original `ugc-edit` job, if there was one), following `../hambi-editor/references/job-files.md`.
+6. **Saved after every round.** The job lives on the CLAUDE EDIT shared drive in `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` (the same folder as the original `ugc-edit` job, if there was one), following `../hambi-editor/references/job-files.md`.
 
 ## Workflow
 
@@ -37,7 +36,7 @@ Before gathering the brief, run the resume check in `../hambi-editor/references/
   - The ticket link is usually a **version stack**. Use `list_version_stack_versions`, then read comments on the newest version **and** the older ones.
   - List the parent folder to find the sibling hook stacks (Hook 1/2/3) and read their comments too. "Same feedback throughout" means every hook gets the same fixes.
 - **Footage.** Try the Google Drive connector first (`search_files` with `parentId = '<folder id>'`).
-  - If the folder belongs to the creator's personal account, its subfolders usually list as empty. Don't burn calls: ask the user to download the folder into a connected local folder (e.g. `<raws_root>\<CLIENT>_<CONCEPT>_raw`, with `raws_root` from their setup file, job-files §8).
+  - If the folder belongs to the creator's personal account, ask for a local download (shared-rules §3) into `<raws_root>\<CLIENT>_<CONCEPT>_raw` (`raws_root` from the setup file, job-files §8).
   - Then stage the files with `device_stage_files` and copy them from `/mnt/user-data/uploads/...` into a work dir.
   - Files called "Raw" from creators are often their finished cut with the text removed. That's usually the best plate to revise from. Check by comparing durations with the Edited files.
 
@@ -98,24 +97,14 @@ Rules for segments:
 
 ### 5. Render
 
-Fonts: the default UGC caption and overlay font is TikTok Sans Semibold (`@fontsource/tiktok-sans`, weight 600, on jsDelivr), per `ugc-standards.md` UC1/UO1. Use the brand font only where the ticket or Brand Hub asks for it. DM Sans comes from jsDelivr (`@fontsource/dm-sans@5.0.18/files/dm-sans-latin-{500,700}-normal.woff2`). Convert to TTF with fontTools plus brotli. GitHub raw URLs are blocked in this environment.
+Render with `../hambi-editor/references/render.md` (fonts, picture, layer order, loudness, encode, one hook at a time). Revision specifics:
 
-**Cards** (Pillow): render each as a transparent 1080×1920 PNG.
-
-- Default style is TikTok-native (`ugc-standards.md` UO1): a white rounded box with black TikTok Sans Semibold, no shadow. Use a brand box colour, font or shadow only where the Brand Hub, `brand-hubs/<client>.md` or the brand's approved UGCs set one for UGC (e.g. Revive's square mauve box).
-- Lines word-wrapped to `max_w` and centred.
-- Draw stars as polygons, because brand fonts often lack the ★ glyph.
-- Keep cards inside safe zones (top edge at y ≥ 270 px, clear of the bottom 35%) and off the product.
-
-**Video** (FFmpeg `filter_complex`):
-
-- **Segments.** Make each input constant 30 fps **once, before** splitting it: `[i:v]fps=30,split=N` (iPhone raws are often variable frame rate). Each piece gets **`trim=start_frame=A:end_frame=B`** with `A=round(in×30)`, `B=round(out×30)`, then `setpts=<1/speed>*(PTS-STARTPTS)`. Never trim picture by seconds (`trim=start:end`) and never add `fps` after the trim: time-based trims gain or lose a frame at some boundaries and the picture drifts out of sync with the audio (Voy C10 v1 drifted ~0.4 s by 41 s). Join with `concat=n=K:v=1:a=0`, then `tpad=stop_mode=clone:stop_duration=0.2` so the picture is never shorter than the audio.
-- **HLG to SDR:**
-  `zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`
-- **Cards.** Chain `overlay=0:0:enable='between(t,a,b)'` for each card.
-- **Audio.** `loudnorm=I=-14:TP=-1:LRA=11,aresample=48000,volume=-1.5dB`. Single-pass loudnorm lands around −12.5 LUFS, so the trim corrects it to about −14. Verify with `ebur128`.
-- **Encode.** `libx264 -crf 18 -preset medium -pix_fmt yuv420p`, bt709 colour tags, AAC 192k, `-shortest -movflags +faststart`.
-- **Memory.** Render hooks **one at a time**. Running three in parallel with multiple trims gets the job SIGKILLed for running out of memory.
+- Default caption and overlay font is TikTok Sans Semibold (UC1/UO1); a brand font only where the ticket or Brand Hub asks for it.
+- **Cards** (Pillow), each a transparent 1080×1920 PNG:
+  - Default style is TikTok-native (`ugc-standards.md` UO1): a white rounded box with black TikTok Sans Semibold, no shadow. Use a brand box colour, font or shadow only where the Brand Hub, `brand-hubs/<client>.md` or the brand's approved UGCs set one for UGC (e.g. Revive's square mauve box).
+  - Lines word-wrapped to `max_w` and centred.
+  - Inside the safe zones (top edge at y ≥ 270 px, clear of the bottom 35%) and off the product.
+- Keep each hook's **original audio continuous**: picture edits replace video only.
 
 **QC each hook:**
 
@@ -137,21 +126,7 @@ In the chat, say in 2–3 lines what changed, give one line per hook with its Fr
 
 ### 7. Feedback loops
 
-For each round:
-
-1. **Read the notes fresh:** `read_comments` on each hook's latest file in `spec.json` `frame.uploaded` (skip comments already marked complete), plus any notes pasted in chat. If `spec.json` isn't in the workspace, run the resume check (step 0) first.
-2. Map every note to a `spec.json` change.
-3. Bump `version`.
-4. Re-render only the hooks that changed (copy unchanged hooks forward under the new `vN` name).
-5. QC, then deliver as in step 6: chat, the plugin's Frame step (stacked on the previous version), and the handoff saved to Drive.
-6. **Reply in chat** with a numbered list, one line per note: **done** with what changed, or **dismissed** with the reason. Never comment on, reply to or resolve anything on Frame.
-
-After each round, sort the feedback:
-
-- **Applies to all UGC:** offer to add it to `ugc-standards.md`.
-- **Applies to every edit type (UGC and HP):** offer to add it to `editing-standards.md`.
-- **Applies to one client:** goes into Client overrides / Brand Hub.
-- **Applies to this ad only:** stays on the ticket.
+Each round runs as in `../hambi-editor/references/shared-rules.md` §4: read the notes fresh (each hook's latest file in `spec.json` `frame.uploaded`, plus chat), map each to a `spec.json` change, bump `version`, re-render only the hooks that changed (copy unchanged hooks forward under the new `vN` name), QC, deliver as in step 6, and reply with the numbered done/dismissed list. Then sort the notes into the standards (shared-rules §5).
 
 ### 8. Final XML (only on `Approved vN`)
 
