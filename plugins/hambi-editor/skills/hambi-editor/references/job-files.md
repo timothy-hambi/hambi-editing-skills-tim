@@ -66,16 +66,18 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
 
 **When:** after every delivered round, at every stage boundary, and before any wait on a person (line breaks, B-roll approval, notes).
 
-**Drive can't overwrite a file's content.** Every save is a new file with a higher number; the newest number wins. Never try to update content in place.
+**Drive can't overwrite a file's content.** Every save is a new file; the newest by Drive's `modifiedTime` wins. Never try to update content in place.
+
+**Stamp every save** with `<stamp>` = `<UTC YYYYMMDDTHHMMZ>_<chat>`, e.g. `20261211T1255Z_k7q2`. `<chat>` is a 4-character id this chat makes up on its first save and keeps in `spec.json` `drive.chat`. Never use a running count: two chats counting on their own both write `checkpoint_003` (FABU C7, Dec 2026). Older jobs may still hold `checkpoint_<NNN>.json`; read them, but write the new form.
 
 | File | Saved | Content |
 |---|---|---|
-| `spec_v<N>.json` | Each rendered version | The full `spec.json` for that version, including `frame` and `drive` |
-| `checkpoint_<NNN>.json` | Every save (running count: `001`, `002`…) | The handoff, below |
-| `asr.json` | Once, after transcription | Word timings for every transcribed source. If sources are added later, save `asr_<NNN>.json` holding the full set |
-| Sheet | Each version | `<Seq>_CutSheet_v<N>.md` or `<Seq>_ChangeSheet_v<N>.md` |
+| `spec_v<N>_<chat>.json` | Each rendered version | The full `spec.json` for that version, including `frame` and `drive` |
+| `checkpoint_<stamp>.json` | Every save | The handoff, below |
+| `asr.json` | Once, after transcription | Word timings for every transcribed source. If sources are added later, save `asr_<stamp>.json` holding the full set |
+| Sheet | Each version | `<Seq>_CutSheet_v<N>_<chat>.md` or `<Seq>_ChangeSheet_v<N>_<chat>.md` |
 | `cards/` | Each rendered version, and before a style-frame wait | Every image the edit uses that isn't in the raws: headline/CTA card PNGs, overlays, cropped or made-up stills, plus the source crop of any still. A subfolder of `work/`; a changed image is saved under a new name (`cta_v2.png`) and the spec points at it |
-| Skill extras | As each skill says | e.g. `original_map.json` (iterations), `approvals_<NNN>.json` and scene plans (AI) |
+| Skill extras | As each skill says | e.g. `original_map.json` (iterations), `approvals_<stamp>.json` and scene plans (AI) |
 
 **How to save:** `create_file` with `parentId` = the `work` id, `contentMimeType` (`application/json`, `text/markdown`, or `image/png` for cards) and `disableConversionToGoogleType: true`. Small files: `textContent`. Anything over about 50 KB (word timings, every PNG): `base64Content` as a file reference, `sha256:<64 hex>:<absolute workspace path>` (get the hash with `sha256sum`).
 
@@ -89,12 +91,15 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
   "ticket_title": "<exact ticket title>",
   "ticket": "<Notion URL>",
   "skill": "hp-editor-agent",
+  "chain": "<short id, new on every restart (§3c)>",
+  "chat": "<this chat's id>",
+  "based_on": "<Drive id of the checkpoint this chat last read or wrote, or null on the first save>",
   "format": "HP",
   "drive": {"path": "CLAUDE EDIT/…", "project": "<id>", "work": "<id>"},
   "version": 2,
   "stage": "intake | line_breaks | broll_approval | sheet | v_delivered | notes | approved | closed",
-  "files": {"spec": "spec_v2.json", "asr": "asr.json", "sheet": "…_CutSheet_v2.md", "cards": ["cta.png", "product_pic.png"]},
-  "frame": "see spec_v2.json frame",
+  "files": {"spec": "spec_v2_k7q2.json", "asr": "asr.json", "sheet": "…_CutSheet_v2.md", "cards": ["cta.png", "product_pic.png"]},
+  "frame": {"folder_id": "<destination>", "current": {"H1": {"v": 2, "file_id": "…", "stack_id": "…"}}},
   "sources": "how to re-fetch footage: Frame/Drive links or the connected folder path",
   "unresolved": ["H2 hook text still unconfirmed"],
   "next_action": "One exact sentence: what to do next and what it's waiting on.",
@@ -103,16 +108,38 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
 }
 ```
 
+## 3b. Freshness check (before every render, upload and save)
+
+The resume check only runs when a chat starts without a `spec.json`. A chat that already holds the job doesn't re-read Drive, so it can't see that another chat has moved the job on. So, immediately before each render, each Frame upload and each Drive save:
+
+1. `search_files` with `parentId = '<work id>' and title contains 'checkpoint_'`, `orderBy: modifiedTime desc`, `pageSize: 1`.
+2. If its id is the one this chat last read or wrote (`based_on` / its own last save), carry on.
+3. Otherwise another chat has written since. **Stop.** Download it and say in two lines what it holds against what this chat holds (chain, version, stage, Frame file ids). Ask which to follow. Never render, upload or save past it on your own.
+
+On a new job, or a `work/` folder with no checkpoint yet, there's nothing to check.
+
+## 3c. Restarting a job
+
+When the footage, script, concept or format of a saved job changes, or the user asks for a fresh start:
+
+1. Create `work/_superseded/` (find before create, §2). Move every file in `work/` into it with `update_file` `parentId`. Files another tool made may be refused: list those for the user and carry on.
+2. Save `work/_superseded/SUPERSEDED.md`: what the old chain was, why it stopped, who confirmed it and when.
+3. Start a new `chain` id. The first checkpoint of the new chain has `based_on: null` and a line in `unresolved` naming the superseded chain.
+4. Frame: old rounds stay where they are. The new chain's v1 uploads as new files and never stacks onto the old chain's stacks.
+
+The resume check and the freshness check only look at `work/` itself (`parentId`), so nothing in `_superseded/` is ever resumed.
+
 ## 4. Resume check (every sub-skill, before its preflight)
 
 Run it when the user says "pick up where we left off", "continue", gives notes, `Render vN` or `Approved vN`, or shares a ticket for a job that may already exist, and the workspace has no `spec.json`.
 
 1. Work out the job from the message or ticket: client, CM#, format and C#, or the iteration's ticket title.
 2. Walk the folder path from section 2 **without creating anything**. No project folder or no `work/` folder: it's a new job, carry on to the preflight.
-3. `search_files` in `work/` for `title contains 'checkpoint_'`, `orderBy: modifiedTime desc`, `pageSize: 1`. Download it, then download the files it names (`spec_v<N>.json`, `asr.json`, the sheet, everything in `work/cards/`, skill extras).
+3. `search_files` with `parentId = '<work id>' and title contains 'checkpoint_'`, `orderBy: modifiedTime desc`, `pageSize: 3`. Take the first. If the top results come from different chats (`chat`) or chains (`chain`) within a few hours of each other, say so and ask which to resume before loading anything. Download it, then download the files it names (`spec_v<N>.json`, `asr.json`, the sheet, everything in `work/cards/`, skill extras).
 4. Copy them into the workspace (`spec_v<N>.json` → `work/spec.json`, cards → `work/cards/`). Re-fetch footage and originals from the sources recorded in `spec.json`; rebuild proxies only for what the next render needs. Don't transcribe again.
-5. Say in one line what you're resuming ("Resuming BIOMEL CM5 HP C6 at v2: actioning notes") and carry on from `next_action`.
-6. Never start a fresh v1 over a saved job unless the user asks for a fresh start.
+5. **Frame check.** `get_file` each id in the checkpoint's `frame.current` and confirm it's still in the recorded folder. Then `list_folder_children` on that folder (`sort: updated_at_desc`). A recorded file that's gone or moved, or MP4s newer than the recorded ones that the checkpoint doesn't list: stop and show what's there before reading comments or rendering.
+6. Say in one line what you're resuming ("Resuming BIOMEL CM5 HP C6 at v2: actioning notes") and carry on from `next_action`.
+7. Never start a fresh v1 over a saved job unless the user asks for a fresh start; then follow §3c.
 
 ## 5. Suggesting a new chat
 

@@ -45,7 +45,7 @@ CLAUDE EDIT/
 ├── BIOMEL/
 │   └── BIOMEL CM5/
 │       └── BIOMEL CM5 HP C6/          (format HP, UGC or AI before the C#)
-│           ├── work/                  spec_vN.json, checkpoint_NNN.json, asr.json, sheets
+│           ├── work/                  spec_vN_<chat>.json, checkpoint_<time>_<chat>.json, asr.json, sheets, _superseded/
 │           └── Premiere/              on Approved vN: XML, README, cards/ fonts/ music/ vo/ footage/ subtitles/
 ├── ITERATIONS/
 │   └── <exact ticket title, with / \ : * ? " < > | replaced by ->/

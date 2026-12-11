@@ -49,7 +49,7 @@ When the sub-skill has rendered a round on `Render vN`, passed QC and delivered 
 - `ai-production` also hands each batch of generated clips to `frame-delivery` (job type `ai-clips`, to `CM#` › `INT` › `AI` › `C#` › `Generated`) once they're checked, before clip approval. There's no render or QC step for those; its own frame checks apply.
 - `Approved vN` never triggers an upload: the approved version is already on Frame from its round. It triggers the sub-skill's final handoff only.
 - If the upload fails (proxy refuses the PUTs, connection reset), don't loop. The round is still delivered in chat; say which files go into which Frame folder by hand and carry on.
-- After the Frame step, the sub-skill saves the round's handoff to Drive (`references/job-files.md` §3) and checks whether to suggest a new chat (§5).
+- Before rendering, uploading or saving, run the freshness check (`references/job-files.md` §3b). After the Frame step, the sub-skill saves the round's handoff to Drive (`references/job-files.md` §3) and checks whether to suggest a new chat (§5).
 
 ## 4. Sign-off words and shared rules
 
@@ -57,7 +57,7 @@ When the sub-skill has rendered a round on `Render vN`, passed QC and delivered 
 
 ## 5. Resuming a job
 
-If the user comes back with "pick up where we left off", notes, `Render vN` or `Approved vN` and the workspace has no `spec.json`, route the same way as section 1 (the ticket, the job code or the checkpoint's `skill` tells you the sub-skill), then run the resume check in `references/job-files.md` §4. It finds the job's folder on the CLAUDE EDIT drive, loads the newest checkpoint and spec, and carries on from `next_action`. The Frame destination and earlier file/stack IDs are in `spec.json` `frame`, so later rounds stack onto the same place.
+If the user comes back with "pick up where we left off", notes, `Render vN` or `Approved vN` and the workspace has no `spec.json`, route the same way as section 1 (the ticket, the job code or the checkpoint's `skill` tells you the sub-skill), then run the resume check in `references/job-files.md` §4. It finds the job's folder on the CLAUDE EDIT drive, loads the newest checkpoint and spec, and carries on from `next_action`. The Frame destination and earlier file/stack IDs are in `spec.json` `frame`, so later rounds stack onto the same place. A chat that already holds the job still runs the freshness check (`references/job-files.md` §3b) before every render, upload and save, because another chat may have moved the job on.
 
 ## Shared references
 

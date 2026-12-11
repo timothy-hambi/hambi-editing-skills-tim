@@ -120,7 +120,7 @@ Use `SendUserFile` with `display: render` for the MP4s and `display: attach` for
 
 Then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for. List only the changed hooks; unchanged hooks aren't re-uploaded. Give it the commented video's Frame link for each hook. The Frame step stacks each hook on that video and records the IDs in `spec.json` `frame.uploaded`.
 
-Then **save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3): `spec_v<N>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<NNN>.json` with `next_action`.
+Then **save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3): `spec_v<N>_<chat>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<stamp>.json` with `next_action`.
 
 In the chat, say in 2–3 lines what changed, give one line per hook with its Frame link ("stacked on v<N-1>"), and flag anything you'd change next. Then ask for notes as comments on Frame or in chat (hook and timecode), then a message saying the notes are in, or `Approved vN`. After the first round, and after every 3 rounds in the same chat, suggest a new chat (job-files §5; recommended: Sonnet, low to medium).
 

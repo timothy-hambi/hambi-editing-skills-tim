@@ -11,7 +11,7 @@ The cloud workspace is thrown away between sessions, so **the project folder on 
 
 What to commit each time: `PROJECT.md`, `Agent/approvals.json`, the latest checkpoint, the latest scene plan (`.md` and `.json`), new prompts and sidecars, new stills, new clips, review sheets, and anything in `Agent/handoff/`. Never commit API key files.
 
-**Then save the Drive copy** into the job's `work/` folder, as new files (Drive can't overwrite, so each save gets the next number): the checkpoint (already versioned), `approvals_<NNN>.json`, `PROJECT_<NNN>.md`, and the scene plan `.md`/`.json` when it changed. Stills and clips don't go to Drive; they're on the computer, and the clips are also on Frame (`Generated`) and at their Higgsfield result URLs. Read Drive copies back with `download_file_content`, never `read_file_content`.
+**Then save the Drive copy** into the job's `work/` folder, as new files named with the job-files `<stamp>` (§3; Drive can't overwrite, and running numbers clash between chats): `checkpoint_<stamp>.json`, `approvals_<stamp>.json`, `PROJECT_<stamp>.md`, and the scene plan `.md`/`.json` when it changed. Stills and clips don't go to Drive; they're on the computer, and the clips are also on Frame (`Generated`) and at their Higgsfield result URLs. Read Drive copies back with `download_file_content`, never `read_file_content`.
 
 ## Two records, two jobs
 - **Approvals** (`Agent/approvals.json`): the approved plan, each shot's approved frame and model, extra-generation allowances, job IDs and status, and approved clips. Written only by `scripts/approvals.py`, never by hand. Every entry holds who approved and their exact words.
@@ -42,11 +42,11 @@ What to commit each time: `PROJECT.md`, `Agent/approvals.json`, the latest check
 Job IDs and status live in `approvals.json`; the checkpoint points to it instead of copying them.
 
 ## Resuming in a new session
-1. Find the project folder on the computer (`device_list_dir` on `<ai_production_root>\` by year and month, or the path the user gives). If it isn't there (another computer, or the folder was moved), find the job's Drive `work/` folder instead, download the newest checkpoint, `approvals_<NNN>.json`, `PROJECT_<NNN>.md` and scene plan, rebuild the project folder from them, and re-download the approved clips from Frame (`Generated`) or their Higgsfield result URLs as the next step needs them.
+1. Find the project folder on the computer (`device_list_dir` on `<ai_production_root>\` by year and month, or the path the user gives). If it isn't there (another computer, or the folder was moved), find the job's Drive `work/` folder instead, download the newest checkpoint (by `modifiedTime`, `parentId` = work), the newest `approvals_*.json`, `PROJECT_*.md` and scene plan, rebuild the project folder from them, and re-download the approved clips from Frame (`Generated`) or their Higgsfield result URLs as the next step needs them.
 2. Stage `PROJECT.md`, `Agent/approvals.json`, the latest checkpoint and the latest scene plan (`.md` and `.json`), plus the approved stills the next step needs as references. Stage clips only when the next step uses them (review reel, hand-off).
 3. Rebuild the workspace copy at the same relative paths (`device_stage_files` puts files under `/mnt/user-data/uploads/<folder>/`; copy them into the workspace project folder).
 4. Say in one line which stage you're resuming and carry on from `next_action`.
-5. If the checkpoint says `handoff` or `edit`, the edit belongs to hp-editor-agent: load `hambi-editor:hp-editor-agent` and follow its resume check. Its edit state is in the same Drive `work/` folder (its own `checkpoint_<NNN>.json` and `spec_v<N>.json`).
+5. If the checkpoint says `handoff` or `edit`, the edit belongs to hp-editor-agent: load `hambi-editor:hp-editor-agent` and follow its resume check. Its edit state is in the same Drive `work/` folder (its own `checkpoint_<stamp>.json` and `spec_v<N>_<chat>.json`).
 
 ## Naming
 - Shot IDs: `H1-01`… for hooks, `B01`… for body, `C01`… for CTA. Lip-sync passes `<Shot>-LS`. Same ID everywhere: approvals, prompt files, image and video filenames, review sheets, the shot map.

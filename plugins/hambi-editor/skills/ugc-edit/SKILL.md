@@ -141,7 +141,7 @@ Run the shared QC step first: read `../hambi-editor/references/qc-checklist.md` 
 
 - Outputs in `/mnt/user-data/outputs/<CLIENT>_<CONCEPT>/`: one MP4 per hook, one SRT per hook, the cut sheet.
 - `SendUserFile` the MP4s (`display: render`) and the SRTs (`display: attach`). **Don't copy round MP4s to the user's computer:** the latest version is on Frame, stacked per hook, and in chat. (Committing ~50 MB MP4s through the bridge timed out on most rounds of RC C4.)
-- **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3) into the job's `work/` folder: `spec_v<N>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<NNN>.json` with `next_action`. A later chat resumes from these, and Frame notes are mapped onto the version they were left on.
+- **Save the handoff to Drive** (`../hambi-editor/references/job-files.md` §3) into the job's `work/` folder: `spec_v<N>_<chat>.json`, the cut sheet, `asr.json` (first round only) and `checkpoint_<stamp>.json` with `next_action`. A later chat resumes from these, and Frame notes are mapped onto the version they were left on.
 - **New chat:** after v1, and after every 3 rounds in the same chat, suggest one (job-files §5; recommended: Sonnet, medium for the edit, Sonnet, low to medium for revisions).
 - In chat: 3–5 lines covering runtime per hook, music status, Brand Guide on/off, ⚠️ items and open questions. One line per hook with its Frame link. Ask for timestamped notes (chat or Frame comments) or `Approved vN`.
 - **Notes on one hook that touch the shared body** go into every hook that uses that body; say so in the round summary. Hook-only notes stay on that hook, and only the hooks that changed get a new version (gaps in a stack are fine).
