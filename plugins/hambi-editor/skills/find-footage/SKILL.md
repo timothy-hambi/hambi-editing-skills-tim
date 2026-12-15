@@ -1,6 +1,6 @@
 ---
 name: find-footage
-description: "Locate footage for a Hambi client in Frame.io and Google Drive, on its own, without starting an edit job. Finds a job's raws, the shoot's non-talking clips, previous shoots, the HP library, approved UGC and Drive B-roll, then returns one candidate table (Exact / Close / Not found) with links, in-out points and sizes. Read-only: it never uploads, moves, renames or comments, and downloads nothing until the table is approved. Use whenever Tim or an editor says find-footage, 'find footage / B-roll / raws for <client>', 'do we have a shot of ...', 'where are the raws for CM# C#', 'what's in the Frame or Drive folder for ...', or needs candidate shots for a script beat, even if no edit is planned."
+description: "Locate footage for a Hambi client in Frame.io and Google Drive, on its own, without starting an edit job. Finds a job's raws, the shoot's non-talking clips, previous shoots, the HP library, approved UGC and Drive B-roll, then returns one candidate table (Exact / Close / Not found) with links, in-out points and sizes. Read-only: it never uploads, moves, renames or comments, and downloads nothing until the table is approved. Use whenever Tim or an editor says find-footage, 'find footage / B-roll / raws for a client', 'do we have a shot of ...', 'where are the raws for CM# C#', 'what's in the Frame or Drive folder for ...', or needs candidate shots for a script beat, even if no edit is planned."
 ---
 
 # Find footage
