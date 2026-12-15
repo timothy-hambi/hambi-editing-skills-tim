@@ -11,7 +11,7 @@ It cuts from the ticket's script table, plus the build, but it **cuts in the clo
 
 - There is no Notion sub-page and no separate execute chat.
 - Before cutting, it collects the subtitle line breaks (step 1b).
-- It searches the client's Frame.io and Google Drive for B-roll before falling back to stock or placeholders, so editors don't have to supply every shot by hand (step 3b).
+- It searches the client's Frame.io and Google Drive for B-roll before falling back to stock or placeholders, so editors don't have to supply every shot by hand (step 3b, which runs the plugin's `find-footage` skill).
 - It renders v1, then works through feedback rounds (v2, v3…). Notes come from Frame.io comments or chat. Every round is uploaded to Frame.io under `CM#` › `INT` › `HP` › `C#` (`CM#` › `INT` › `AI` › `C#` for an AI job), stacked on the previous version, by the plugin's Frame step (`../frame-delivery/SKILL.md`).
 - **AI jobs:** when `ai-production` hands over with an AI shot map, the footage is the approved generated clips. Follow this skill as written, with the changes in `../ai-production/references/handoff.md` §3: every mapped shot is an approved pick, the soundtrack is transcribed instead of the clips, the B-roll search covers only unmapped beats, Frame rounds use job type `ai`, and notes that need a new generation go back to `ai-production`.
 - After every round it saves the job to its folder on the **CLAUDE EDIT** shared drive (`CLIENT / CLIENT CM# / CLIENT CM# HP C#`, or `… AI C#` for an AI job), following `../hambi-editor/references/job-files.md`, so any chat can pick it up.
@@ -150,26 +150,16 @@ Before starting the rough cut, ask the user, whether that's Tim or another edito
 
 ### 3b. B-roll search (Frame.io and Google Drive)
 
-Run this while waiting for the 1b line breaks. It needs only the live script. When the Agent tool is available, run items 1–4 in a helper agent on `sonnet` (`../hambi-editor/references/job-files.md` §6) with a self-contained brief (client, beat list, ticket links, Brand Hub pack shots, the search order and labels below), and have it return the candidate table only. Approval and downloads (items 5–7) stay in this chat. The goal is to fill every B-roll beat from the client's own footage before anything goes to stock or a placeholder. Frame.io and Drive are **read-only**: never upload, comment, resolve, move or rename anything in either.
+Run this while waiting for the 1b line breaks. It needs only the live script. When the Agent tool is available, run items 1–2 in a helper agent on `sonnet` (`../hambi-editor/references/job-files.md` §6) with a self-contained brief (client, beat list, ticket links, Brand Hub pack shots, and `../find-footage/SKILL.md`), and have it return the candidate table only. Approval and downloads (items 5–7) stay in this chat. The goal is to fill every B-roll beat from the client's own footage before anything goes to stock or a placeholder. Frame.io and Drive are **read-only**: never upload, comment, resolve, move or rename anything in either.
 
 1. **List the beats.** Make one beat for:
    - every script row with a Visual or B-roll cue;
    - every talking-head stretch over about 5 s that needs breaking up (standards B5).
 
    For each beat, note the row, the line, what the shot must show (from the Visual column, otherwise from the line itself), and the product and variant it names (B6, B10).
-2. **Search in this order** (standards B2). Stop at the first good match for each beat, but keep up to 2 candidates where the first is only Close.
-   1. **The ticket:** Shot Links and B-roll links, plus their Frame.io comments.
-   2. **The job's footage folder:** non-talking clips from the shoot.
-   3. **The client's Frame.io library:** previous shoots and the HP library in the client's Frame.io project. Find the project with the Frame.io connector, list its folders with `list_folder_children` (save to disk, parse with `jq`), and match beat keywords against file names, folder names, labels and comments. If the connector has a search tool, search by keyword first and browse second. Look at a frame from each candidate before proposing it.
-   4. **The client's Google Drive:** use `search_files` with the client name plus beat keywords, limited to video and image MIME types, across shared drives and Shared with me. Start from any Drive links in the Brand Hub or ticket. Get size and duration with `get_file_metadata`.
-   5. **Approved UGC:** clips in Frame.io or Drive folders marked approved or delivered.
-   6. **Stock:** UGC or iPhone-style only (Pexels, Envato, Motion Array), never glossy commercial footage. Give search terms and 1–2 candidate links. Claude can download free Pexels clips after approval; Envato and Motion Array clips are downloaded by the editor, because the licences are theirs.
-   7. **AI:** this skill never generates AI footage. Leave a placeholder with a ready-to-use prompt in the cut sheet.
-3. **Check every candidate before proposing it.** Reject old packaging, the wrong variant, glossy-looking stock and anything that looks AI (B3, B6). Compare the packaging with the Brand Hub's current pack shots.
-4. **Label each beat:**
-   - **Exact:** shows what the line says, with the right product and variant.
-   - **Close:** the right product or subject, but not the exact action or setting. Say what's different.
-   - **Placeholder:** nothing suitable found. It becomes a labelled box in the rough cut (step 4).
+2. **Search with `find-footage`** (`../find-footage/SKILL.md` §3–5, standards B2): the ticket's links and comments, the job's footage folder, the client's Frame.io library, the client's Google Drive, then approved UGC. It stops at the first good match per beat, keeps up to 2 candidates where the first is only Close, checks each against the Brand Hub pack shots (B3, B6) and labels it **Exact**, **Close** or **Not found**. Here, **Not found** becomes a **Placeholder**: a labelled box in the rough cut (step 4) and a row in the cut sheet. Never pass a Close off as Exact.
+3. **Stock, for a beat still Not found:** UGC or iPhone-style only (Pexels, Envato, Motion Array), never glossy commercial footage. Give search terms and 1–2 candidate links. Claude can download free Pexels clips after approval; Envato and Motion Array clips are downloaded by the editor, because the licences are theirs.
+4. **AI:** this skill never generates AI footage. Leave a placeholder with a ready-to-use prompt in the cut sheet.
 5. **Ask for approval in one table** in chat: # · Row · Line · Beat · Pick · Source (Frame.io / Drive / folder / stock, with link or path) · In–out · Label · Size. End with the total download size and the number of Placeholders. The editor can approve with edits, e.g. "approve all, swap 4 for the second option, drop 7". Approving the table is permission to download those files and no others. Download nothing before it.
 6. **Download the approved batch** after the space check in step 3.
    - **Frame.io:** `curl -sSL` each `download_url` straight away, in parallel.

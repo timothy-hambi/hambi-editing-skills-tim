@@ -207,7 +207,7 @@ Rules (both platforms):
 - Generated audio: leave it on for sound effects and ambience. No music, narration or dialogue unless explicitly asked; the supplied VO or song is the soundtrack. When the soundtrack is a song (music video or singing), the clips' audio is muted in the edit, and for singing shots it is used only as a lip-sync guide.
 - Prompt structure: **Subject + Action + Setting + Style + Camera/Lighting + Audio + Negative prompts.** Concise and self-contained, one primary action or one clear action sequence, subject and action first. No unnecessary camera moves or automatic push-ins.
 - Target native 1080p, 9:16. Use supported durations, with a little handle at each end so the edit can trim.
-- Use client-supplied product videos to guide product-action shots, and plan cuts to real footage or packshots for end cards where the ticket allows (hp-editor-agent finds those in its B-roll search).
+- Use client-supplied product videos to guide product-action shots, and plan cuts to real footage or packshots for end cards where the ticket allows (`find-footage` locates those; `hp-editor-agent` runs it in its B-roll search).
 
 ### Clip approval
 When a batch of clips is downloaded and checked:

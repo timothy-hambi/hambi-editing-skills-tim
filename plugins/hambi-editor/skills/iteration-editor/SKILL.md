@@ -108,7 +108,7 @@ You need two things: the **final export** of the original (the base), and **part
 
 Record the source (`foreplay: lens_id/ad_id` or `frameio: file_id`) in `spec.json` `original`, so the resume check can download it again.
 
-**Parts.** Only what the changes need. Look in the original ticket's Frame folder and the client's HP library for:
+**Parts.** Only what the changes need. Look in the original ticket's Frame folder and the client's HP library for the items below. `find-footage` (`../find-footage/SKILL.md`) does the searching across Frame.io and Drive:
 
 - clean (caption-free, text-free) versions of clips that get re-captioned, reordered or re-voiced;
 - the original VO file and the name of the AI voice;

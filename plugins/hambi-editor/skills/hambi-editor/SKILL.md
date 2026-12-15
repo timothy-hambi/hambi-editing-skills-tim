@@ -24,6 +24,7 @@ Read the brief before asking anything: the ticket's name, Ad Type and properties
 |---|---|---|
 | 1 | The user names a sub-skill ("ugc-edit", "iteration-editor", …) | That one |
 | 1b | An **AI production** ticket or job: the ticket's Ad Type or name says AI, or it asks for generated footage (scene plan, AI scene breakdown, Kling, Seedance, Higgsfield, frames to generate), or the user says new AI project / continue an AI job | `ai-production` (it hands over to `hp-editor-agent` for the cut once every clip is approved) |
+| 1c | The user only wants footage found or located ("find footage for…", "where are the raws for CM# C#", "do we have a shot of…") and no edit is asked for | `find-footage` (on its own: no job files, no Frame upload) |
 | 2 | Ticket named `Iteration_…`, Ad Type **Iterations**, a "Link to original", or a few changes to a finished or live ad (re-hook, re-VO, re-CTA, offer/BFCM angle, reorder) | `iteration-editor` |
 | 3 | Frame.io comments to action on an existing **UGC / creator** edit ("action the comments", "do the amends", a Frame link to a commented version, no raw-footage brief) | `ugc-revision` |
 | 4 | A **UGC / creator** ad cut from the creator's raw files plus a script or prompt, or one UGC part on its own ("just caption this", "add hook titles") | `ugc-edit` |

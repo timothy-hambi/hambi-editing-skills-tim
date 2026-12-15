@@ -20,6 +20,7 @@ One entry point for every Hambi edit. Say "hambi-editor" (or just share a ticket
 | `ugc-revision` | Actioning Frame.io comments on an existing UGC edit |
 | `iteration-editor` | Iterations of a running ad, with a lock check that proves nothing else moved |
 | `hp-editor-agent` | HP rough cuts from a ticket and footage. Also the fallback when an edit doesn't match any other sub-skill |
+| `find-footage` | Read-only search of the client's Frame.io and Google Drive for raws, B-roll and approved UGC, returned as one Exact / Close / Not found table. Standalone, and used by `hp-editor-agent` (B-roll), `ugc-edit`, `ugc-revision` and `iteration-editor` when they need footage found |
 | `frame-delivery` | The shared Frame.io upload step (also usable on its own: "upload v3 to Frame") |
 
 Shared references live in `skills/hambi-editor/references/`: `shared-rules.md` (sign-off words, finding the standards, Frame read-only rules, feedback rounds, sorting notes into the standards), `render.md` (FFmpeg settings), `job-files.md` (Drive, handoff, resume), `qc-checklist.md` (QC after every render) and `cut-and-subtitles.md` (take picks, tightening, subtitles; the helper code is in `scripts/timecode.py` and `scripts/subtitles.py`).

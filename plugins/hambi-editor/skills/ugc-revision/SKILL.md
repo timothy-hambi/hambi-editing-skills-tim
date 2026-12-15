@@ -39,6 +39,7 @@ Before gathering the brief, run the resume check in `../hambi-editor/references/
   - If the folder belongs to the creator's personal account, ask for a local download (shared-rules §3) into `<raws_root>\<CLIENT>_<CONCEPT>_raw` (`raws_root` from the setup file, job-files §8).
   - Then stage the files with `device_stage_files` and copy them from `/mnt/user-data/uploads/...` into a work dir.
   - Files called "Raw" from creators are often their finished cut with the text removed. That's usually the best plate to revise from. Check by comparing durations with the Edited files.
+  - Raws aren't where the ticket says, or the notes need extra shots: run `find-footage` (`../find-footage/SKILL.md`) and ask before downloading.
 
 ### 2. Analyse
 

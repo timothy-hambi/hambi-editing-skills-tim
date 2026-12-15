@@ -173,7 +173,7 @@ If the user says to keep going here, keep going. Don't ask again until the next 
 Two steps are self-contained and mechanical, so hand them to a helper agent on a cheaper model when the Agent tool is available, with a brief that holds everything it needs. If it isn't available, do the step inline.
 
 - **Frame upload** (`frame-delivery` steps 1–3): model `haiku`. Brief: job type, client, CM#/C#, the files with workspace paths and sizes, the recorded `frame` block, the destination hint, and the rules in `frame-delivery`. It returns one line per file plus the `{v, file_id, stack_id}` records.
-- **B-roll search** (`hp-editor-agent` step 3b, items 1–4): model `sonnet`. Brief: client, beat list, ticket links, Brand Hub pack shots. It returns the candidate table only. It downloads nothing; approval and downloads stay in the main chat.
+- **B-roll search** (`find-footage`, run from `hp-editor-agent` step 3b item 2): model `sonnet`. Brief: client, beat list, ticket links, Brand Hub pack shots. It returns the candidate table only. It downloads nothing; approval and downloads stay in the main chat.
 
 ## 7. Approved vN: the Premiere package
 
