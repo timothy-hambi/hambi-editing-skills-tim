@@ -16,7 +16,7 @@ The edit is done in the cloud workspace with FFmpeg and Python. Premiere isn't n
 3. **House standards.** Read `ugc-standards.md` first, then `editing-standards.md`. `ugc-standards.md` supersedes `editing-standards.md` wherever they overlap or conflict (caption and overlay style, text timing, picture/VO sync, audio gaps, review cards); use `editing-standards.md` only for what the UGC file doesn't cover. Also read the client's `brand-hubs/<client>.md` if it exists. Run both pre-export checklists on every render.
 4. **Brand rules.** Pull fonts, colours, offer wording and banned visuals from the client's Brand Hub and the Client overrides in `editing-standards.md`. If a brand font file isn't available, ask once. If none is supplied, use the agreed stand-in and flag it.
 5. **Ticket overrides.** Ticket instructions beat client comments. For example, "ignore the hat/table comment" means you keep those.
-6. **Saved after every round.** The job lives on the CLAUDE EDIT shared drive in `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` (the same folder as the original `ugc-edit` job, if there was one), following `../hambi-editor/references/job-files.md`.
+6. **Saved after every round and before every wait.** The job lives on the CLAUDE EDIT shared drive in `CLIENT / CLIENT CM# / CLIENT CM# UGC C#` (the same folder as the original `ugc-edit` job, if there was one), following `../hambi-editor/references/job-files.md`.
 
 ## Workflow
 
@@ -60,7 +60,7 @@ Write `<CLIENT>_<CONCEPT>_CutSheet_vN.md` to `/mnt/user-data/outputs/<CLIENT>_<C
 - **Timings per hook:** in/out seconds, picture, and which card is on screen.
 - **Open points:** partial fixes, missing T&Cs, font stand-ins, and anything the footage can't deliver.
 
-Render **style frames**: 4–5 tone-mapped stills with the new cards overlaid, `hstack`ed into one JPG. Check the cards stay clear of the product and inside the safe zone. Then ask for `Render vN` or tweaks, and keep the chat summary short.
+Render **style frames**: 4–5 tone-mapped stills with the new cards overlaid, `hstack`ed into one JPG. Check the cards stay clear of the product and inside the safe zone. Save the handoff (job-files §3, `stage: "sheet"`), then ask for `Render vN` or tweaks, and keep the chat summary short.
 
 ### 4. Build `spec.json`
 

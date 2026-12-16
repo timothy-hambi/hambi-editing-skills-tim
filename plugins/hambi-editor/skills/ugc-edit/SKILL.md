@@ -87,7 +87,7 @@ The Notion, Frame.io and Google Drive connectors, plus `SendUserFile`. Drive hol
 2. **Brand Guide** (category 5, if yes): load it before planning, because it can change fonts, colours, CTA and banned shots.
 3. **Stitch plan** (category 1): footage, proxies, transcripts, take picks, structure.
 4. **Music check** (category 4): run `scripts/music_check.py` on the raws. If they have no music, ask the one music question. Don't wait for the answer to send the cut sheet.
-5. **Cut sheet + style frames (approval gate):** one cut sheet covering stitch, captions, headlines, music status and brand settings, plus 4–5 style frames showing captions and headlines on real frames. Ask for `Render vN` or tweaks.
+5. **Cut sheet + style frames (approval gate):** one cut sheet covering stitch, captions, headlines, music status and brand settings, plus 4–5 style frames showing captions and headlines on real frames. Save the handoff (job-files §3, `stage: "sheet"`), then ask for `Render vN` or tweaks.
 6. **Build `spec.json`** and **render** (categories 1–4 together, one sequence at a time).
 7. **QC** (below), then **deliver** the round in chat, then hand the round to the plugin's Frame step: load `hambi-editor:frame-delivery` with the Skill tool (otherwise read `../frame-delivery/SKILL.md`) and pass it the round handoff it asks for (category 7).
 8. **Feedback rounds** until the user sends `Approved vN`, as in shared-rules §4: each note becomes a `spec.json` change in a new cut sheet (`Render vN+1`), only what changed is re-rendered, and the round goes to the plugin's Frame step. If the job is purely actioning Frame comments, hand over to `ugc-revision` (category 6).

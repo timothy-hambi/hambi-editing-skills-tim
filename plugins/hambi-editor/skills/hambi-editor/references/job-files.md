@@ -64,7 +64,7 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
 
 ## 3. Saving a round (the handoff)
 
-**When:** after every delivered round, at every stage boundary, and before any wait on a person (line breaks, B-roll approval, notes).
+**When:** after every delivered round, at every stage boundary, and before any wait on a person (cut or change sheet, line breaks, B-roll approval, notes). A turn that waits on a person never ends without it: save just before the question, set `stage` to what it's waiting on, and end the message with `Handoff saved: checkpoint_<stamp>`. On a new job the first save creates the folders (§2).
 
 **Drive can't overwrite a file's content.** Every save is a new file; the newest by Drive's `modifiedTime` wins. Never try to update content in place.
 
@@ -72,7 +72,7 @@ Create `work/` on the first save. Create `Premiere/` only on `Approved vN`.
 
 | File | Saved | Content |
 |---|---|---|
-| `spec_v<N>_<chat>.json` | Each rendered version | The full `spec.json` for that version, including `frame` and `drive` |
+| `spec_v<N>_<chat>.json` | Each version, from its sheet onwards | The full `spec.json` for that version, including `frame` and `drive` |
 | `checkpoint_<stamp>.json` | Every save | The handoff, below |
 | `asr.json` | Once, after transcription | Word timings for every transcribed source. If sources are added later, save `asr_<stamp>.json` holding the full set |
 | Sheet | Each version | `<Seq>_CutSheet_v<N>_<chat>.md` or `<Seq>_ChangeSheet_v<N>_<chat>.md` |

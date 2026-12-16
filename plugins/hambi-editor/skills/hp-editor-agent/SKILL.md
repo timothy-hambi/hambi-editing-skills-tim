@@ -14,7 +14,7 @@ It cuts from the ticket's script table, plus the build, but it **cuts in the clo
 - It searches the client's Frame.io and Google Drive for B-roll before falling back to stock or placeholders, so editors don't have to supply every shot by hand (step 3b, which runs the plugin's `find-footage` skill).
 - It renders v1, then works through feedback rounds (v2, v3…). Notes come from Frame.io comments or chat. Every round is uploaded to Frame.io under `CM#` › `INT` › `HP` › `C#` (`CM#` › `INT` › `AI` › `C#` for an AI job), stacked on the previous version, by the plugin's Frame step (`../frame-delivery/SKILL.md`).
 - **AI jobs:** when `ai-production` hands over with an AI shot map, the footage is the approved generated clips. Follow this skill as written, with the changes in `../ai-production/references/handoff.md` §3: every mapped shot is an approved pick, the soundtrack is transcribed instead of the clips, the B-roll search covers only unmapped beats, Frame rounds use job type `ai`, and notes that need a new generation go back to `ai-production`.
-- After every round it saves the job to its folder on the **CLAUDE EDIT** shared drive (`CLIENT / CLIENT CM# / CLIENT CM# HP C#`, or `… AI C#` for an AI job), following `../hambi-editor/references/job-files.md`, so any chat can pick it up.
+- After every round, and before every wait on the editor, it saves the job to its folder on the **CLAUDE EDIT** shared drive (`CLIENT / CLIENT CM# / CLIENT CM# HP C#`, or `… AI C#` for an AI job), following `../hambi-editor/references/job-files.md`, so any chat can pick it up.
 - When the edit is signed off with `Approved vN`, it delivers a **Premiere package** to the job's `Premiere/` folder on Drive: XML, SRTs, cards and B-roll.
 
 ## Reference files
@@ -86,24 +86,25 @@ Before starting the rough cut, ask the user, whether that's Tim or another edito
    - Every subtitle is **one line** unless they say otherwise for a specific cue.
    - The subtitles are delivered as **SRT files**.
    - If they'd rather not mark breaks, they can reply "default", and the house rule in `../hambi-editor/references/cut-and-subtitles.md` §4 applies: up to 4 words if all words are short, up to 2 if any word is 6+ letters.
-3. **Run steps 2–3 while waiting.** Style loading, downloads, proxies and transcription don't depend on the breaks. Don't render until the marked script, or "default", is back.
-4. **Apply the markers:**
+3. **Save a checkpoint** (job-files §3, `stage: "line_breaks"`) before sending the question.
+4. **Run steps 2–3 while waiting.** Style loading, downloads, proxies and transcription don't depend on the breaks. Don't render until the marked script, or "default", is back.
+5. **Apply the markers:**
    - Each "/"-separated chunk becomes **one cue on one line**, worded exactly as marked: their spelling, capitals, £ symbols and punctuation. Follow sentence grammar (standards C8): keep full stops, commas, ? and ! at the end of a cue, and start the cue that opens a new sentence with a capital.
    - Where the punctuation comes from:
      - **Line said word for word from the script:** the script's punctuation and capitals.
      - **Line changed on the shoot** (words added, dropped or reworded): the cue text follows what was actually said, with standard English grammar. List these lines in the cut sheet under *What she/he says vs the ticket*.
    - A row end always ends a cue, even with no "/".
    - Line breaks inside a cue are only allowed where they asked for them (e.g. "two lines here" or a `//` inside a chunk). Otherwise never wrap.
-5. **Time each cue from the transcript.** Align each chunk's words to the kept words, using fuzzy matching that tolerates mishearings and small ad-libs. A cue starts at its first word's time (snapped down to a frame). It holds until the next cue if the gap is under 0.5 s, otherwise it ends at its last word's end + 0.1 s. Minimum length is 6 frames, with no overlaps.
-6. **Mismatches:**
+6. **Time each cue from the transcript.** Align each chunk's words to the kept words, using fuzzy matching that tolerates mishearings and small ad-libs. A cue starts at its first word's time (snapped down to a frame). It holds until the next cue if the gap is under 0.5 s, otherwise it ends at its last word's end + 0.1 s. Minimum length is 6 frames, with no overlaps.
+7. **Mismatches:**
    - A chunk with words that were never spoken (dropped in the cut, or an ad-lib) is listed under *Subtitle mismatches* in the cut sheet. Never silently drop it.
    - Spoken words that sit in no chunk are added to the nearest chunk and flagged.
-7. **Check before delivery:**
+8. **Check before delivery:**
    - Every cue is a single line, unless a break was requested.
    - Flag any cue over about 32 characters as a ⚠️, but don't change it, because their marks win.
    - Times increase and nothing overlaps.
    - Cue order matches the marked script.
-8. **Mode C (text-led):** the "/" markers set the on-screen text cards instead. Each chunk is one card, timed to the visual beat it describes.
+9. **Mode C (text-led):** the "/" markers set the on-screen text cards instead. Each chunk is one card, timed to the visual beat it describes.
 
 ### 2. Load the style
 
@@ -160,7 +161,7 @@ Run this while waiting for the 1b line breaks. It needs only the live script. Wh
 2. **Search with `find-footage`** (`../find-footage/SKILL.md` §3–5, standards B2): the ticket's links and comments, the job's footage folder, the client's Frame.io library, the client's Google Drive, then approved UGC. It stops at the first good match per beat, keeps up to 2 candidates where the first is only Close, checks each against the Brand Hub pack shots (B3, B6) and labels it **Exact**, **Close** or **Not found**. Here, **Not found** becomes a **Placeholder**: a labelled box in the rough cut (step 4) and a row in the cut sheet. Never pass a Close off as Exact.
 3. **Stock, for a beat still Not found:** UGC or iPhone-style only (Pexels, Envato, Motion Array), never glossy commercial footage. Give search terms and 1–2 candidate links. Claude can download free Pexels clips after approval; Envato and Motion Array clips are downloaded by the editor, because the licences are theirs.
 4. **AI:** this skill never generates AI footage. Leave a placeholder with a ready-to-use prompt in the cut sheet.
-5. **Ask for approval in one table** in chat: # · Row · Line · Beat · Pick · Source (Frame.io / Drive / folder / stock, with link or path) · In–out · Label · Size. End with the total download size and the number of Placeholders. The editor can approve with edits, e.g. "approve all, swap 4 for the second option, drop 7". Approving the table is permission to download those files and no others. Download nothing before it.
+5. **Ask for approval in one table** in chat: # · Row · Line · Beat · Pick · Source (Frame.io / Drive / folder / stock, with link or path) · In–out · Label · Size. End with the total download size and the number of Placeholders, and save the handoff first (job-files §3, `stage: "broll_approval"`). The editor can approve with edits, e.g. "approve all, swap 4 for the second option, drop 7". Approving the table is permission to download those files and no others. Download nothing before it.
 6. **Download the approved batch** after the space check in step 3.
    - **Frame.io:** `curl -sSL` each `download_url` straight away, in parallel.
    - **Drive:** use the connector's `download_file_content` for files up to about 20 MB (stills, short clips), and decode the base64 to disk.

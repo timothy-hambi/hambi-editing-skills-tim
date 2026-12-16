@@ -38,7 +38,7 @@ Read the brief before asking anything: the ticket's name, Ad Type and properties
 
 ## 2. Let the sub-skill run
 
-The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, delivery in chat and the Premiere handoff. Every sub-skill saves its job files the same way, in `references/job-files.md`: the Drive folder path, the handoff saved after every round, the resume check, the new-chat suggestion and the `Premiere/` package on approval. There is no Edit Review app any more: renders are reviewed on Frame.io, and notes come from Frame comments or chat. Don't duplicate or shortcut any of it. Sub-skills make no Frame.io writes; they read from Frame (footage, comments, originals) only.
+The sub-skill owns intake, preflight, the cut or change sheet, the render, QC, delivery in chat and the Premiere handoff. Every sub-skill saves its job files the same way, in `references/job-files.md`: the Drive folder path, the handoff saved after every round and before every wait on a person, the resume check, the new-chat suggestion and the `Premiere/` package on approval. There is no Edit Review app any more: renders are reviewed on Frame.io, and notes come from Frame comments or chat. Don't duplicate or shortcut any of it. Sub-skills make no Frame.io writes; they read from Frame (footage, comments, originals) only.
 
 ## 3. After every rendered round: upload to Frame
 
@@ -66,6 +66,6 @@ Plugin-level rules shared by more than one sub-skill live in this skill's `refer
 
 - `references/shared-rules.md`: sign-off words, house standards and finding the repo, Frame/Drive read-only rules, feedback rounds (reading notes, replying, versioning), sorting notes into the standards.
 - `references/render.md`: the FFmpeg picture, audio, loudness and encode settings, workspace limits, fonts and emojis, and what iterations do differently.
-- `references/job-files.md`: the CLAUDE EDIT Drive folder rules, the handoff saved after every round, the resume check, when to suggest a new chat and on which model, helper agents, the `Premiere/` package and the editor setup file.
+- `references/job-files.md`: the CLAUDE EDIT Drive folder rules, the handoff saved after every round and before every wait, the resume check, when to suggest a new chat and on which model, helper agents, the `Premiere/` package and the editor setup file.
 - `references/cut-and-subtitles.md`: take picking, tightening, hook/body structure, subtitle cue rules, and pointers to `scripts/timecode.py` and `scripts/subtitles.py` (used by `hp-editor-agent`; UGC rules in `ugc-edit` win on UGC edits). Read it only when a sub-skill reaches those steps.
 - `references/qc-checklist.md` + `scripts/qc_check.py`: the shared QC step every sub-skill runs after every render.

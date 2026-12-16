@@ -182,7 +182,7 @@ Write `<Seq base>_ChangeSheet_v<N>.md` to `/mnt/user-data/outputs/<Seq base>/`:
 - Otherwise put a **VO request** in the change sheet: the exact text per variation, the voice name, the file names to use (`<Seq>_VO.wav`) and where to drop them.
 - Never swap in a different voice to keep things moving.
 
-Where the change is visual, render **style frames**: the new opening frame per variation, and one frame per changed text element, `hstack`ed into one JPG. Then ask for `Render vN` or tweaks. Keep the chat summary to a few lines.
+Where the change is visual, render **style frames**: the new opening frame per variation, and one frame per changed text element, `hstack`ed into one JPG. Save the handoff (job-files §3, `stage: "sheet"`), then ask for `Render vN` or tweaks. Keep the chat summary to a few lines.
 
 **Sheet-only mode.** If the user asks for "just the change sheet" (e.g. to brief an editor who has the original project), stop here and deliver the sheet as the hand-off. It should be complete enough for an editor to action without opening the ticket.
 
