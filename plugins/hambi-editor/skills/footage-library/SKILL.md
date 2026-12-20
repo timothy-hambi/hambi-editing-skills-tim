@@ -1,6 +1,6 @@
 ---
 name: footage-library
-description: "Log a Hambi client's Frame.io footage into the footage library that find-footage searches: one CSV per client-month with each clip's Frame link, product/flavour, shot description, on-screen actions, keywords and, for talking clips, the transcript. Logs a new month, runs the weekly sync (only clips added or changed in Frame since the last sync), or corrects rows (e.g. flavour names). Claims a month in the library's registry first, so two people never log the same month, and never duplicates a clip. Use whenever Tim or an editor says footage-library, 'log the footage for <client> CM#', 'add CM5 to the library', 'update/sync the footage library', 'weekly library sync', or 'fix the flavours in the library'."
+description: "Log a Hambi client's Frame.io footage into the footage library that find-footage searches: one CSV per client-month with each clip's Frame link, product/flavour, shot description, on-screen actions, keywords and, for talking clips, the transcript. Logs a new month, runs the weekly sync (only clips added or changed in Frame since the last sync), or corrects rows (e.g. flavour names). Claims a month in the library's registry first, so two people never log the same month, and never duplicates a clip. Use whenever Tim or an editor says footage-library, 'log a client's footage for a month', 'add CM5 to the library', 'update/sync the footage library', 'weekly library sync', or 'fix the flavours in the library'."
 ---
 
 # Footage library
