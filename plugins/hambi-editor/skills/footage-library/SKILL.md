@@ -74,3 +74,6 @@ Two or three lines: rows added, updated and marked removed; anything flagged (un
 ## Capacity
 
 Logging a month takes the visual pass of every clip (about 250 clips for one Biomel month), so log one client-month per chat. A weekly sync only describes new and changed clips and is small.
+
+- At the start, say the mode and the recommended model in one line (`../hambi-editor/references/job-files.md` §5): log a month on Sonnet, medium; weekly sync on Sonnet, low; fix on Haiku. If this chat is on a costlier model, say a new chat on the recommended one would cost less, then carry on unless the user wants to switch.
+- After a month is saved and released, suggest a new chat for the next client-month: "Biomel CM5 logged (262 rows). Next: <client> CM<n>. Recommended: a new chat on **Sonnet, medium**: say 'footage-library: log <client> CM<n>'." Use the real client, month and row count. If the user says to keep going here, keep going.

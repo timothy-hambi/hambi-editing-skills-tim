@@ -167,6 +167,9 @@ If the user says to keep going here, keep going. Don't ask again until the next 
 | UGC edit from scratch | Sonnet, medium |
 | UGC revision, iteration, AI stills and clip rounds | Sonnet, low to medium |
 | Approved vN handoff (Premiere package) | Sonnet, low |
+| Footage library: log a new client-month | Sonnet, medium |
+| Footage library: weekly sync | Sonnet, low |
+| Footage library: fix rows | Haiku |
 
 ## 6. Helper agents
 
