@@ -24,7 +24,7 @@ Get these from the message, the Notion ticket or the Brand Hub link. Ask one sho
 
 - **Frame.io:** run `mandatory_init`, account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`. Find the client's project with `search_assets` (projects included) and keep its project ID.
 - **Google Drive:** load the connector with ToolSearch ("google drive search files"). Without it, carry on with Frame only and say so in one line.
-- **Footage library:** one CSV per client-month (`<Client> CM<n>.csv`), in the folder named in `../footage-library/references/library.md`. List the folder with `device_list_dir` and stage the client's CSVs with `device_stage_files`. If the folder can't be reached, skip the library and say so in one line.
+- **Footage library:** one CSV per client-month (`<Client> CM<n>.csv`) on the shared drive `FOOTAGE LIBRARY - CLAUDE` (ID and layout in `../footage-library/references/library.md`), read through the same Drive connector. `search_files` with `parentId = '0AOyn4Ge9wUtsUk9PVA' and title contains '<Client> CM' and trashed = false` (`excludeContentSnippets: true`, `_save_result_to_file: true`), then `download_file_content` for each month with `_save_result_to_file: true`. Each download is the CSV itself: copy it to a `lib/` folder under its real title (`Biomel CM5.csv`) so the months show up in the search. If a title is listed twice, use the newest by `createdTime`. Read-only: never change the library's files or properties. If the drive isn't visible (the person isn't a member) or Drive isn't connected, skip the library and say so in one line.
 - Without Frame, stop and say which connector to connect.
 
 ## 3. Search order
@@ -33,7 +33,7 @@ Stop at the first good match per beat, but keep up to 2 candidates where the fir
 
 1. **Links in the ticket:** Shot Links and B-roll links, plus their Frame comments (`read_comments`). A comment on a shot link means "use this take".
 2. **Footage library** (for "find shots"):
-   - Write the beats to a text file, one per line as `ID | beat`, then run `python3 scripts/search_library.py --library <staged CSVs> --client <Client> --beats beats.txt --no-talking`. Drop `--no-talking` when a beat is a talking line, a host reaction or an expert shot.
+   - Write the beats to a text file, one per line as `ID | beat`, then run `python3 scripts/search_library.py --library lib/ --client <Client> --beats beats.txt --no-talking`. Drop `--no-talking` when a beat is a talking line, a host reaction or an expert shot.
    - The script ranks by shared words only. Read every shortlisted row's description and actions and decide yourself whether it shows the beat. A shared word is not a match: an office *background* is not someone working at a desk, and a flat stomach is not someone clutching theirs.
    - Rows with `TALK` are talking heads. Words found only in a transcript were said on camera, not shown.
    - A description that mentions crew, a rig or BTS means use only the clean part of the clip.
