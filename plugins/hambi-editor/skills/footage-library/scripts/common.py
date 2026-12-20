@@ -50,7 +50,8 @@ def cm_from(month_folder):
     return f"CM{m.group(1)}" if m else ""
 
 def concept_from(path):
-    m = re.search(r"\[?\bC(\d{1,2})\b\]?", path)
+    # C<n> not inside a word or longer number: matches "[C5]", "C1_THE WIPE TEST", "C4 Mads"; not "UGC", "CM5", "C0021"
+    m = re.search(r"(?<![A-Za-z0-9])C(\d{1,2})(?!\d)", path)
     return f"C{m.group(1)}" if m else ""
 
 def library_file(lib_dir, client, cm):

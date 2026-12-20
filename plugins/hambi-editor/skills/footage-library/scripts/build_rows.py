@@ -27,7 +27,7 @@ def main():
     for p in a.extra:
         for it in load_tool_json(p):
             files[it["id"]] = it
-    rows, media, need = [], {}, []
+    rows, media, need, skipped = [], {}, [], []
     cm = cm_from(a.month_folder)
     for line in open(a.manifest, encoding="utf-8"):
         if not line.strip():
@@ -38,6 +38,9 @@ def main():
                 continue
             head = it.get("head_version_file_id") if it["type"] == "version_stack" else None
             src = files.get(head or it["id"], it)
+            mt = src.get("media_type") or it.get("media_type") or ""
+            if mt and not mt.startswith("video/"):
+                skipped.append(it["name"]); continue
             m = meta(src)
             w, h = m.get("Resolution - Width"), m.get("Resolution - Height")
             row = {
@@ -62,6 +65,8 @@ def main():
     json.dump(media, open(a.media, "w"), indent=0)
     print(f"{len(rows)} rows ({sum(r['section']=='B-roll' for r in rows)} B-roll, "
           f"{sum(r['section']=='Footage' for r in rows)} Footage, {sum(r['section']=='UGC' for r in rows)} UGC) -> {a.out}")
+    if skipped:
+        print(f"Skipped {len(skipped)} non-video files: " + ", ".join(skipped))
     if need:
         print(f"{len(need)} assets have no media links: run read_assets get_file on these and pass them with --extra:")
         print(" ".join(need))
