@@ -24,7 +24,7 @@ Get these from the message, the Notion ticket or the Brand Hub link. Ask one sho
 
 - **Frame.io:** run `mandatory_init`, account `eb4ebb8d-7328-4a67-b3ac-aa654a019fd1`. Find the client's project with `search_assets` (projects included) and keep its project ID.
 - **Google Drive:** load the connector with ToolSearch ("google drive search files"). Without it, carry on with Frame only and say so in one line.
-- **Footage library:** one CSV per client-month (`<Client> CM<n>.csv`) on the shared drive `FOOTAGE LIBRARY - CLAUDE` (ID and layout in `../footage-library/references/library.md`), read through the same Drive connector. `search_files` with `parentId = '0AOyn4Ge9wUtsUk9PVA' and title contains '<Client> CM' and trashed = false` (`excludeContentSnippets: true`, `_save_result_to_file: true`), then `download_file_content` for each month with `_save_result_to_file: true`. Each download is the CSV itself: copy it to a `lib/` folder under its real title (`Biomel CM5.csv`) so the months show up in the search. If a title is listed twice, use the newest by `createdTime`. Read-only: never change the library's files or properties. If the drive isn't visible (the person isn't a member) or Drive isn't connected, skip the library and say so in one line.
+- **Footage library:** one CSV per client-month (`<Client> CM<n>.csv`) on the shared drive `FOOTAGE LIBRARY - CLAUDE` (ID and layout in `../footage-library/references/library.md`), read through the same Drive connector. `search_files` with `parentId = '0AOyn4Ge9wUtsUk9PVA' and title contains '<Client> CM' and trashed = false` (`excludeContentSnippets: true`, `_save_result_to_file: true`), then `download_file_content` for **every month the client has** (CM1, CM2, CM3 and so on, never only the ticket's CM; page through the results until none are left) with `_save_result_to_file: true`. Each download is the CSV itself: copy it to a `lib/` folder under its real title (`Biomel CM5.csv`) so the months show up in the search. If a title is listed twice, use the newest by `createdTime`. Read-only: never change the library's files or properties. If the drive isn't visible (the person isn't a member) or Drive isn't connected, skip the library and say so in one line.
 - Without Frame, stop and say which connector to connect.
 
 ## 3. Search order
@@ -38,6 +38,7 @@ Stop at the first good match per beat, but keep up to 2 candidates where the fir
    - Rows with `TALK` are talking heads. Words found only in a transcript were said on camera, not shown.
    - A description that mentions crew, a rig or BTS means use only the clean part of the clip.
    - File names repeat across folders. Always use the row's Frame link.
+   - Always search every month CSV for the client together, whatever CM the ticket is for. Footage from any month can be reused. Before searching, list the months you loaded and make sure none are missing.
    - Note the months the library covers (the script prints them). Search steps 3–5 only for beats with no Exact match, and only in months or folders the library doesn't cover.
 3. **The job's own footage folder** (a job's folder is `CM#` › `INT` › `HP` › `C#`, and a UGC job's raws sit beside its Edit folder): non-talking clips from the shoot, and for "locate the raws", the raw files themselves.
 4. **The client's Frame.io library:** previous shoots and the HP library.
